@@ -1,0 +1,59 @@
+{
+  "about": "How likely each whale is off San Luis Obispo County, month by month. Edit the words in 'months' by hand: Peak, Good, Possible or Rare. January comes first. Orca must stay Possible all year.",
+  "checked": "2026-12-21",
+  "method": "Starting table compared with NOAA and Central Coast sources and with the local sightings in monthly.json. Every rating agreed with at least one published season, so none was changed.",
+  "changes": [],
+  "species": {
+    "gray": {
+      "months": ["Peak", "Peak", "Peak", "Good", "Possible", "Rare", "Rare", "Rare", "Rare", "Rare", "Rare", "Good"],
+      "why": "Southbound December to mid-February, northbound mid-February to May. January to March is the local sweet spot, and mothers with calves come last, close to shore.",
+      "sources": [
+        {"title": "NOAA Fisheries: Gray whales in the eastern North Pacific", "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific"},
+        {"title": "NOAA Monterey Bay National Marine Sanctuary: Seasons in the Sanctuary", "url": "https://montereybay.noaa.gov/visitor/seasons.html"},
+        {"title": "Visit Morro Bay: Whale watching by season", "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"}
+      ]
+    },
+    "humpback": {
+      "months": ["Rare", "Rare", "Rare", "Possible", "Good", "Good", "Peak", "Peak", "Peak", "Good", "Good", "Possible"],
+      "why": "Arrive in spring, feed here through summer and fall, and leave for winter. Visit Morro Bay lists April to December, busiest July to September.",
+      "sources": [
+        {"title": "Visit Morro Bay: Whale watching by season", "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"},
+        {"title": "Visit SLO CAL: Your guide to whale watching", "url": "https://www.slocal.com/blog/post/your-guide-to-whale-watching-in-slo-cal/"},
+        {"title": "NOAA Monterey Bay National Marine Sanctuary: Seasons in the Sanctuary", "url": "https://montereybay.noaa.gov/visitor/seasons.html"}
+      ]
+    },
+    "blue": {
+      "months": ["Rare", "Rare", "Rare", "Rare", "Rare", "Good", "Peak", "Peak", "Good", "Good", "Rare", "Rare"],
+      "why": "Offshore June to October, when krill is thickest.",
+      "sources": [
+        {"title": "Visit Morro Bay: Whale watching by season", "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"},
+        {"title": "NOAA Channel Islands National Marine Sanctuary: What will I see?", "url": "https://channelislands.noaa.gov/visit/what-will-i-see.html"},
+        {"title": "Monterey Bay Whale Watch: Blue whale", "url": "https://montereybaywhalewatch.com/marine-life/blue-whale/"}
+      ]
+    },
+    "fin": {
+      "months": ["Rare", "Rare", "Rare", "Rare", "Rare", "Possible", "Possible", "Possible", "Good", "Good", "Possible", "Rare"],
+      "why": "Summer and fall, mostly well offshore. September and October are rated highest because most local records fall there, though those partly reflect when survey ships sailed.",
+      "sources": [
+        {"title": "Monterey Bay Whale Watch: Fin whale", "url": "https://montereybaywhalewatch.com/marine-life/fin-whale/"},
+        {"title": "NOAA Channel Islands National Marine Sanctuary: What will I see?", "url": "https://channelislands.noaa.gov/visit/what-will-i-see.html"}
+      ]
+    },
+    "minke": {
+      "months": ["Rare", "Rare", "Rare", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Rare"],
+      "why": "Can turn up in any month, most often in summer and fall. Small and quick, so easily missed.",
+      "sources": [
+        {"title": "Monterey Bay Whale Watch: Minke whale", "url": "https://montereybaywhalewatch.com/marine-life/minke-whale/"},
+        {"title": "Visit SLO CAL: Your guide to whale watching", "url": "https://www.slocal.com/blog/post/your-guide-to-whale-watching-in-slo-cal/"}
+      ]
+    },
+    "orca": {
+      "months": ["Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible"],
+      "why": "Rare but possible in any month, so always a lucky sighting.",
+      "sources": [
+        {"title": "Visit Morro Bay: Whale watching by season", "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"},
+        {"title": "Monterey Bay Whale Watch: Killer whale", "url": "https://montereybaywhalewatch.com/marine-life/killer-whale/"}
+      ]
+    }
+  }
+}

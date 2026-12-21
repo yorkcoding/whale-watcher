@@ -1,0 +1,284 @@
+{
+ "built": "2026-12-21",
+ "gbif": {
+  "citation": "GBIF.org (21 December 2026) GBIF occurrence search.",
+  "url": "https://www.gbif.org/occurrence/search?scientificName=Eschrichtius%20robustus&scientificName=Megaptera%20novaeangliae&scientificName=Balaenoptera%20musculus&scientificName=Balaenoptera%20physalus&scientificName=Balaenoptera%20acutorostrata&scientificName=Orcinus%20orca&decimalLatitude=34.5,36&decimalLongitude=-122,-120.4"
+ },
+ "shoreline": {
+  "title": "US Census Bureau, 2025 cartographic boundary file, states, 1:500,000",
+  "license": "Public domain",
+  "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_state_500k.zip"
+ },
+ "datasets": [
+  {
+   "key": "6cb6ab2b-b5ac-4134-9b25-574dcfcbef09",
+   "title": "Happywhale - Humpback whale in North Pacific Ocean",
+   "short": "Happywhale",
+   "citation": "Happywhale. 2026. Happywhale - Humpback whale in North Pacific Ocean. Version 1.5.0. Dataset published in OBIS-SEAMAP and originated from Happywhale.com. https://doi.org/10.82144/4991ec34. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/6cb6ab2b-b5ac-4134-9b25-574dcfcbef09",
+   "records": 1523
+  },
+  {
+   "key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "title": "iNaturalist Research-grade Observations",
+   "short": "iNaturalist",
+   "citation": "iNaturalist contributors, iNaturalist (2026). iNaturalist Research-grade Observations. iNaturalist.org. Occurrence dataset https://doi.org/10.15468/ab3s5x accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "records": 220
+  },
+  {
+   "key": "96fae9be-8455-4015-b447-a00f935e8e77",
+   "title": "MMS High Altitude Survey 1980-1983",
+   "short": "Aerial survey (MMS)",
+   "citation": "Ford, G. and J. Casey. 2013. MMS High Altitude Survey 1980-1983. Version 1.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/e0a2efa8. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/96fae9be-8455-4015-b447-a00f935e8e77",
+   "records": 179
+  },
+  {
+   "key": "f30db7c2-5f7b-449d-a508-34b701e95c43",
+   "title": "Cascadia Research Blue Whale Photo IDs for US West Coast, 1972-2004",
+   "short": "Cascadia Research",
+   "citation": "Calambokidis, J. 2013. Cascadia Research Blue Whale Photo IDs for US West Coast, 1972-2004. Version 1.7.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/0cbd04d0. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/f30db7c2-5f7b-449d-a508-34b701e95c43",
+   "records": 174
+  },
+  {
+   "key": "e152d1e3-dac6-4165-92fa-d965bcb473fa",
+   "title": "CalCOFI and NMFS Seabird and Marine Mammal Observation Data, 1987-2006",
+   "short": "CalCOFI ship survey",
+   "citation": "Sydeman, W. 2020. CalCOFI and NMFS Seabird and Marine Mammal Observation Data, 1987-2006. Version 1.7.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/cd03e645. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/e152d1e3-dac6-4165-92fa-d965bcb473fa",
+   "records": 97
+  },
+  {
+   "key": "dcc94d36-ba8b-4ccb-8a48-d92c0e5e98f9",
+   "title": "MMS Low Altitude Survey 1980-1983",
+   "short": "Aerial survey (MMS)",
+   "citation": "Dohl, T. 2020. MMS Low Altitude Survey 1980-1983. Version 2.1.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/04d13dd0. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/dcc94d36-ba8b-4ccb-8a48-d92c0e5e98f9",
+   "records": 67
+  },
+  {
+   "key": "dcb8bc54-8caf-4442-a1f9-b7d71af4bfae",
+   "title": "CalCOFI marine mammal surveys 2004-2008 - on effort",
+   "short": "CalCOFI ship survey",
+   "citation": "Douglas, A. 2012. CalCOFI marine mammal surveys 2004-2008 - on effort. Version 1.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/d06c5da4. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/dcb8bc54-8caf-4442-a1f9-b7d71af4bfae",
+   "records": 49
+  },
+  {
+   "key": "79878042-ee45-44b9-bd92-a62b7e9f77b4",
+   "title": "SWFSC Marine Mammal Survey, CSCAPE 2005, Cruise 1627",
+   "short": "NOAA ship survey",
+   "citation": "Forney K, Weller D, OBIS-SEAMAP (2025). SWFSC Marine Mammal Survey, CSCAPE 2005, Cruise 1627. Version 1.8. OBIS-SEAMAP. Occurrence dataset https://doi.org/10.82144/a78ac6da accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/79878042-ee45-44b9-bd92-a62b7e9f77b4",
+   "records": 43
+  },
+  {
+   "key": "1cabadb9-d436-4d9b-b760-a36c5f9c62fa",
+   "title": "SWFSC Marine Mammal Survey, ORCAWALE 1996, Cruise 1604",
+   "short": "NOAA ship survey",
+   "citation": "Moore, J. and D. Weller. 2023. SWFSC Marine Mammal Survey, ORCAWALE 1996, Cruise 1604. Version 2.3.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/42aa335f. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/1cabadb9-d436-4d9b-b760-a36c5f9c62fa",
+   "records": 36
+  },
+  {
+   "key": "6fefc72b-8d92-41a9-91bc-8499124521cf",
+   "title": "SWFSC Marine Mammal Survey, CCES 2018, Cruise 1651",
+   "short": "NOAA ship survey",
+   "citation": "Moore, J. and D. Weller. 2021. SWFSC Marine Mammal Survey, CCES 2018, Cruise 1651. Version 1.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/d2363550. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/6fefc72b-8d92-41a9-91bc-8499124521cf",
+   "records": 36
+  },
+  {
+   "key": "b5c8dd21-4138-4bc2-84cd-761470faa01e",
+   "title": "SWFSC Marine Mammal Survey, CAMMS 1991, Cruise 1426",
+   "short": "NOAA ship survey",
+   "citation": "Moore, J. and D. Weller. 2023. SWFSC Marine Mammal Survey, CAMMS 1991, Cruise 1426. Version 1.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/784ddc07. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/b5c8dd21-4138-4bc2-84cd-761470faa01e",
+   "records": 31
+  },
+  {
+   "key": "b703e667-da11-48e3-8e44-41638b040d7d",
+   "title": "SWFSC Marine Mammal Survey, Delphinus 2009, Cruise 1640",
+   "short": "NOAA ship survey",
+   "citation": "Moore J, Weller D, OBIS-SEAMAP (2025). SWFSC Marine Mammal Survey, Delphinus 2009, Cruise 1640. Version 1.7. OBIS-SEAMAP. Occurrence dataset https://doi.org/10.82144/c710d63d accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/b703e667-da11-48e3-8e44-41638b040d7d",
+   "records": 21
+  },
+  {
+   "key": "5a03dcad-49e8-447c-b2b2-42e38d9f3a82",
+   "title": "SWFSC Marine Mammal Survey, ORCAWALE 1996, Cruise 1605",
+   "short": "NOAA ship survey",
+   "citation": "Moore, J. and D. Weller. 2021. SWFSC Marine Mammal Survey, ORCAWALE 1996, Cruise 1605. Version 2.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/53188774. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/5a03dcad-49e8-447c-b2b2-42e38d9f3a82",
+   "records": 20
+  },
+  {
+   "key": "e0da2d53-86f0-440c-a11a-42ffb0b3fd3e",
+   "title": "Happywhale - Killer whale in North Pacific Ocean",
+   "short": "Happywhale",
+   "citation": "Happywhale. 2026. Happywhale - Killer whale in North Pacific Ocean. Version 1.5.0. Dataset published in OBIS-SEAMAP and originated from Happywhale.com. https://doi.org/10.82144/1131e581. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/e0da2d53-86f0-440c-a11a-42ffb0b3fd3e",
+   "records": 15
+  },
+  {
+   "key": "a9ab5b7d-a8d1-44b7-8ade-851f3ce6fa54",
+   "title": "MMS Surveys, SCB 1995-1997",
+   "short": "Aerial survey (MMS)",
+   "citation": "Ford, G. 2020. MMS Surveys, SCB 1995-1997. Version 2.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/3543bfbb. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/a9ab5b7d-a8d1-44b7-8ade-851f3ce6fa54",
+   "records": 12
+  },
+  {
+   "key": "4d45a948-a82e-4207-8611-baf1223ce420",
+   "title": "SWFSC Marine Mammal Survey, CalCurCEAS 2014, Cruise 1647",
+   "short": "NOAA ship survey",
+   "citation": "Moore, J. and D. Weller. 2021. SWFSC Marine Mammal Survey, CalCurCEAS 2014, Cruise 1647. Version 1.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/f1d1752f. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/4d45a948-a82e-4207-8611-baf1223ce420",
+   "records": 8
+  },
+  {
+   "key": "8a863029-f435-446a-821e-275f4f641165",
+   "title": "Observation.org, Nature data from around the World",
+   "short": "Observation.org",
+   "citation": "Observation.org (2026). Observation.org, Nature data from around the World. Occurrence dataset https://doi.org/10.15468/5nilie accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165",
+   "records": 8
+  },
+  {
+   "key": "e917484b-c0c6-4cb7-84f8-b2eb4662430f",
+   "title": "SWFSC Marine Mammal Survey, ORCAWALE 2008, Cruise 1635",
+   "short": "NOAA ship survey",
+   "citation": "Moore J, Weller D, OBIS-SEAMAP (2025). SWFSC Marine Mammal Survey, ORCAWALE 2008, Cruise 1635. Version 1.7. OBIS-SEAMAP. Occurrence dataset https://doi.org/10.82144/3424d523 accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/e917484b-c0c6-4cb7-84f8-b2eb4662430f",
+   "records": 7
+  },
+  {
+   "key": "90455ecd-7337-41ff-ba22-948b49d1b43b",
+   "title": "SWFSC Marine Mammal Survey, CSCAPE 2005, Cruise 1628",
+   "short": "NOAA ship survey",
+   "citation": "Forney K, Weller D, OBIS-SEAMAP (2025). SWFSC Marine Mammal Survey, CSCAPE 2005, Cruise 1628. Version 1.8. OBIS-SEAMAP. Occurrence dataset https://doi.org/10.82144/117e598f accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/90455ecd-7337-41ff-ba22-948b49d1b43b",
+   "records": 6
+  },
+  {
+   "key": "4c2cc260-f3a4-4107-a306-791b5840eb6f",
+   "title": "Happywhale - Fin whale in North Pacific Ocean",
+   "short": "Happywhale",
+   "citation": "Happywhale. 2026. Happywhale - Fin whale in North Pacific Ocean. Version 1.5.0. Dataset published in OBIS-SEAMAP and originated from Happywhale.com. https://doi.org/10.82144/db5aa9e8. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/4c2cc260-f3a4-4107-a306-791b5840eb6f",
+   "records": 5
+  },
+  {
+   "key": "9fe5f160-8f85-4ac7-9e36-017e52339cdd",
+   "title": "Happywhale - Gray whale in North Pacific Ocean",
+   "short": "Happywhale",
+   "citation": "Happywhale. 2026. Happywhale - Gray whale in North Pacific Ocean. Version 1.5.0. Dataset published in OBIS-SEAMAP and originated from Happywhale.com. https://doi.org/10.82144/72f0eb7a. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/9fe5f160-8f85-4ac7-9e36-017e52339cdd",
+   "records": 5
+  },
+  {
+   "key": "27ae99c5-f9ce-4403-a0a9-2f26ef7b7ace",
+   "title": "CalCOFI marine mammal surveys 2004-2008 - off effort",
+   "short": "CalCOFI ship survey",
+   "citation": "Douglas, A. 2012. CalCOFI marine mammal surveys 2004-2008 - off effort. Version 1.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/b2532c42. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/27ae99c5-f9ce-4403-a0a9-2f26ef7b7ace",
+   "records": 4
+  },
+  {
+   "key": "e7742aab-883c-49ad-bb12-ddb6dff6129e",
+   "title": "SWFSC Marine Mammal Survey, PODS 1993, Cruise 1508",
+   "short": "NOAA ship survey",
+   "citation": "Moore, J. and D. Weller. 2021. SWFSC Marine Mammal Survey, PODS 1993, Cruise 1508. Version 2.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/6c53f5bc. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/e7742aab-883c-49ad-bb12-ddb6dff6129e",
+   "records": 4
+  },
+  {
+   "key": "c6c36ac0-9c3f-45c3-bc40-e60a594c66e3",
+   "title": "Happywhale - Blue whale in North Pacific Ocean",
+   "short": "Happywhale",
+   "citation": "Happywhale. 2026. Happywhale - Blue whale in North Pacific Ocean. Version 1.5.0. Dataset published in OBIS-SEAMAP and originated from Happywhale.com. https://doi.org/10.82144/5f0802f1. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/c6c36ac0-9c3f-45c3-bc40-e60a594c66e3",
+   "records": 3
+  },
+  {
+   "key": "cf715008-33c7-4aae-ae38-7a7bd501aa6d",
+   "title": "Lamont-Doherty/LGL/NSF cruises",
+   "short": "Research cruise (Lamont-Doherty)",
+   "citation": "Holst, M., O. Lee and H. Smith. 2014. Lamont-Doherty/LGL/NSF cruises. Version 1.6.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/1720aa89. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY 4.0",
+   "url": "https://www.gbif.org/dataset/cf715008-33c7-4aae-ae38-7a7bd501aa6d",
+   "records": 3
+  },
+  {
+   "key": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+   "title": "NABU|naturgucker",
+   "short": "naturgucker",
+   "citation": "naturgucker.de. NABU|naturgucker. Occurrence dataset https://doi.org/10.15468/uc1apo accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY 4.0",
+   "url": "https://www.gbif.org/dataset/6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+   "records": 2
+  },
+  {
+   "key": "d0eb93c9-5b35-44f1-966c-fb8712072a70",
+   "title": "SWFSC Marine Mammal Survey, ORCAWALE 2001, Cruise 1619",
+   "short": "NOAA ship survey",
+   "citation": "Moore J, Weller D, OBIS-SEAMAP (2025). SWFSC Marine Mammal Survey, ORCAWALE 2001, Cruise 1619. Version 1.8. OBIS-SEAMAP. Occurrence dataset https://doi.org/10.82144/dc4074dc accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/d0eb93c9-5b35-44f1-966c-fb8712072a70",
+   "records": 2
+  },
+  {
+   "key": "99b85897-b625-47b1-a760-47523bee89f9",
+   "title": "MMS High Altitude Survey, SCB 1975-1978",
+   "short": "Aerial survey (MMS)",
+   "citation": "Ford, G. and J. Casey. 2013. MMS High Altitude Survey, SCB 1975-1978. Version 1.0.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/1de3453a. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/99b85897-b625-47b1-a760-47523bee89f9",
+   "records": 1
+  },
+  {
+   "key": "b49a165b-6022-4b09-a443-1551c8eb0535",
+   "title": "PIROP Northwest Atlantic 1965-1992",
+   "short": "PIROP ship survey",
+   "citation": "Hyrenbach, D., F. Huettmann and J. Chardine. 2020. PIROP Northwest Atlantic 1965-1992. Version 3.1.0. Dataset published in OBIS-SEAMAP. https://doi.org/10.82144/f0ec5ce0. accessed via GBIF.org on 2026-12-21.",
+   "license": "CC BY-NC 4.0",
+   "url": "https://www.gbif.org/dataset/b49a165b-6022-4b09-a443-1551c8eb0535",
+   "records": 1
+  },
+  {
+   "key": "bfc5f84c-c88e-44e1-8d65-445d4dfc0f2e",
+   "title": "SWFSC Marine Mammal Survey, ORCAWALE 2001, Cruise 1617",
+   "short": "NOAA ship survey",
+   "citation": "Moore J, Weller D, OBIS-SEAMAP (2025). SWFSC Marine Mammal Survey, ORCAWALE 2001, Cruise 1617. Version 1.8. OBIS-SEAMAP. Occurrence dataset https://doi.org/10.82144/837f1e53 accessed via GBIF.org on 2026-12-21.",
+   "license": "CC0 1.0",
+   "url": "https://www.gbif.org/dataset/bfc5f84c-c88e-44e1-8d65-445d4dfc0f2e",
+   "records": 1
+  }
+ ]
+}

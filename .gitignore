@@ -1,0 +1,20 @@
+# Private build notes
+SPEC.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw downloads and caches
+/raw/
+
+# Browser tests
+node_modules/
+/tests/screenshots/
+/test-results/
+/playwright-report/
+
+# System files
+.DS_Store
+Thumbs.db

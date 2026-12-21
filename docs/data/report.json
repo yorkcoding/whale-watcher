@@ -1,0 +1,146 @@
+{
+ "built": "2026-12-21",
+ "steps": [
+  [
+   "raw",
+   "Raw GBIF records"
+  ],
+  [
+   "human_observation",
+   "Human observation, present"
+  ],
+  [
+   "alive",
+   "Not dead, stranded or a museum beach record"
+  ],
+  [
+   "not_tag_summary",
+   "Not a satellite-tag grid summary"
+  ],
+  [
+   "dated",
+   "Has a reliable month"
+  ],
+  [
+   "sightings",
+   "Sightings after merging duplicates"
+  ],
+  [
+   "left_off_vague",
+   "Left off map: position too vague"
+  ],
+  [
+   "left_off_inland",
+   "Left off map: more than 1 km inland"
+  ],
+  [
+   "mapped",
+   "Shown on the map"
+  ]
+ ],
+ "species": [
+  {
+   "species": "gray",
+   "name": "Gray whale",
+   "raw": 298,
+   "expected_raw": 298,
+   "human_observation": 295,
+   "alive": 271,
+   "not_tag_summary": 271,
+   "dated": 271,
+   "month_only": 0,
+   "sightings": 242,
+   "left_off_vague": 5,
+   "left_off_inland": 0,
+   "mapped": 237
+  },
+  {
+   "species": "humpback",
+   "name": "Humpback whale",
+   "raw": 1950,
+   "expected_raw": 1950,
+   "human_observation": 1945,
+   "alive": 1935,
+   "not_tag_summary": 1931,
+   "dated": 1930,
+   "month_only": 0,
+   "sightings": 1116,
+   "left_off_vague": 411,
+   "left_off_inland": 0,
+   "mapped": 705
+  },
+  {
+   "species": "blue",
+   "name": "Blue whale",
+   "raw": 257,
+   "expected_raw": 257,
+   "human_observation": 252,
+   "alive": 250,
+   "not_tag_summary": 246,
+   "dated": 246,
+   "month_only": 0,
+   "sightings": 149,
+   "left_off_vague": 5,
+   "left_off_inland": 0,
+   "mapped": 144
+  },
+  {
+   "species": "fin",
+   "name": "Fin whale",
+   "raw": 97,
+   "expected_raw": 97,
+   "human_observation": 97,
+   "alive": 96,
+   "not_tag_summary": 93,
+   "dated": 93,
+   "month_only": 0,
+   "sightings": 79,
+   "left_off_vague": 4,
+   "left_off_inland": 0,
+   "mapped": 75
+  },
+  {
+   "species": "minke",
+   "name": "Minke whale",
+   "raw": 19,
+   "expected_raw": 19,
+   "human_observation": 17,
+   "alive": 16,
+   "not_tag_summary": 16,
+   "dated": 16,
+   "month_only": 0,
+   "sightings": 16,
+   "left_off_vague": 0,
+   "left_off_inland": 0,
+   "mapped": 16
+  },
+  {
+   "species": "orca",
+   "name": "Orca",
+   "raw": 30,
+   "expected_raw": 30,
+   "human_observation": 27,
+   "alive": 27,
+   "not_tag_summary": 27,
+   "dated": 27,
+   "month_only": 0,
+   "sightings": 18,
+   "left_off_vague": 6,
+   "left_off_inland": 0,
+   "mapped": 12
+  }
+ ],
+ "total": {
+  "raw": 2651,
+  "expected_raw": 2651,
+  "human_observation": 2633,
+  "alive": 2595,
+  "not_tag_summary": 2584,
+  "dated": 2583,
+  "month_only": 0,
+  "sightings": 1620,
+  "left_off_vague": 431,
+  "left_off_inland": 0,
+  "mapped": 1189
+ }
+}
