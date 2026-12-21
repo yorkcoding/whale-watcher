@@ -1,0 +1,105 @@
+// Navigation and the parts of the page every screen shares.
+import { today } from "./data.js";
+
+const view = document.getElementById("view");
+const root = document.documentElement;
+const screens = {
+  week: () => import("./week.js"),
+  map: () => import("./map.js"),
+  whales: () => import("./whales.js"),
+  about: () => import("./about.js"),
+};
+
+let leave = null;            // tidies up the screen being left
+let visit = 0;               // ignores a slow screen if another was opened since
+let fresh = true;            // true for a tapped link, false for the back button
+let shownDay = "";
+let current = "";
+const scrolls = new Map();
+
+history.scrollRestoration = "manual";
+
+function route() {
+  const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
+  const [name, id] = path.split("/");
+  return { name: screens[name] ? name : "week", id, query: new URLSearchParams(query) };
+}
+
+async function show() {
+  const mine = ++visit;
+  const { name, id, query } = route();
+  if (current) scrolls.set(current, scrollY);
+  const here = location.hash || "#/week";
+  leave?.();
+  leave = null;
+  root.dataset.screen = name;
+  document.querySelectorAll(".tabs a").forEach((a) => {
+    if (a.dataset.tab === name) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  try {
+    const screen = await screens[name]();
+    if (mine !== visit) return;
+    const page = document.createElement("div");
+    page.className = `screen screen-${name}`;
+    const done = await screen.render(page, { id, query });
+    if (mine !== visit) { done?.(); return; }
+    view.replaceChildren(page);
+    leave = done || page.leave || null;
+    page.dispatchEvent(new CustomEvent("shown"));
+    document.title = page.dataset.title ? `${page.dataset.title} · Whale Watcher` : "Whale Watcher";
+  } catch (err) {
+    if (mine !== visit) return;
+    console.warn("Screen could not load:", err);
+    view.innerHTML = `<div class="screen"><section class="panel sorry"><h1>The tide is out</h1>
+      <p>This page couldn't load just now. Please check that you're online, then try again.</p>
+      <button class="button" type="button" id="again">Try again</button></section></div>`;
+    document.getElementById("again").onclick = () => show();
+  }
+  scrollTo(0, fresh ? 0 : scrolls.get(here) || 0);
+  if (current) view.focus({ preventScroll: true });
+  current = here;
+  fresh = false;
+  shownDay = JSON.stringify(today());
+}
+
+addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[href^="#"]');
+  if (!a) return;
+  if (a.getAttribute("href") === location.hash) scrollTo({ top: 0 });
+  else fresh = true;
+});
+addEventListener("hashchange", show);
+
+// A photo that fails leaves its frame, with a kind word in it.
+addEventListener("error", (e) => {
+  const img = e.target;
+  if (img?.tagName !== "IMG") return;
+  if (img.closest("#opening")) { img.remove(); return; }
+  if (!img.classList.contains("photo")) return;
+  const note = document.createElement("p");
+  note.className = "photo-missing";
+  note.textContent = "This photo is taking a rest. It should be back when you're online.";
+  img.replaceWith(note);
+}, true);
+
+// The home screen app can stay open for days, so refresh when a new day begins.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  if (shownDay && shownDay !== JSON.stringify(today())) show();
+  navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {});
+});
+
+const opening = document.getElementById("opening");
+const skip = () => opening.classList.add("skip");
+opening.addEventListener("click", skip);
+opening.addEventListener("keydown", (e) => { if (["Enter", " ", "Escape"].includes(e.key)) skip(); });
+opening.addEventListener("animationend", (e) => { if (e.target === opening) opening.remove(); });
+if (root.classList.contains("opened")) opening.remove();
+
+show();
+
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" })
+    .catch((err) => console.warn("Offline copy not available:", err)));
+}
