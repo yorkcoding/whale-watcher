@@ -80,6 +80,7 @@ def main():
     data = {
         "source": f"US Census Bureau {geo.CENSUS_YEAR} cartographic boundary file, states, 1:500,000 (public domain)",
         "towns_source": "USGS Geographic Names Information System (public domain)",
+        "frame": VIEW,
         "note": "Offshore bands are decorative distances from shore, not depths.",
         "land": rings(geo.to_degrees(smooth)),
         "shore": [[[round(x, 4), round(y, 4)] for x, y in geo.to_degrees(l).coords] for l in lines],
