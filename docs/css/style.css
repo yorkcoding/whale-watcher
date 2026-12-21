@@ -199,7 +199,7 @@ main { position: relative; z-index: 1; padding-bottom: calc(var(--tabs) + 40px);
 .portrait-words h1 { font-size: 3.75rem; }
 .portrait-words .latin { font-size: 1.375rem; color: var(--mist); margin-top: 4px; }
 .portrait-words .lead { margin-top: 8px; }
-.under-photo { padding: 10px 6px 0; }
+.under-photo { color: #fff; padding: 10px 6px 0; }
 .pair { display: grid; gap: 26px; margin-top: 26px; }
 .ring { width: 100%; max-width: 400px; margin: 0 auto; }
 .ring text { font-family: var(--body); fill: var(--foam); }

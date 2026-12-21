@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe8e2"/><stop offset=".45" stop-color="#2fb0c6"/><stop offset="1" stop-color="#0c5c8c"/></linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6c9c"/><stop offset="1" stop-color="#052a4c"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sea)"/>
+  <circle cx="392" cy="112" r="50" fill="#ffe9b8"/>
+  <!-- leaping orca: body, back fin, flipper -->
+  <path fill="#06192c" d="M70 452C64 352 86 256 140 188c-8-42-26-74-56-102 62 6 112 24 146 60 0 0 0 0 0 0 42-26 86-32 122-24 44 12 74 40 88 72 5 15 0 27-14 31 -40 11-84 14-118 34 -62 37-92 104-98 193z"/>
+  <path fill="#f6fdfd" d="M438 206c0 11-5 17-14 19 -40 11-84 14-118 34 -62 37-92 104-98 193h-48c2-96 34-172 98-216 46-31 116-25 180-30z"/>
+  <path fill="#06192c" d="M276 236c34 22 48 62 38 112 -40-14-72-44-80-84z"/>
+  <ellipse cx="350" cy="163" rx="33" ry="15" transform="rotate(24 350 163)" fill="#f6fdfd"/>
+  <path fill="#e4f8f8" d="M0 396c43-26 85-26 128 0s85 26 128 0 85-26 128 0 85 26 128 0v40H0z"/>
+  <path fill="url(#wave)" d="M0 414c43-26 85-26 128 0s85 26 128 0 85-26 128 0 85 26 128 0v98H0z"/>
+</svg>
