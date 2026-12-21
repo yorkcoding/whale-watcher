@@ -8,7 +8,7 @@ import { shapeSVG } from "./shapes.js";
 const VIEWS = {
   coast: { label: "Whole Coast", box: [-122, 34.5, -120.45, 36] },
   morro: { label: "Morro Bay", box: [-121.13, 35.215, -120.83, 35.505] },
-  avila: { label: "Avila & Pismo", box: [-120.93, 35.0, -120.62, 35.245] },
+  avila: { label: "Avila & Pismo", box: [-120.93, 35.0, -120.62, 35.285] },
 };
 const STEP = 1500;       // time on each month while playing
 const FADE = 700;
@@ -50,7 +50,7 @@ export async function render(page, { query }) {
       <div class="calm" hidden role="status"></div>
       <div class="months">
         <button type="button" class="play"></button>
-        <div class="when"><h1></h1><p><button type="button" class="aslist"></button></p></div>
+        <div class="when"><h1>${MONTHS[state.month]}</h1><p><button type="button" class="aslist">Sightings</button></p></div>
         <button type="button" class="allyear">All year</button>
         <div class="slider">
           <input type="range" min="0" max="11" step="1" aria-label="Month">
@@ -118,7 +118,8 @@ export async function render(page, { query }) {
   /** Choose name positions that stay clear of the dots in every month. */
   function arrange() {
     const sets = [all, ...SHORT.map((_, m) => all.filter((s) => monthOf(s) === m))].map((s) => group(s, goal));
-    labels = art.placeNames(goal, w, h, sets);
+    // A name with no room, or hidden behind the month panel, is left out of a close-up.
+    labels = art.placeNames(goal, w, h, sets).filter((t) => t.box[2] < w - 4 && t.box[3] < clearTo);
     return Object.fromEntries(labels.map((t) => [t.name, { dx: t.dx, dy: t.dy, alpha: 1 }]));
   }
   function glideNames(t) {
@@ -153,7 +154,7 @@ export async function render(page, { query }) {
   function tick(now) {
     frame = 0;
     if (state.playing && now >= nextStep) {
-      nextStep = now + STEP;
+      nextStep = now - nextStep > STEP ? now + STEP : nextStep + STEP;      // keep an even beat
       state.month = (state.month + 1) % 12;
       refresh();
     }

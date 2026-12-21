@@ -20,7 +20,8 @@ async function exactCase(full) {
   return true;
 }
 
-export function serve(port = 8123) {
+// change(name, body) and wait() let the tests imitate an update or a slow network.
+export function serve(port = 8123, change = (_, body) => body, wait = () => null) {
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
     if (url.pathname === BASE.slice(0, -1)) { res.writeHead(301, { Location: BASE }).end(); return; }
@@ -30,7 +31,8 @@ export function serve(port = 8123) {
     const full = path.join(ROOT, rel);
     try {
       if (!full.startsWith(ROOT) || !(await exactCase(full))) throw new Error("missing");
-      const body = await readFile(full);
+      await wait();
+      const body = change(rel, await readFile(full));
       res.writeHead(200, { "Content-Type": TYPES[path.extname(full)] || "application/octet-stream", "Cache-Control": "max-age=600" });
       res.end(body);
     } catch { res.writeHead(404).end("Not found"); }
