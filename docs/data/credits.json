@@ -1,0 +1,137 @@
+{
+ "photos": [
+  {
+   "id": "opening",
+   "species": "orca",
+   "file": "img/opening.jpg",
+   "small": "img/opening-small.jpg",
+   "width": 1920,
+   "height": 1276,
+   "focus": [
+    32,
+    45
+   ],
+   "alt": "Two orcas leaping from the sea side by side",
+   "author": "Robert Pittman",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
+   "original_title": "Killerwhales jumping.jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "gray",
+   "species": "gray",
+   "file": "img/gray.jpg",
+   "small": "img/gray-small.jpg",
+   "width": 1280,
+   "height": 1708,
+   "focus": [
+    50,
+    14
+   ],
+   "alt": "A gray whale and her calf swimming north along the California coast, seen from above",
+   "author": "National Marine Sanctuaries",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:CINMS_and_MBNMS_gray_whale_and_calf_(48770472308).jpg",
+   "original_title": "CINMS and MBNMS gray whale and calf (48770472308).jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "humpback",
+   "species": "humpback",
+   "file": "img/humpback.jpg",
+   "small": "img/humpback-small.jpg",
+   "width": 1920,
+   "height": 1280,
+   "focus": [
+    50,
+    45
+   ],
+   "alt": "A humpback whale leaping out of the sea with one long flipper raised",
+   "author": "Giles Laurent",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:001_Humpback_whale_breaching_in_Ballena_Marine_National_Park_Photo_by_Giles_Laurent.jpg",
+   "original_title": "001 Humpback whale breaching in Ballena Marine National Park Photo by Giles Laurent.jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "blue",
+   "species": "blue",
+   "file": "img/blue.jpg",
+   "small": "img/blue-small.jpg",
+   "width": 1920,
+   "height": 1280,
+   "focus": [
+    50,
+    55
+   ],
+   "alt": "Two blue whales swimming side by side, seen from above, one blowing a tall spout",
+   "author": "National Marine Sanctuaries",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:CINMS_blue_whales_(48765952588).jpg",
+   "original_title": "CINMS blue whales (48765952588).jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "fin",
+   "species": "fin",
+   "file": "img/fin.jpg",
+   "small": "img/fin-small.jpg",
+   "width": 1920,
+   "height": 1440,
+   "focus": [
+    55,
+    50
+   ],
+   "alt": "A long, slender fin whale at the surface with its spout hanging in the air",
+   "author": "Aqqa Rosing-Asvid - Visit Greenland",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Finhval_(1).jpg",
+   "original_title": "Finhval (1).jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "minke",
+   "species": "minke",
+   "file": "img/minke.jpg",
+   "small": "img/minke-small.jpg",
+   "width": 1920,
+   "height": 1280,
+   "focus": [
+    45,
+    50
+   ],
+   "alt": "The dark back and curved fin of a minke whale rolling at the surface",
+   "author": "Maksim Sokolov (maxergon.com)",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Minke_whale_near_Tadoussac.jpg",
+   "original_title": "Minke whale near Tadoussac.jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "orca",
+   "species": "orca",
+   "file": "img/orca.jpg",
+   "small": "img/orca-small.jpg",
+   "width": 1920,
+   "height": 1471,
+   "focus": [
+    38,
+    45
+   ],
+   "alt": "An orca with a very tall black fin crossing bright blue water in Monterey Bay",
+   "author": "S. Rae from Scotland, UK",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Killer_whale_(Orcinus_orca)_-_Flickr_-_S._Rae.jpg",
+   "original_title": "Killer whale (Orcinus orca) - Flickr - S. Rae.jpg",
+   "changes": "Resized and compressed"
+  }
+ ]
+}

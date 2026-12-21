@@ -1,0 +1,93 @@
+{
+  "order": ["gray", "humpback", "blue", "fin", "minke", "orca"],
+  "sources": {
+    "noaa-gray": {"title": "NOAA Fisheries: Gray whale", "url": "https://www.fisheries.noaa.gov/species/gray-whale"},
+    "noaa-gray-enp": {"title": "NOAA Fisheries: Gray whales in the eastern North Pacific", "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific"},
+    "noaa-humpback": {"title": "NOAA Fisheries: Humpback whale", "url": "https://www.fisheries.noaa.gov/species/humpback-whale"},
+    "noaa-blue": {"title": "NOAA Fisheries: Blue whale", "url": "https://www.fisheries.noaa.gov/species/blue-whale"},
+    "noaa-fin": {"title": "NOAA Fisheries: Fin whale", "url": "https://www.fisheries.noaa.gov/species/fin-whale"},
+    "noaa-minke": {"title": "NOAA Fisheries: Minke whale", "url": "https://www.fisheries.noaa.gov/species/minke-whale"},
+    "noaa-orca": {"title": "NOAA Fisheries: Killer whale", "url": "https://www.fisheries.noaa.gov/species/killer-whale"},
+    "noaa-guide": {"title": "NOAA field guide: Whales, Dolphins, and Porpoises of the Western North Atlantic (Leatherwood, Caldwell and Winn, 1976)", "url": "https://www.gutenberg.org/ebooks/33527"},
+    "noaa-seasons": {"title": "NOAA Monterey Bay National Marine Sanctuary: Seasons in the Sanctuary", "url": "https://montereybay.noaa.gov/visitor/seasons.html"},
+    "acs-gray": {"title": "American Cetacean Society: Gray whale", "url": "https://www.acsonline.org/gray-whale"},
+    "acs-humpback": {"title": "American Cetacean Society: Humpback whale", "url": "https://www.acsonline.org/humpback-whale"},
+    "acs-blue": {"title": "American Cetacean Society: Blue whale", "url": "https://www.acsonline.org/blue-whale"},
+    "slocal": {"title": "Visit SLO CAL: Your guide to whale watching", "url": "https://www.slocal.com/blog/post/your-guide-to-whale-watching-in-slo-cal/"},
+    "morrobay": {"title": "Visit Morro Bay: Whale watching", "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"},
+    "mbww-fin": {"title": "Monterey Bay Whale Watch: Fin whale", "url": "https://montereybaywhalewatch.com/marine-life/fin-whale/"},
+    "mbww-minke": {"title": "Monterey Bay Whale Watch: Minke whale", "url": "https://montereybaywhalewatch.com/marine-life/minke-whale/"},
+    "mbww-orca": {"title": "Monterey Bay Whale Watch: Killer whale", "url": "https://montereybaywhalewatch.com/marine-life/killer-whale/"}
+  },
+  "whales": {
+    "gray": {
+      "name": "Gray whale", "plural": "gray whales", "latin": "Eschrichtius robustus", "color": "#ffd27a", "shape": "circle",
+      "tagline": "The great traveler that passes closest to shore",
+      "size": "42 to 49 feet long",
+      "blow": "A heart-shaped puff of mist, made by two blowholes",
+      "back": "No fin. Look for a low hump, then a row of small bumps called knuckles",
+      "tail": "Nearly 10 feet wide with a deep notch. Often lifted before a longer dive",
+      "coast": "Gray whales pass the Central Coast twice on a round trip of 10,000 miles or more between the Arctic and Mexico. They go south from December to mid-February and north from mid-February through May. They like shallow water near the coast, and mothers with new calves stay closest of all.",
+      "delight": "A gray whale eats off the sea floor. It rolls onto its side, slurps up a mouthful of mud, strains out the tiny animals, and leaves a pit behind.",
+      "sources": ["noaa-gray", "noaa-gray-enp", "acs-gray", "slocal"]
+    },
+    "humpback": {
+      "name": "Humpback whale", "plural": "humpback whales", "latin": "Megaptera novaeangliae", "color": "#ff9a8b", "shape": "diamond",
+      "tagline": "The acrobat of summer and fall",
+      "size": "Up to about 60 feet long",
+      "blow": "Wide and round like a balloon, 8 to 10 feet tall",
+      "back": "A small, uneven fin sitting on a hump, about two thirds of the way back",
+      "tail": "Up to 18 feet wide with a ragged edge. Lifted high before a deep dive, showing black and white markings",
+      "coast": "Humpbacks arrive in spring to feed on krill and small fish such as anchovies. They stay through summer and fall, then most leave for warm winter waters off Mexico and Central America. They can come near shore, though a boat trip usually gives the best view.",
+      "delight": "The pattern under each humpback's tail is as individual as a fingerprint. Many humpback dots on the map come from people who photographed a tail so that whale could be recognized.",
+      "sources": ["noaa-humpback", "noaa-guide", "acs-humpback", "noaa-seasons", "slocal"]
+    },
+    "blue": {
+      "name": "Blue whale", "plural": "blue whales", "latin": "Balaenoptera musculus", "color": "#6fd3ff", "shape": "triangle",
+      "tagline": "The largest animal ever to live on Earth",
+      "size": "Up to about 90 feet long in the North Pacific",
+      "blow": "A tall, slim column, up to about 30 feet high",
+      "back": "Long and mottled blue-gray, with a tiny fin set very far back",
+      "tail": "Broad and smooth. Sometimes lifted slightly before a long dive",
+      "coast": "Blue whales come to feed offshore from about June to October, when krill is plentiful, and are thought to winter off Mexico and Central America. They are usually seen from boats, not from the beach.",
+      "delight": "Blue whales are among the loudest animals on the planet. In the right conditions, scientists think other whales can hear them up to 1,000 miles away.",
+      "sources": ["noaa-blue", "noaa-guide", "acs-blue", "morrobay"]
+    },
+    "fin": {
+      "name": "Fin whale", "plural": "fin whales", "latin": "Balaenoptera physalus", "color": "#c9b6ff", "shape": "square",
+      "tagline": "Sleek, fast and second only to the blue whale in size",
+      "size": "75 to 85 feet long",
+      "blow": "A tall cone of mist, 15 to 20 feet high",
+      "back": "Long, dark and smooth, with a hooked fin that appears just after the blow",
+      "tail": "Rarely seen. Fin whales do not lift their tails when they dive",
+      "coast": "Fin whales keep to deep, open water, so most sightings here come from ships and boats well offshore. In this region they are met mostly in summer and fall.",
+      "delight": "A fin whale's face is two different colors. The lower jaw is white on the right side and dark on the left, and the tongue is the other way around.",
+      "few": "We have only {n} mapped sightings of fin whales here, and many come from research ships that sailed in certain months. Enjoy the dots as real encounters, but please don't read a pattern into them.",
+      "sources": ["noaa-fin", "noaa-guide", "mbww-fin"]
+    },
+    "minke": {
+      "name": "Minke whale", "plural": "minke whales", "latin": "Balaenoptera acutorostrata", "color": "#8ff0b8", "shape": "hexagon",
+      "tagline": "Small, quick and easy to miss",
+      "size": "Up to about 35 feet long",
+      "blow": "Small and faint. Many people never notice it",
+      "back": "Dark, with a curved fin that often shows at the same moment as the blow",
+      "tail": "Not lifted when it dives. A white band on each flipper is the best clue up close",
+      "coast": "Minkes can turn up in any month, most often in summer and fall. In nearby Monterey Bay they are usually found close to shore over rocky bottoms. They surface quickly and slip away, so a glimpse is a treat.",
+      "delight": "The name is said to come from Meincke, a novice Norwegian whale spotter who mistook a minke for a blue whale.",
+      "few": "Only {n} mapped sightings of minke whales have been shared here. That is far too few to say when or where they gather. It mostly tells us how quietly they pass.",
+      "sources": ["noaa-minke", "noaa-guide", "mbww-minke", "slocal"]
+    },
+    "orca": {
+      "name": "Orca", "plural": "orcas", "latin": "Orcinus orca", "color": "#ffffff", "shape": "star",
+      "tagline": "A lucky sighting in any month",
+      "size": "Up to 32 feet long",
+      "blow": "Don't count on the spout. Orcas travel in family groups, so look for several dark fins rising together",
+      "back": "Black with a gray patch behind the fin. A male's fin can stand up to 6 feet tall",
+      "tail": "Usually white underneath",
+      "coast": "Orcas may pass at any time of year, but seeing one here is always lucky. The kind most often met along this coast, called Bigg's or transient orcas, travel in small groups and hunt seals, sea lions and, in spring, gray whale calves.",
+      "delight": "The orca, also called the killer whale, is really a dolphin. It is the largest dolphin of them all.",
+      "few": "Only {n} mapped orca sightings have been shared here, spread over many years. Each one was somebody's lucky day, and together they are too few to show a season.",
+      "sources": ["noaa-orca", "noaa-guide", "mbww-orca", "morrobay"]
+    }
+  }
+}
