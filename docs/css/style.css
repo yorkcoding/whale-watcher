@@ -541,3 +541,13 @@ textarea { display: block; resize: vertical; }
 .source:first-child { border-top: 0; }
 .source a { display: flex; align-items: center; min-height: 52px; padding: 8px 0; }
 .minimap[hidden] { display: none; }
+
+/* ---------- moving sightings between devices ---------- */
+.steps { margin: 14px 0 0; display: grid; gap: 8px; counter-reset: step; }
+.steps li { counter-increment: step; display: block; position: relative; padding-left: 38px; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: .05em; width: 26px; text-align: center; font: 400 1.375rem/1.25 var(--display); color: #8fe3e4; }
+.move .buttons { margin-top: 18px; }
+.move label { cursor: pointer; position: relative; }
+.move label:focus-within { outline: 3px solid var(--sand); outline-offset: 3px; }
+.panel .move-words { margin-top: 16px; font-weight: 600; }
+.panel .move-words[hidden] { display: none; }

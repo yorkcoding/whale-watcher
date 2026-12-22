@@ -1,34 +1,30 @@
-// Personal Tracking: a private record of sightings, kept on this device.
+// Personal Tracking: a private record of sightings, kept on this device. On phones it is called My Sightings.
 import { MONTHS, SHORT, count, esc, loadAll } from "./data.js";
-import { FORMAT, all, backup, keepSafe, newId, remove, restore, save } from "./store.js";
+import { FORMAT, all, deletions, keepSafe, newId, remove, restore, save, stamp } from "./store.js";
+import { DEVICE, full, phone } from "./device.js";
+import { cityField, cityHTML } from "./cityfield.js";
+import { OTHER, listPlaces, localToday, longDay, plain, where } from "./sightings.js";
+import { sendPanel, shareFile } from "./send.js";
 import { pinMap } from "./pinmap.js";
 import { shapeSVG } from "./shapes.js";
-
-const OTHER = { name: "Other or not sure", color: "#b9ccd6", shape: "circle" };
-const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f\u02bb\u02bc'’.]/g, "").toLowerCase().trim();
-const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-const longDay = (text) => { const [y, m, d] = text.split("-"); return `${MONTHS[m - 1]} ${+d}, ${y}`; };
-const where = (p) => (p.region ? `${p.name}, ${p.region}` : p.name);
 
 export async function render(page) {
   const [book, places, spots] = await loadAll("whales", "places", "destinations");
   const known = [...book.order, ...book.world];
   const whales = { ...book.whales, other: OTHER };
-  // Local towns first, then the Global tab's destinations, then world cities by size.
-  const cities = [...places.towns.map((p) => [...p, 0]), ...spots.places.map((d) => [d.name, d.country, d.lat, d.lon, 1]), ...places.cities.map((p) => [...p, 2])]
-    .map(([name, region, lat, lon, tier]) => ({ name, region, lat, lon, tier, key: plain(name), wide: plain(`${name} ${region}`) }));
+  const cities = listPlaces(places, spots);
+  const simple = phone && !full();        // phones add sightings on the Log tab
 
   let list = [];
+  let deleted = {};
   let editing = null;
-  let picked = null;           // the place chosen in the form
-  let picker = null;
   let filter = { species: "", year: "" };
   let gone = false;
   let undoTimer = 0;
 
-  page.dataset.title = "Personal Tracking";
+  page.dataset.title = simple ? "My Sightings" : "Personal Tracking";
   page.innerHTML = `
-    <div class="page-title"><h1>Personal tracking</h1><p>A record of your own whale sightings</p></div>
+    <div class="page-title"><h1>${simple ? "My sightings" : "Personal tracking"}</h1><p>A record of your own whale sightings</p></div>
     <p class="saved" role="status" hidden></p>
     <button type="button" class="button add">Add a sighting</button>
     <section class="panel entry" hidden aria-labelledby="entry-title"><h2 id="entry-title">Add a sighting</h2>
@@ -40,9 +36,7 @@ export async function render(page) {
             <option value="other">${OTHER.name}</option></select><p class="wrong" hidden></p></div>
         <div class="field"><label for="f-date">Date</label><input id="f-date" type="date" min="1900-01-01"><p class="wrong" hidden></p></div>
         <div class="field wide"><label for="f-city">City or place</label>
-          <input id="f-city" type="text" role="combobox" aria-expanded="false" aria-controls="f-cities" placeholder="Search for a city or place" maxlength="100" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="search">
-          <p class="wrong" hidden></p><ul id="f-cities" class="found" aria-label="Matching places" hidden></ul>
-          <div class="choose-map" hidden><p class="choose-words"></p><div class="choose-frame"></div></div></div>
+          ${cityHTML}</div>
         <div class="field"><label for="f-number">Number seen <span>(optional)</span></label><input id="f-number" type="text" inputmode="numeric" maxlength="4"><p class="wrong" hidden></p></div>
         <fieldset class="field"><legend>Seen from <span>(optional)</span></legend><div class="seen-from">
           <label><input type="radio" name="from" value="" checked><span>Not set</span></label><label><input type="radio" name="from" value="shore"><span>Shore</span></label><label><input type="radio" name="from" value="boat"><span>Boat</span></label></div></fieldset>
@@ -59,15 +53,17 @@ export async function render(page) {
     </div>
     <section class="panel block empty" hidden><h2>No sightings yet</h2><p>Entries appear here on a map, in a list by date and in a summary.</p></section>
     <section class="panel block safe"><h2>Backup</h2>
-      <p>Your entries stay on this iPad, and deleting the app may erase them, so keep a backup somewhere else.</p>
+      <p>Your entries stay on this ${DEVICE}, and deleting the app may erase them, so keep a backup somewhere else.</p>
       <div class="buttons"><button type="button" class="button do-backup">Back up my sightings</button><label class="button second"><input type="file" class="hidden-words do-restore" accept=".json,application/json,text/plain">Restore from backup</label></div>
       <p class="backup-words" role="status" hidden></p></section>
+    <section class="panel block move"></section>
     <div class="toast" role="status" hidden></div>`;
 
   const $ = (q) => page.querySelector(q);
   const form = $("form");
-  const [species, date, city, number, notes] = ["species", "date", "city", "number", "notes"].map((n) => $(`#f-${n}`));
-  const found = $("#f-cities");
+  const [species, date, number, notes] = ["species", "date", "number", "notes"].map((n) => $(`#f-${n}`));
+  const place = cityField($("#f-city").closest(".field"), { cities, whales, onPick: (p) => { if (p) wrong(city, ""); } });
+  const city = place.input;
   const map = pinMap($(".track-map"), whales, { onTap: tapped });
 
   const say = (el, text) => { el.hidden = !text; el.textContent = text || ""; };
@@ -87,75 +83,17 @@ export async function render(page) {
     number.value = entry?.number || "";
     notes.value = entry?.notes || "";
     form.elements.from.value = entry?.from || "";
-    setPlace(entry?.place || null);
+    place.set(entry?.place || null);
     $(".entry").hidden = false;
     $(".add").hidden = true;
     say($(".saved"), "");
   }
   function closeForm() {
     editing = null;
-    setPlace(null);
+    place.set(null);
     $(".entry").hidden = true;
     $(".add").hidden = false;
   }
-  function setPlace(p) {
-    picked = p;
-    city.value = p ? where(p) : "";
-    closeFound();
-    picker?.stop();
-    picker = null;
-    $(".choose-map").hidden = true;
-    $(".choose-frame").innerHTML = "";
-    if (p) wrong(city, "");
-  }
-  function closeFound() { found.hidden = true; found.innerHTML = ""; city.setAttribute("aria-expanded", "false"); }
-
-  function search(text) {
-    const q = plain(text).replace(/,/g, "");
-    if (!q) return cities.filter((c) => c.tier === 0);
-    const rank = (c) => (c.key.startsWith(q) ? 0 : c.key.split(/[\s-]+/).some((x) => x.startsWith(q)) ? 1 : c.wide.replace(/,/g, "").includes(q) ? 2 : 9);
-    return cities.map((c, i) => ({ c, i, r: rank(c) })).filter((x) => x.r < 9)
-      .sort((a, b) => (a.r === 2) - (b.r === 2) || (a.c.tier === 0 ? 0 : 1) - (b.c.tier === 0 ? 0 : 1) || a.r - b.r || a.c.tier - b.c.tier || a.i - b.i).slice(0, 8).map((x) => x.c);
-  }
-  let hits = [];
-  function look() {
-    hits = search(city.value);
-    const typed = city.value.trim();
-    found.innerHTML = hits.map((c, i) => `<li><button type="button" data-hit="${i}"><strong>${esc(c.name)}</strong> <span>${esc(c.region)}</span></button></li>`).join("")
-      + (typed ? `<li><button type="button" class="own"><strong>Use “${esc(typed)}”</strong> <span>and set it on a map</span></button></li>` : "");
-    found.hidden = false;
-    city.setAttribute("aria-expanded", "true");
-  }
-  function ownPlace(name) {
-    setPlace(null);
-    city.value = name;
-    const hint = { coast: "Tap the map where you were, or choose World.", world: "Tap near the place to zoom in.", near: "Now tap the exact place." };
-    $(".choose-map").hidden = false;
-    $(".choose-words").textContent = hint.coast;
-    picker = pinMap($(".choose-frame"), whales, { onPick(at, step) {
-      if (!at) { $(".choose-words").textContent = hint[step]; return; }
-      picked = { name, region: "", ...at, own: true };
-      $(".choose-words").textContent = `“${name}” is set. Tap again to move it.`;
-      wrong(city, "");
-    } });
-  }
-  city.addEventListener("focus", () => { if (picker) return; if (!picked) look(); else city.select(); });
-  city.addEventListener("input", () => {
-    if (picker) { picker.stop(); picker = null; $(".choose-map").hidden = true; $(".choose-frame").innerHTML = ""; }
-    picked = null;
-    look();
-  });
-  city.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeFound();
-    if (e.key === "Enter") { e.preventDefault(); if (!found.hidden && hits[0]) setPlace(toPlace(hits[0])); city.blur(); }
-  });
-  const toPlace = ({ name, region, lat, lon }) => ({ name, region, lat, lon, own: false });
-  found.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    if (b.matches(".own")) ownPlace(city.value.trim()); else setPlace(toPlace(hits[+b.dataset.hit]));
-  });
-
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const latest = localToday();
@@ -163,13 +101,13 @@ export async function render(page) {
     const checks = [
       [species, species.value ? "" : "Choose a species, or “Other or not sure”."],
       [date, !date.value ? "Enter a date." : date.value > latest ? "The date cannot be in the future." : date.value < "1900-01-01" ? "Check the year." : ""],
-      [city, picked ? "" : picker ? "Tap the map to set this place." : city.value.trim() ? "Choose a place from the list, or set your own on a map." : "Enter a city or place."],
+      [city, place.missing()],
       [number, !n || (/^\d{1,4}$/.test(n) && +n > 0) ? "" : "Enter a whole number, or leave this empty."],
     ];
     const bad = checks.filter(([field, text]) => !wrong(field, text));
     if (bad.length) { bad[0][0].focus(); return; }
-    const time = new Date().toISOString();
-    const entry = { v: FORMAT, id: editing?.id || newId(), species: species.value, date: date.value, place: picked, number: n ? +n : null,
+    const time = stamp(editing?.updated);
+    const entry = { v: FORMAT, id: editing?.id || newId(), species: species.value, date: date.value, place: place.place, number: n ? +n : null,
       from: form.elements.from.value, notes: notes.value.trim(), created: editing?.created || time, updated: time };
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
@@ -188,13 +126,13 @@ export async function render(page) {
       keepSafe();
     } catch (err) {
       console.warn("Save failed:", err);
-      say($(".form-wrong"), `This sighting was not saved. ${err?.name === "QuotaExceededError" ? "The iPad is out of storage space." : "The iPad could not write to its storage."} Your entry is still in the form, so you can try again.`);
+      say($(".form-wrong"), `This sighting was not saved. ${err?.name === "QuotaExceededError" ? `The ${DEVICE} is out of storage space.` : `The ${DEVICE} could not write to its storage.`} Your entry is still in the form, so you can try again.`);
     } finally { button.disabled = false; }
   });
 
   // ---- what has been saved
   async function refresh() {
-    try { list = await all(); } catch (err) {
+    try { [list, deleted] = await Promise.all([all(), deletions()]); } catch (err) {
       console.warn("Saved sightings could not be read:", err);
       const empty = $(".empty");
       empty.hidden = false;
@@ -206,6 +144,7 @@ export async function render(page) {
     $(".records").hidden = !list.length;
     $(".empty").hidden = !!list.length || !$(".entry").hidden;
     $(".do-backup").disabled = !list.length;
+    move.show(list, deleted);
     if (!list.length) return;
     summary();
     choices();
@@ -221,7 +160,7 @@ export async function render(page) {
     $(".tiles").innerHTML = tiles.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     const months = SHORT.map((_, i) => list.filter((s) => +s.date.slice(5, 7) === i + 1).length);
     const most = Math.max(...months);
-    $(".by-month").innerHTML = months.map((n, i) => `<div aria-label="${MONTHS[i]}: ${count(n, "sighting")}"><b>${n || ""}</b><i style="height:${n ? Math.max(6, (n / most) * 100) : 0}px"></i><span>${SHORT[i]}</span></div>`).join("");
+    $(".by-month").innerHTML = months.map((n, i) => `<div aria-label="${MONTHS[i]}: ${count(n, "sighting")}"><b>${n || ""}</b><i style="height:${n ? Math.max(6, (n / most) * 100) : 0}px"></i><span>${phone ? SHORT[i][0] : SHORT[i]}</span></div>`).join("");
   }
   function choices() {
     const kinds = [...known, "other"].filter((id) => list.some((s) => s.species === id));
@@ -260,9 +199,10 @@ export async function render(page) {
 
   page.addEventListener("click", async (e) => {
     const b = e.target.closest("button");
-    if (!b) { if (!e.target.closest(".field.wide")) closeFound(); return; }
+    if (!b) { if (!e.target.closest(".field.wide")) place.closeFound(); return; }
     const row = b.closest(".entries li");
-    if (b.matches(".add")) { openForm(); $(".empty").hidden = true; species.focus({ preventScroll: true }); }
+    if (b.matches(".add") && simple) location.hash = "#/log";
+    else if (b.matches(".add")) { openForm(); $(".empty").hidden = true; species.focus({ preventScroll: true }); }
     else if (b.matches(".cancel")) { closeForm(); $(".empty").hidden = !!list.length; }
     else if (b.matches(".edit")) { openForm(list.find((s) => s.id === row.dataset.id)); scrollTo({ top: 0 }); }
     else if (b.matches(".delete")) {
@@ -278,7 +218,7 @@ export async function render(page) {
         await remove(entry.id);
         if (editing?.id === entry.id) closeForm();
         await refresh();
-        toast("Sighting deleted.", async () => { await save(entry); await refresh(); });
+        toast("Sighting deleted.", async () => { await save({ ...entry, updated: stamp(entry.updated) }); await refresh(); });
       } catch { toast("The sighting could not be deleted."); }
     } else if (b.matches(".do-backup")) share();
   });
@@ -289,21 +229,8 @@ export async function render(page) {
 
   // ---- backup files
   async function share() {
-    const told = $(".backup-words");
-    const name = `whale-sightings-${localToday()}.json`;
-    const text = backup(list);
-    const done = `Backup made with ${count(list.length, "sighting")}.`;
-    const file = ["application/json", "text/plain"].map((type) => new File([text], name, { type })).find((f) => { try { return navigator.canShare?.({ files: [f] }); } catch { return false; } });
-    if (file) {
-      try { await navigator.share({ files: [file], title: "Whale sightings backup" }); say(told, done); return; }
-      catch (err) { if (err?.name === "AbortError") { say(told, "The backup was not saved, because the share sheet was closed."); return; } }
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-    a.download = name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    say(told, `${done} It was saved to Downloads as ${name}.`);
+    const words = await shareFile(list, deleted, { done: `Backup made with ${count(list.length, "sighting")}.`, closed: "The backup was not saved, because the share sheet was closed." });
+    say($(".backup-words"), words);
   }
   $(".do-restore").addEventListener("change", async (e) => {
     const file = e.target.files[0];
@@ -326,7 +253,8 @@ export async function render(page) {
     }
   });
 
+  const move = sendPanel($(".move"), { species: known, onReceived: refresh });
   await refresh();
-  page.inspect = () => ({ map: map.inspect(), picker: picker?.inspect() });
-  return () => { gone = true; clearTimeout(undoTimer); map.stop(); picker?.stop(); };
+  page.inspect = () => ({ map: map.inspect(), picker: place.inspect() });
+  return () => { gone = true; clearTimeout(undoTimer); map.stop(); place.stop(); };
 }
