@@ -1,17 +1,15 @@
 // This Week: which whales are most likely now, and the best days to look.
-import { PHRASE, RANK, esc, loadAll, longDate, photo, photoCredit, today } from "./data.js";
+import { PHRASE, RANK, esc, loadAll, longDate, photo, photoCredit, rankSpecies, today } from "./data.js";
 import { mount } from "./forecast.js";
 
 const SCALE = ["Rare", "Possible", "Good", "Peak"];
-const reach = (level) => (RANK[level] + 1) / 4;       // Rare is a quarter of the way, Peak is all of it
+export const reach = (level) => (RANK[level] + 1) / 4;       // Rare is a quarter of the way, Peak is all of it
 
 export async function render(page) {
   const [book, seasons, week, credits, monthly, sides] = await loadAll("whales", "seasons", "week", "credits", "monthly", "sideviews");
   const now = today();
   const level = (id) => seasons.species[id].months[now.month];
-  const seen = (id) => monthly.species[id].sightings[now.month];
-  // The rating decides, then local sightings for the month, then the fixed order of the list.
-  const ranked = [...book.order].sort((a, b) => RANK[level(b)] - RANK[level(a)] || seen(b) - seen(a) || book.order.indexOf(a) - book.order.indexOf(b));
+  const ranked = rankSpecies(book, seasons, monthly, now.month);
 
   const row = (id, i) => {
     const whale = book.whales[id];

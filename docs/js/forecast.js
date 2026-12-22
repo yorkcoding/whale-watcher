@@ -1,6 +1,7 @@
 // Best days ahead: how easy it should be to see whales, from a live Open-Meteo forecast.
 // The limits behind each rating are in data/forecast.json.
 import { esc, link, load } from "./data.js";
+import { DEVICE } from "./device.js";
 
 const HOUR = 3600e3;
 const WAIT = 12000;
@@ -80,83 +81,51 @@ export function week(data, rules, now = Date.now()) {
 }
 
 const better = (a, b) => (!b || a.step < b.step || (a.step === b.step && (a.wind ?? 99) + 2 * (a.waves ?? 50) < (b.wind ?? 99) + 2 * (b.waves ?? 50)) ? a : b);
-const open = (halves) => halves.filter((h) => !h.over && h.step !== null);
+export const open = (halves) => halves.filter((h) => !h.over && h.step !== null);
 
-export async function mount(section) {
+/** Wind, waves and visibility for a half-day, in words. */
+export const describe = (h, rules) => [
+  h.wind === null ? "Wind not available" : `${windWord(h.wind)}, ${h.wind} mph${h.gust > h.wind + 7 ? `, gusts to ${h.gust}` : ""}`,
+  h.waves === null ? "Waves not available" : `${waveWord(h.waves)}, ${h.waves} ft`,
+  viewWord(h) + ((h.wet ?? 0) > rules.lower_one_step.rain_chance_over_percent ? ", rain likely" : ""),
+];
+
+/** The forecast for the chosen location, kept up to date. Both layouts draw from this.
+ *  start(draw) calls draw with what is known now, and again whenever that changes. */
+export async function feed() {
   const rules = await load("forecast");
   let place = rules.places.find((p) => p.id === store.get("forecast-place")) || rules.places[0];
   const fine = rules.ratings.findIndex((r) => r.name === "Good");
   let asking = 0;
   let gone = false;
   let busy = false;
-
-  section.innerHTML = `<h2>Best days ahead</h2>
-    <div class="places" role="group" aria-label="Choose a location">${rules.places.map((p) => `<button type="button" data-id="${p.id}">${esc(p.name)}</button>`).join("")}</div>
-    <div class="outlook" aria-live="polite"></div>
-    <p class="caution">This rates how easy it is to see whales, not whether whales will be present. Not for boating safety.</p>
-    <details class="how"><summary>How the ratings work</summary>
-      <p>Each morning runs from sunrise to noon and each afternoon from noon to sunset, using average wind and average wave height just off ${rules.places.map((p) => esc(p.name)).join(", ").replace(/, ([^,]*)$/, " or $1")}.</p>
-      <ul>${rules.ratings.map((r, i) => `<li>${bars(i)}<span><strong>${r.name}</strong>: ${r.wind === null ? "anything above that" : `wind up to ${r.wind} mph and waves up to ${r.waves} feet`}</span></li>`).join("")}</ul>
-      <p>The rating drops one step for fog, or for a chance of rain over ${rules.lower_one_step.rain_chance_over_percent} percent.</p></details>
-    <p class="quiet weather-credit">${link("https://open-meteo.com/", "Weather data by Open-Meteo.com")}, licensed under ${link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")} and simplified into ratings here. Forecast models come from NOAA, ECMWF, Germany's DWD, Météo-France and other weather services, listed in <a href="#/about">About</a>.</p>`;
-  const outlook = section.querySelector(".outlook");
+  let show = () => {};
 
   const key = () => `forecast:${place.id}`;
   const age = (data) => Date.now() - (data?.time || 0);
   const whole = (data) => data?.weather && data?.marine;
+  const latest = () => store.get(key()) || kept.get(place.id);
 
-  function draw({ failed = false } = {}) {
-    section.querySelectorAll(".places button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === place.id));
-    const data = store.get(key()) || kept.get(place.id);
-    if (!data) {
-      outlook.innerHTML = failed
-        ? `<p class="lead">The forecast could not load. ${navigator.onLine ? "Open-Meteo may be busy." : "The iPad is offline."} The rest of the app still works.</p><button type="button" class="button second retry">Try again</button>`
-        : '<p class="lead">Loading the forecast…</p>';
-      return;
-    }
+  function look(failed) {
+    const data = latest();
+    const base = { place, failed, busy: !!busy };
+    if (!data) return { ...base, kind: "none" };
     const when = new Intl.DateTimeFormat("en-US", { timeZone: ZONE, weekday: "long", hour: "numeric", minute: "2-digit" }).format(data.time);
-    const long = new Intl.DateTimeFormat("en-US", { timeZone: ZONE, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(data.time);
     if (age(data) > rules.hide_ratings_after_hours * HOUR) {
-      outlook.innerHTML = busy && !failed ? '<p class="lead">Updating the forecast…</p>'
-        : `<p class="lead">The last forecast is from ${long}. That is more than a day old, so its ratings are hidden.</p><p>A new forecast will load when the iPad is online.</p><button type="button" class="button second retry">Try again</button>`;
-      return;
+      return { ...base, kind: "old", long: new Intl.DateTimeFormat("en-US", { timeZone: ZONE, month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }).format(data.time) };
     }
     let days;
     try { days = week(data, rules); } catch (err) { console.warn("Forecast could not be read:", err); days = []; }
     const all = days.flatMap((d) => open(d.halves).map((h) => ({ ...h, day: d })));
-    if (!all.length) {
-      outlook.innerHTML = `<p class="lead">The forecast has no wind or wave values for this location right now.</p><button type="button" class="button second retry">Try again</button>`;
-      return;
-    }
+    if (!all.length) return { ...base, kind: "empty" };
     const best = all.reduce((a, b) => (better(b, a) === b ? b : a));
-    const label = `${best.day.today ? "this" : best.day.name} ${best.part}`;
-    const calm = [best.wind === null ? "" : windWord(best.wind).toLowerCase(), best.waves === null ? "" : `${best.waves} ft waves`].filter(Boolean).join(" and ");
-    const sentence = best.step <= fine ? `Best conditions: ${label}, ${calm}.`
-      : `No day in this forecast is rated Good or better. The best of them is ${label}, rated ${best.name}, with ${calm}.`;
-    outlook.innerHTML = `<p class="lead best-line">${esc(sentence)}</p>
-      <ol class="days">${days.map((d) => {
-    const top = open(d.halves).reduce((a, h) => better(h, a), null);
-    return `<li class="day"><h3>${d.today ? "Today" : d.name}<small>${new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" }).format(new Date(`${d.date}T12:00:00Z`))}</small></h3>
-        ${d.halves.map((h) => cell(h, h === top, h.part === best.part && d === best.day)).join("")}</li>`;
-  }).join("")}</ol>
-      <p class="quiet stamp">${failed ? `Could not update. This is the forecast from ${when}.` : `Forecast updated ${when}.`}${whole(data) ? "" : ` The ${data.weather ? "wave" : "wind"} forecast did not load, so ratings use ${data.weather ? "wind" : "waves"} only.`}${whole(data) && all.some((h) => h.wind === null || h.waves === null) ? " Some wind or wave values are missing, so those ratings use the values that are available." : ""}</p>`;
+    const stamp = `${failed ? `Could not update. This is the forecast from ${when}.` : `Forecast updated ${when}.`}${whole(data) ? "" : ` The ${data.weather ? "wave" : "wind"} forecast did not load, so ratings use ${data.weather ? "wind" : "waves"} only.`}${whole(data) && all.some((h) => h.wind === null || h.waves === null) ? " Some wind or wave values are missing, so those ratings use the values that are available." : ""}`;
+    return { ...base, kind: "ok", days, best, good: best.step <= fine, label: `${best.day.today ? "this" : best.day.name} ${best.part}`, stamp };
   }
-
-  function cell(h, top, best) {
-    const title = `<h4>${h.part === "morning" ? "Morning" : "Afternoon"}</h4>`;
-    if (h.over) return `<div class="half over">${title}<p>Past</p></div>`;
-    if (h.step === null) return `<div class="half">${title}<p>Not enough data</p></div>`;
-    const lines = [
-      h.wind === null ? "Wind not available" : `${windWord(h.wind)}, ${h.wind} mph${h.gust > h.wind + 7 ? `, gusts to ${h.gust}` : ""}`,
-      h.waves === null ? "Waves not available" : `${waveWord(h.waves)}, ${h.waves} ft`,
-      viewWord(h) + ((h.wet ?? 0) > rules.lower_one_step.rain_chance_over_percent ? ", rain likely" : ""),
-    ];
-    return `<div class="half${top ? " better" : ""}${best ? " best-half" : ""}">${title}
-      <p class="grade">${bars(h.step)}${h.name}</p><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${best ? `<p class="flag">${h.step <= fine ? "Best of the week" : "Best available"}</p>` : ""}</div>`;
-  }
+  const draw = (failed = false) => { if (!gone) show(look(failed)); };
 
   async function refresh(force = false) {
-    const data = store.get(key()) || kept.get(place.id);
+    const data = latest();
     if (busy === place.id || (!force && whole(data) && age(data) < rules.refresh_after_hours * HOUR)) return;
     const mine = ++asking;
     const there = place;
@@ -171,30 +140,90 @@ export async function mount(section) {
     }
     if (mine !== asking) return;
     busy = false;
-    if (!gone) draw({ failed: !weather.value && !marine.value });
+    draw(!weather.value && !marine.value);
+  }
+  const back = () => { if (!document.hidden) { draw(); refresh(); } };
+  return {
+    rules,
+    start(how) {
+      show = how;
+      document.addEventListener("visibilitychange", back);
+      addEventListener("online", back);
+      draw();
+      refresh();
+    },
+    choose(id) {
+      place = rules.places.find((p) => p.id === id);
+      store.set("forecast-place", place.id);
+      draw();
+      refresh();
+    },
+    retry: () => refresh(true),
+    stop() { gone = true; document.removeEventListener("visibilitychange", back); removeEventListener("online", back); },
+  };
+}
+
+/** Best days ahead, as shown on an iPad and in the full version on a phone. */
+export async function mount(section) {
+  const source = await feed();
+  const { rules } = source;
+  section.innerHTML = `<h2>Best days ahead</h2>
+    <div class="places" role="group" aria-label="Choose a location">${rules.places.map((p) => `<button type="button" data-id="${p.id}">${esc(p.name)}</button>`).join("")}</div>
+    <div class="outlook" aria-live="polite"></div>
+    <p class="caution">This rates how easy it is to see whales, not whether whales will be present. Not for boating safety.</p>
+    <details class="how"><summary>How the ratings work</summary>
+      <p>Each morning runs from sunrise to noon and each afternoon from noon to sunset, using average wind and average wave height just off ${rules.places.map((p) => esc(p.name)).join(", ").replace(/, ([^,]*)$/, " or $1")}.</p>
+      <ul>${rules.ratings.map((r, i) => `<li>${bars(i)}<span><strong>${r.name}</strong>: ${r.wind === null ? "anything above that" : `wind up to ${r.wind} mph and waves up to ${r.waves} feet`}</span></li>`).join("")}</ul>
+      <p>The rating drops one step for fog, or for a chance of rain over ${rules.lower_one_step.rain_chance_over_percent} percent.</p></details>
+    <p class="quiet weather-credit">${link("https://open-meteo.com/", "Weather data by Open-Meteo.com")}, licensed under ${link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")} and simplified into ratings here. Forecast models come from NOAA, ECMWF, Germany's DWD, Météo-France and other weather services, listed in <a href="#/about">About</a>.</p>`;
+  const outlook = section.querySelector(".outlook");
+
+  source.start((now) => {
+    section.querySelectorAll(".places button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === now.place.id));
+    if (now.kind !== "ok") { outlook.innerHTML = without(now); return; }
+    const { days, best } = now;
+    const calm = [best.wind === null ? "" : windWord(best.wind).toLowerCase(), best.waves === null ? "" : `${best.waves} ft waves`].filter(Boolean).join(" and ");
+    const sentence = now.good ? `Best conditions: ${now.label}, ${calm}.`
+      : `No day in this forecast is rated Good or better. The best of them is ${now.label}, rated ${best.name}, with ${calm}.`;
+    outlook.innerHTML = `<p class="lead best-line">${esc(sentence)}</p>
+      <ol class="days">${days.map((d) => {
+    const top = open(d.halves).reduce((a, h) => better(h, a), null);
+    return `<li class="day"><h3>${d.today ? "Today" : d.name}<small>${new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" }).format(new Date(`${d.date}T12:00:00Z`))}</small></h3>
+        ${d.halves.map((h) => cell(h, h === top, h.part === best.part && d === best.day, now.good)).join("")}</li>`;
+  }).join("")}</ol>
+      <p class="quiet stamp">${now.stamp}</p>`;
+  });
+
+  function cell(h, top, best, good) {
+    const title = `<h4>${h.part === "morning" ? "Morning" : "Afternoon"}</h4>`;
+    if (h.over) return `<div class="half over">${title}<p>Past</p></div>`;
+    if (h.step === null) return `<div class="half">${title}<p>Not enough data</p></div>`;
+    return `<div class="half${top ? " better" : ""}${best ? " best-half" : ""}">${title}
+      <p class="grade">${bars(h.step)}${h.name}</p><ul>${describe(h, rules).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${best ? `<p class="flag">${good ? "Best of the week" : "Best available"}</p>` : ""}</div>`;
   }
 
   section.addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.id) {
-      place = rules.places.find((p) => p.id === b.dataset.id);
-      store.set("forecast-place", place.id);
-      draw();
-      refresh();
-    } else if (b.matches(".retry")) refresh(true);
+    if (b?.dataset.id) source.choose(b.dataset.id);
+    else if (b?.matches(".retry")) source.retry();
   });
-  const back = () => { if (!document.hidden) { draw(); refresh(); } };
-  document.addEventListener("visibilitychange", back);
-  addEventListener("online", back);
-  draw();
-  refresh();
-  return () => { gone = true; document.removeEventListener("visibilitychange", back); removeEventListener("online", back); };
+  return source.stop;
+}
+
+/** What to say when there are no ratings to show. */
+export function without({ kind, failed, busy, long }) {
+  const retry = '<button type="button" class="button second retry">Try again</button>';
+  if (kind === "none") return failed
+    ? `<p class="lead">The forecast could not load. ${navigator.onLine ? "Open-Meteo may be busy." : `The ${DEVICE} is offline.`} The rest of the app still works.</p>${retry}`
+    : '<p class="lead">Loading the forecast…</p>';
+  if (kind === "old") return busy && !failed ? '<p class="lead">Updating the forecast…</p>'
+    : `<p class="lead">The last forecast is from ${long}. That is more than a day old, so its ratings are hidden.</p><p>A new forecast will load when the ${DEVICE} is online.</p>${retry}`;
+  return `<p class="lead">The forecast has no wind or wave values for this location right now.</p>${retry}`;
 }
 
 const kept = new Map();       // used when the browser will not store anything
 
 /** Four rising bars, so a rating never depends on color or words alone. */
-function bars(step) {
+export function bars(step) {
   return `<svg class="bars" viewBox="0 0 26 20" aria-hidden="true">${[0, 1, 2, 3].map((i) => `<rect class="${i < 4 - step ? "on" : "off"}" x="${i * 7}" y="${15 - i * 5}" width="5" height="${5 + i * 5}" rx="1.5"/>`).join("")}</svg>`;
 }

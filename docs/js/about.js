@@ -39,7 +39,8 @@ export async function render(page) {
       <details class="datasets"><summary>Show all ${n(sets.datasets.length)} datasets</summary><ul></ul></details>
     </section>
     <section class="panel"><h2>Personal Tracking</h2>
-      <p>Your sightings are stored only on this device and are never sent anywhere. Deleting the app or clearing Safari’s website data may erase them, so keep a backup file somewhere else.</p>
+      <p>Your sightings are stored only on this device. They leave it only in a file that you choose to back up or send to your other device. Deleting the app or clearing Safari’s website data may erase them, so keep a backup file somewhere else.</p>
+      <p>On an iPhone, “Use my location” finds the nearest listed place. This happens on the device, only when you tap the button, and your exact position is not saved or sent.</p>
     </section>
     <section class="panel"><h2>Maps</h2>
       <p>The Central Coast shoreline is drawn from the ${link(sources.shoreline.url, sources.shoreline.title)} (public domain). Town positions come from the U.S. Geological Survey’s Geographic Names Information System. The hills are shaded from ${link("https://registry.opendata.aws/terrain-tiles/", "Terrain Tiles")}, using 3DEP, SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey and ETOPO1 data from NOAA. The blues of the sea on this map are decorative and do not show depth.</p>

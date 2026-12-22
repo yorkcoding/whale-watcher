@@ -1,0 +1,344 @@
+/* Whale Watcher on a phone. Every rule here starts with .phone, which launch.js sets only on small screens,
+   so nothing in this file can change the iPad layout. */
+
+:root.phone {
+  --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px);
+  --top: var(--st);
+  --tabs: calc(62px + var(--sb));
+  --side: 14px;
+  --keyboard: 0px;
+}
+.phone body { font-size: 1.0625rem; line-height: 1.45; }
+.phone body::before { height: var(--st); }
+.phone .top { display: none; }
+.phone main { padding: var(--st) max(0px, calc(var(--sr) - 6px)) calc(var(--tabs) + 28px) max(0px, calc(var(--sl) - 6px)); }
+.phone .screen { animation-name: come-in; padding-top: 10px; }        /* no movement: it would carry the fixed Save button with it */
+@keyframes come-in { from { opacity: 0; } to { opacity: 1; } }
+.phone [hidden] { display: none !important; }
+.phone h1 { font-size: 2rem; }
+.phone h2 { font-size: 1.625rem; }
+.phone h3 { font-size: 1.375rem; }
+.phone .panel { padding: 18px 16px; border-radius: 20px; }
+.phone .block { margin-top: 18px; }
+.phone .page-title { padding: 2px 2px 14px; }
+.phone .page-title p { font-size: 1.125rem; margin-top: 4px; }
+.phone .lead { font-size: 1.1875rem; }
+.phone .button { min-height: 50px; padding: 8px 20px; }
+
+/* ---------- opening screen: gone after about a second ---------- */
+.phone #opening { animation: clear-away .3s ease-in .75s forwards; }
+.phone #opening img { animation-duration: 1.1s; }
+.phone .opening-name { animation-duration: .4s; animation-delay: 0s; }
+
+/* ---------- tabs ---------- */
+.phone .tabs { padding: 0 max(8px, var(--sr)) var(--sb) max(8px, var(--sl)); }
+.phone .tabs:not(.three) a { visibility: hidden; }        /* the iPad's five, before app.js swaps in the phone's three */
+.phone .tabs a { flex: 1 1 0; max-width: none; margin: 5px 0; min-height: 48px; gap: 0; font-size: 1.0625rem; border-radius: 16px; overflow: hidden; }
+.phone .tabs svg { width: 26px; height: 26px; flex: none; }
+.phone.typing .tabs { visibility: hidden; }
+
+/* ---------- this week ---------- */
+.phone .quick-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 50px; margin-bottom: 8px; color: var(--ink); }
+.phone .quick-head .where { flex: 0 1 auto; width: auto; max-width: 100%; min-height: 48px; padding: 6px 40px 6px 14px; font-size: 1.0625rem; font-weight: 600; border-radius: 24px; background-position: right 12px center; background-size: 20px; }
+.phone .quick { padding: 12px 16px 14px; }
+.phone .quick h2 { font: 700 1.0625rem/1.3 var(--body); color: #8fe3e4; margin: 0; }
+.phone .quick .quick-best { font: 400 2rem/1.1 var(--display); margin: 2px 0 5px; }
+.phone .quick .quick-rate { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 1.125rem; line-height: 1.35; }
+.phone .quick .none-good { margin: 2px 0 4px; }
+.phone .quick .retry { margin-top: 12px; }
+.phone .sevens { margin-top: 10px; padding: 10px 10px 6px; container-type: inline-size; }
+.phone .seven-head, .phone .seven { display: grid; grid-template-columns: minmax(3.4rem, .8fr) minmax(0, 1.15fr) minmax(0, 1.15fr) 18px; gap: 6px; align-items: center; width: 100%; text-align: left; }
+.phone .seven-head { padding: 0 4px 4px; color: var(--mist); }
+.phone .seven-head h2 { font: 700 1.0625rem/1.3 var(--body); color: #8fe3e4; margin: 0; }
+.phone .sevens li { border-top: 1px solid var(--line); }
+.phone .seven { min-height: 48px; padding: 3px 4px; }
+.phone .seven strong { font-size: 1.125rem; }
+.phone .seven-half { display: flex; align-items: center; gap: 6px; min-height: 36px; border-radius: 10px; }
+.phone .seven-half b { font-weight: 600; }
+.phone .seven-half .bars { width: 20px; height: 16px; }
+.phone .seven-half.finest { box-shadow: 0 0 0 2px var(--sand); margin: 0 -1px 0 -5px; padding: 0 1px 0 5px; }
+/* Larger text, or a very narrow phone: the rating word goes under its bars. */
+@container (max-width: 19rem) {
+  .phone .seven { padding: 6px 4px; }
+  .phone .seven-half { flex-wrap: wrap; gap: 0 6px; }
+  .phone .seven-half b { flex-basis: 100%; }
+}
+.phone .more-mark { width: 18px; flex: none; fill: none; stroke: var(--mist); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.phone [aria-expanded="true"] > .more-mark { transform: rotate(180deg); }
+.phone .seven-more { padding: 4px 4px 14px; display: grid; gap: 12px; }
+.phone .seven-more h3 { font: 700 1.125rem/1.3 var(--body); margin-bottom: 2px; }
+.phone .seven-more dl div { display: grid; grid-template-columns: 5.6rem 1fr; gap: 8px; }
+.phone .seven-more dt { color: var(--mist); }
+.phone .briefs { margin-top: 10px; padding: 14px 14px 16px; }
+.phone .briefs h2 { font-size: 1.5rem; margin-bottom: 8px; }
+.phone .brief { border-top: 1px solid var(--line); }
+.phone .brief-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) minmax(36px, 54px) 18px; align-items: center; gap: 9px; width: 100%; min-height: 60px; padding: 5px 0; text-align: left; }
+.phone .brief-row img { width: 76px; height: auto; }
+.phone .brief-name strong { display: block; font: 400 1.3125rem/1.15 var(--display); }
+.phone .brief-name span { color: var(--mist); }
+.phone .brief-bar { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.phone .brief-bar i { display: block; height: 100%; border-radius: 5px; }
+.phone .brief-more { padding: 2px 0 16px; }
+.phone .brief-more .button { margin-top: 12px; width: 100%; }
+.phone .briefs .show-all { width: 100%; margin: 10px 0 0; }
+.phone .briefs .quiet { margin-top: 12px; padding-top: 0; }
+.phone .fine-print { padding: 14px 4px 0; font-size: 1.0625rem; line-height: 1.4; color: #fff; }
+.phone .fine-print p + p { margin-top: 8px; }
+.phone .fine-print a { color: inherit; }
+/* Taller to tap without moving the words around them, and commas stay beside the link. */
+.phone .fine-print a, .phone .credit a, .phone .from a, .phone .panel p a:not(.button) { display: inline; padding: 12px 0; margin: 0; }
+
+/* ---------- more ---------- */
+.phone .more-list { padding: 4px 16px; }
+.phone .more-list li + li { border-top: 1px solid var(--line); }
+.phone .more-list a, .phone .more-list button { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: center; width: 100%; min-height: 66px; padding: 9px 0; text-align: left; color: inherit; text-decoration: none; line-height: 1.3; }
+.phone .more-list svg { width: 30px; fill: none; stroke: #8fe3e4; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.phone .more-list strong { display: block; font-size: 1.1875rem; }
+.phone .more-list span span { color: var(--mist); }
+
+/* ---------- log: dark on light, so it can be read in full sun ---------- */
+.phone[data-screen="log"]:not(.full) body { background: linear-gradient(180deg, #d9f4f4, #eefafa 300px) #eefafa; color: var(--ink); }
+.phone[data-screen="log"]:not(.full) #sea, .phone[data-screen="log"]:not(.full) #bubbles { display: none; }
+.phone[data-screen="log"]:not(.full) main { padding-bottom: calc(var(--tabs) + 96px); }
+.phone[data-screen="log"].typing main { padding-bottom: calc(var(--keyboard) + 110px) !important; }      /* so the last box can still scroll clear of the keyboard */
+.phone .screen-log { color: var(--ink); }
+.phone .log-part { min-width: 0; border: 0; margin: 0 0 14px; padding: 0; scroll-margin-top: calc(var(--st) + 10px); }
+.phone .log-part legend, .phone .log-label { display: block; font-weight: 700; font-size: 1.125rem; padding: 0 0 6px; }
+.phone .screen-log p.wrong { color: #96150a; font-weight: 700; margin: 0 0 6px; }
+.phone .kept { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 6px 4px 14px; margin-bottom: 10px; border-radius: 14px; background: #fff3cf; border: 2px solid #7a5a00; font-weight: 600; line-height: 1.3; }
+.phone .start-over { flex: none; min-height: 48px; padding: 0 10px; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.phone .whale-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.phone .whale-grid.others { margin-top: 8px; }
+.phone .whale, .phone .not-sure { position: relative; display: block; cursor: pointer; }
+.phone .whale input, .phone .not-sure input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.phone .whale { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 2px #2d5f7d; }
+.phone .whale-pic { display: block; height: 72px; margin: 2px 2px 0; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--navy); }
+.phone .whale-pic .photo-missing { display: none; }
+.phone .whale-name { flex: 1; display: grid; place-items: center; min-height: 34px; padding: 3px 4px; text-align: center; font-size: max(17px, min(1.0625rem, 4.900vw)); font-weight: 700; line-height: 1.15; }
+.phone .whale:has(input:checked) { box-shadow: inset 0 0 0 4px var(--ink); background: var(--ink); color: #fff; }
+.phone .whale:has(input:checked) .whale-pic { margin: 4px 4px 0; height: 70px; }
+.phone .whale:has(input:checked)::after { content: "✓"; position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 1.0625rem/28px var(--body); text-align: center; box-shadow: 0 0 0 2px #fff; }
+.phone .whale:has(input:focus-visible), .phone .not-sure:has(input:focus-visible) { outline: 3px solid #b35c00; outline-offset: 2px; }
+.phone .log-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.phone .more-species, .phone .not-sure span, .phone .use-location, .phone .take, .phone .recent button {
+  display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 50px; padding: 4px 12px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px #2d5f7d; color: var(--ink); font-weight: 700; text-align: center; line-height: 1.2; }
+.phone .not-sure input:checked + span, .phone .recent [aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.phone .recent { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.phone .recent button { width: auto; flex: 1 1 auto; }
+.phone .use-location { margin-top: 8px; }
+.phone .use-location:disabled { opacity: .7; }
+.phone .use-location svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.phone .near { margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: #dcf1f6; font-weight: 600; }
+.phone .near .take { margin-top: 8px; background: var(--ink); color: #fff; box-shadow: none; }
+.phone .screen-log input[type="text"], .phone .screen-log input[type="date"], .phone .screen-log textarea { min-height: 52px; padding: 10px 14px; font-size: 1.125rem; font-weight: 600; background: #fff; color: var(--ink); border-color: #2d5f7d; border-radius: 14px; color-scheme: light; }
+.phone .screen-log ::placeholder { color: #45616f; }
+.phone .log-place.set #f-city { border: 3px solid var(--ink); background: #e2f6f6; }
+.phone .screen-log .found { background: #fff; box-shadow: inset 0 0 0 2px #2d5f7d; }
+.phone .screen-log .found span { color: #2b4a5c; }
+.phone .screen-log .found button { border-color: #9dbac8; }
+.phone .log-date { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 14px; }
+.phone .log-date .log-label { padding: 0; }
+.phone .log-date .wrong { grid-column: 1 / -1; margin-top: 6px !important; }
+.phone .log-more summary { display: flex; align-items: center; min-height: 50px; font-weight: 700; font-size: 1.125rem; cursor: pointer; }
+.phone .log-more summary { justify-content: space-between; padding: 0 14px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px #2d5f7d; list-style: none; }
+.phone .log-more summary::-webkit-details-marker { display: none; }
+.phone .log-more .more-mark { stroke: var(--ink); width: 20px; }
+.phone .log-more[open] .more-mark { transform: rotate(180deg); }
+.phone .log-more[open] summary { margin-bottom: 14px; }
+.phone .log-more .field { margin: 6px 0 14px; }
+.phone .log-more legend span { font-weight: 400; }
+.phone .screen-log .seen-from { background: #fff; box-shadow: inset 0 0 0 2px #2d5f7d; border-radius: 14px; }
+.phone .screen-log .seen-from span { color: var(--ink); min-height: 50px; }
+.phone .screen-log .seen-from input:checked + span { background: var(--ink); color: #fff; }
+.phone .save-bar { position: fixed; z-index: 6; left: 0; right: 0; bottom: max(var(--tabs), var(--keyboard)); padding: 8px max(14px, var(--sr)) 8px max(14px, var(--sl)); background: #cfeaee; border-top: 2px solid #2d5f7d; }
+.phone .save-bar button { width: 100%; min-height: 58px; border-radius: 29px; background: var(--ink); color: #fff; font-size: 1.3125rem; font-weight: 700; }
+.phone .save-bar button:disabled { opacity: .6; }
+.phone .save-bar .form-wrong { color: #96150a; font-weight: 700; text-align: center; margin: 0 0 6px; line-height: 1.3; }
+.phone .after-save { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+.phone .save-bar .undo { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.phone .log-done { text-align: center; outline: none; padding: 6px 0; font-size: 1.1875rem; }
+.phone .done-pic { height: min(200px, 26vh); border-radius: 20px; overflow: hidden; margin-bottom: 16px; }
+.phone .log-done h2 { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 2.125rem; margin-bottom: 10px; }
+.phone .log-done h2 svg { width: 38px; height: 38px; padding: 6px; border-radius: 50%; background: #0b6b3a; fill: none; stroke: #fff; stroke-width: 3.500; stroke-linecap: round; stroke-linejoin: round; }
+.phone .log-done .suggest { margin-top: 14px; }
+.phone .log-done a { display: inline-flex; align-items: center; min-height: 48px; color: var(--ink); font-weight: 700; }
+
+@media (orientation: portrait) { .phone .tiles div:last-child:nth-child(n + 4) { grid-column: 1 / -1; } }
+@media (orientation: portrait) and (max-height: 720px) {
+  .phone .whale-pic { height: 54px; }
+  .phone .whale:has(input:checked) .whale-pic { height: 52px; }
+  .phone .screen-log .quick-head { min-height: 40px; margin-bottom: 2px; }
+  .phone .screen-log h1 { font-size: 1.75rem; }
+  .phone .log-part { margin-bottom: 10px; }
+}
+
+/* ---------- maps ---------- */
+.phone[data-screen="map"] main { padding: var(--st) 0 0; }
+.phone .screen-map { padding: 0; }
+.phone .living { height: calc(100vh - var(--st) - var(--tabs)); height: calc(100dvh - var(--st) - var(--tabs)); }
+.phone .map-bar { position: absolute; z-index: 3; top: 8px; left: max(10px, var(--sl)); right: max(10px, var(--sr)); display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none; }
+.phone .showing { padding: 6px 14px; border-radius: 18px; background: rgba(4, 32, 58, .92); font-weight: 600; line-height: 1.25; }
+.phone .open-options { flex: none; pointer-events: auto; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 14px; border-radius: 24px; background: #8fe3e4; color: var(--ink); font-weight: 700; }
+.phone .open-options svg { width: 24px; fill: #8fe3e4; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.phone .options-shade { position: fixed; z-index: 7; inset: 0; background: rgba(0, 14, 30, .3); }
+.phone .options { position: fixed; z-index: 8; left: 0; right: 0; bottom: var(--tabs); max-height: min(70vh, calc(100vh - var(--tabs) - var(--st) - 20px)); display: flex; flex-direction: column; background: #05294a; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgba(0, 10, 25, .55); transform: translateY(110%); visibility: hidden; transition: transform .3s cubic-bezier(.2, .8, .3, 1), visibility 0s .3s; }
+.phone .options.open { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2, .8, .3, 1); }
+.phone .options header { display: flex; align-items: center; justify-content: space-between; padding: 8px max(10px, var(--sr)) 6px max(18px, var(--sl)); border-bottom: 1px solid var(--line); }
+.phone .options h2 { margin: 0; }
+.phone .close-options { width: 48px; height: 48px; border-radius: 50%; background: rgba(143, 227, 228, .18); display: grid; place-items: center; }
+.phone .close-options svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.phone .options-body { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px max(16px, var(--sr)) 18px max(16px, var(--sl)); }
+.phone .options-body h3, .phone .options .species h2 { font: 700 1.0625rem/1.3 var(--body); color: #8fe3e4; margin: 12px 0 7px; }
+.phone .options .views, .phone .options .filters, .phone .options .regions, .phone .options .species, .phone .options .species > div { position: static; width: auto; padding: 0; background: none; border-radius: 0; box-shadow: none; }
+.phone .options .views, .phone .options .regions, .phone .options .filters, .phone .options .species > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.200rem, 100%), 1fr)); gap: 8px; }
+.phone .options .views button, .phone .options .regions button, .phone .options .filters button, .phone .options .species button { min-height: 50px; padding: 5px 12px; border-radius: 14px; background: rgba(143, 227, 228, .1); font-size: 1.0625rem; font-weight: 600; white-space: normal; text-align: left; line-height: 1.2; }
+.phone .options .views [aria-pressed="true"], .phone .options .regions [aria-pressed="true"], .phone .options .filters [aria-pressed="true"], .phone .options .species [aria-pressed="true"] { background: #8fe3e4; color: var(--ink); box-shadow: none; }
+.phone .options .filters { grid-template-columns: repeat(auto-fit, minmax(min(10.200rem, 100%), 1fr)); }
+.phone .options .map-note { text-align: left; font-size: 1.0625rem; padding-top: 14px; }
+
+.phone .months { left: max(8px, var(--sl)); right: max(8px, var(--sr)); bottom: 8px; padding: 5px 12px 3px 8px; border-radius: 20px; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0 12px; }
+.phone .play { width: 48px; height: 48px; }
+.phone .play svg { width: 23px; height: 23px; }
+.phone .when h1, .phone .months.flow .when h2 { font-size: 1.5rem; line-height: 1.05; }
+.phone .when p { font-size: 1.0625rem; line-height: 1.25; }
+.phone .aslist { margin: -13px 0; font-size: 1.0625rem; flex-wrap: wrap; gap: 0 10px; }
+.phone .allyear { min-height: 48px; padding: 0 14px; }
+.phone .stops { display: none; }
+.phone .slider { grid-column: 1 / -1; }
+.phone .slider input { width: 100%; }
+.phone .calm { left: 14px; right: 14px; top: 22%; width: auto; max-width: none; padding: 16px 18px; }
+.phone .calm h2 { font-size: 1.5rem; }
+.phone .sheet { max-height: 66%; }
+.phone .sheet header { padding: 8px 10px 8px 18px; }
+.phone .sheet header h2 { font-size: 1.5rem; margin: 0; }
+.phone .sheet ul { padding: 0 max(16px, var(--sr)) 16px max(18px, var(--sl)); }
+
+.phone .screen-global .page-title { padding: 2px 2px 8px; }
+.phone .screen-global .page-title p { display: none; }
+.phone .globe-layout { gap: 10px; position: relative; margin: 0 -8px; }
+.phone .globe-side { display: none; }
+.phone .globe { height: max(300px, calc(100vh - var(--st) - var(--tabs) - 230px)); height: max(300px, calc(100svh - var(--st) - var(--tabs) - 230px)); border-radius: 20px; }
+.phone .globe-layout > .map-bar { left: 8px; right: 8px; }
+.phone .legend { gap: 10px; font-size: 1.0625rem; }
+.phone .legend i { width: 90px; }
+.phone .globe-note { font-size: 1.0625rem; }
+.phone .told { left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 6px 6px 10px 16px; font-size: 1.0625rem; line-height: 1.3; }
+.phone .told.up { top: 66px; }
+.phone .told.right { left: auto; right: 10px; }
+.phone .told strong { font-size: 1.375rem; }
+.phone .told .close { width: 48px; height: 48px; }
+.phone .spot { padding: 16px 0; }
+
+/* ---------- whales and about ---------- */
+.phone .gallery { grid-template-columns: repeat(auto-fill, minmax(min(9.500rem, 100%), 1fr)); gap: 10px; }
+.phone .gallery .card { min-height: 160px; border-radius: 18px; }
+.phone .gallery .card h3 { font-size: 1.3125rem; gap: 8px; }
+.phone .gallery .card p { display: none; }
+.phone .card-words { left: 12px; right: 10px; bottom: 11px; }
+.phone .portrait { height: min(420px, 50vh); border-radius: 22px; }
+.phone .portrait-words { left: 18px; right: 16px; bottom: 16px; }
+.phone .portrait-words h1 { font-size: 2.375rem; }
+.phone .portrait-words .latin { font-size: 1.1875rem; }
+.phone .credit, .phone .from { font-size: 1.0625rem; }
+.phone .pair { gap: 18px; margin-top: 18px; }
+.phone .under-photo { margin-top: 10px; padding: 8px 14px; border-radius: 14px; background: rgba(4, 34, 62, .8); }
+.phone .minimap { height: 380px; }
+.phone .facts > div { grid-template-columns: 1fr; }
+.phone .facts dt { font-size: 1.3125rem; }
+.phone .notable li p { font-size: 1.125rem; }
+.phone .about .panel { margin-bottom: 16px; }
+.phone .about li a { padding: 12px 0; margin: -12px 0; min-width: 48px; }
+
+/* ---------- my sightings, and personal tracking in the full version ---------- */
+.phone .add { width: 100%; min-height: 56px; }
+.phone .entry form, .phone .filters-row { grid-template-columns: 1fr; gap: 14px; }
+.phone .entry form > * { grid-column: auto; }
+.phone select, .phone .field input[type="text"], .phone .field input[type="date"], .phone textarea { font-size: 1.125rem; }
+.phone .tiles, .phone .tiles div, .phone .tiles div:nth-child(n + 4) { grid-column: auto; }
+.phone .tiles { grid-template-columns: repeat(auto-fit, minmax(min(8.500rem, 100%), 1fr)); gap: 8px; }
+.phone .tiles div { padding: 10px 14px 12px; border-radius: 14px; }
+.phone .tiles dt { font-size: 1.0625rem; }
+.phone .tiles dd { font-size: 1.375rem; }
+.phone .summary h3 { margin: 18px 0 8px; }
+.phone .by-month { gap: 4px; min-height: 140px; }
+.phone .pinmap { height: 320px; }
+.phone .choose-frame { height: min(400px, 56vh); }
+.phone .pinmap .views { top: 8px; left: 8px; color: #fff; }
+.phone .pinmap .views button:not([aria-pressed="true"]) { color: #fff; }
+.phone .pinmap .out { top: auto; bottom: 10px; right: 10px; }
+.phone .entries li { grid-template-columns: 30px 1fr; padding: 14px 0; }
+.phone .entry-buttons { grid-column: 2; margin-top: 8px; }
+.phone .entry-buttons .button { min-height: 48px; }
+.phone .toast { width: calc(100% - 24px); justify-content: space-between; padding-left: 20px; }
+.phone .safe .button, .phone .move .button { width: 100%; }
+.phone .screen-send .move { display: flex; flex-direction: column; }
+.phone .screen-send .move > .buttons { order: -2; margin: 0; }
+.phone .screen-send .move > .move-words { order: -1; margin: 12px 0 0; }
+.phone .screen-send .move > h2 { margin-top: 20px; }
+
+/* ---------- the full version ---------- */
+.phone .likely { --names: 0px; --whale-wide: 84px; --more: 0px; }
+.phone .likely-head { margin-bottom: 12px; }
+.phone .likely-head h1 { font-size: 1.875rem; }
+.phone .likely-head p { font-size: 1.125rem; }
+.phone .trail-scale { font-size: 1.0625rem; }
+.phone .trail-scale span:last-child { transform: translateX(-100%); }
+.phone .trail { grid-template-columns: 30px 1fr 26px; min-height: 0; padding: 8px 0; }
+.phone .trail-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; padding-right: 10px; }
+.phone .trail-name strong { font-size: 1.4375rem; }
+.phone .trail-name span { font-size: 1.0625rem; }
+.phone .trail-more { grid-column: 3; grid-row: 1; }
+.phone .trail-water { grid-column: 1 / -1; height: 48px; }
+.phone .trail-panel, .phone .trail-panel.with-photo { padding: 4px 0 20px; }
+.phone .trail-panel.with-photo { grid-template-columns: 1fr; gap: 12px; }
+.phone .trail-panel figure > div { height: 220px; }
+.phone .places { display: flex; }
+.phone .places button { flex: 1 1 auto; padding: 0 14px; }
+.phone .panel .best-line { font-size: 1.25rem; margin-bottom: 14px; }
+.phone .day { grid-template-columns: 1fr; gap: 4px; padding: 8px; }
+.phone .day h3 { display: flex; align-items: baseline; justify-content: space-between; padding: 4px 8px; }
+.phone .day h3 small { font-size: 1.0625rem; }
+
+/* ---------- on its side ---------- */
+@media (orientation: landscape) {
+  :root.phone { --tabs: calc(52px + var(--sb)); }
+  .phone .tabs a { flex-direction: row; gap: 10px; margin: 2px 0; min-height: 48px; }
+  .phone .gallery { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+  .phone .opening-name { bottom: 9vh; }
+
+  .phone .log { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 20px; align-items: start; }
+  .phone .save-bar { padding-top: 5px; padding-bottom: 5px; }
+  .phone .save-bar button { min-height: 50px; }
+  .phone .log-done { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0 24px; text-align: left; align-items: center; }
+  .phone .log-done > * { grid-column: 2; }
+  .phone .log-done h2 { justify-content: flex-start; }
+  .phone .log-done > .done-pic { grid-column: 1; grid-row: 1 / span 6; height: 200px; margin: 0; }
+
+  .phone .months { grid-template-columns: 48px minmax(9.500rem, auto) 1fr auto; padding: 4px 12px 4px 8px; }
+  .phone .slider { grid-column: 3; grid-row: 1; }
+  .phone .allyear { grid-column: 4; }
+  .phone .calm { left: max(14px, var(--sl)); right: auto; top: 62px; max-width: 420px; }
+  .phone .sheet { max-height: 88%; }
+  .phone .options { max-height: calc(100vh - var(--tabs) - var(--st) - 8px); }
+  .phone .globe { height: max(200px, calc(100vh - var(--st) - var(--tabs) - 88px)); height: max(200px, calc(100svh - var(--st) - var(--tabs) - 88px)); }
+  .phone .screen-global .page-title { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .phone .globe-layout > .legend, .phone .globe-layout > .globe-note { order: 1; }
+  .phone .whale-pic { height: 56px; }
+  .phone .whale:has(input:checked) .whale-pic { height: 54px; }
+  .phone .screen-log .quick-head { min-height: 38px; margin-bottom: 2px; }
+  .phone .told { max-width: 340px; }
+  .phone .day { grid-template-columns: 1fr 1fr; }
+  .phone .day h3 { grid-column: 1 / -1; }
+  .phone .trail-panel.with-photo { grid-template-columns: 1fr 1.4fr; }
+  .phone .portrait { height: 280px; }
+  .phone .minimap { height: min(330px, 80vh); }
+  .phone .choose-frame { height: 74vh; }
+  .phone .filters-row { grid-template-columns: 1fr 1fr; }
+}
+/* With the keyboard up on its side there is very little room left. */
+@media (orientation: landscape) { .phone.typing .save-bar button { min-height: 48px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .phone #opening { animation: clear-away .01s linear .95s forwards !important; }
+  .phone .options { transition: none; }
+}

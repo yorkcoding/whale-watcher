@@ -6,6 +6,13 @@ export const SHORT = MONTHS.map((m) => m.slice(0, 3));
 export const RANK = { Peak: 3, Good: 2, Possible: 1, Uncommon: 0.5, Rare: 0 };
 export const PHRASE = { Peak: "Peak season", Good: "Good month", Possible: "Possible", Uncommon: "Uncommon", Rare: "Rare this month" };
 
+/** Local species, most likely first. The rating decides, then local sightings for the month, then the fixed order of the list. */
+export function rankSpecies(book, seasons, monthly, month) {
+  const level = (id) => RANK[seasons.species[id].months[month]];
+  const seen = (id) => monthly.species[id].sightings[month];
+  return [...book.order].sort((a, b) => level(b) - level(a) || seen(b) - seen(a) || book.order.indexOf(a) - book.order.indexOf(b));
+}
+
 const loaded = new Map();
 
 /** Fetch a data file once. A failure is forgotten, so "Try again" really tries again. */

@@ -1,9 +1,10 @@
 // Keeps the whole guide on the iPad so it works with no signal.
 // Before publishing, run "python scripts/bump_version.py". It raises VERSION and
 // refreshes FILES, which tells every device to fetch the new edition.
-const VERSION = 19; // contents 4b46c980e608
+const VERSION = 24; // contents f22e3c88a2f6
 const FILES = [
   "./",
+  "css/phone.css",
   "css/style.css",
   "data/coast.json",
   "data/credits.json",
@@ -75,18 +76,26 @@ const FILES = [
   "js/about.js",
   "js/app.js",
   "js/cells.js",
+  "js/cityfield.js",
   "js/data.js",
+  "js/device.js",
   "js/dots.js",
+  "js/filterpanel.js",
   "js/forecast.js",
   "js/global.js",
   "js/launch.js",
+  "js/log.js",
   "js/map.js",
   "js/mapart.js",
+  "js/more.js",
+  "js/phoneweek.js",
   "js/pinmap.js",
   "js/playbar.js",
   "js/projection.js",
   "js/ring.js",
+  "js/send.js",
   "js/shapes.js",
+  "js/sightings.js",
   "js/sketch.js",
   "js/store.js",
   "js/tracking.js",

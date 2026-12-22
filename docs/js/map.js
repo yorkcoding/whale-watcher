@@ -5,6 +5,8 @@ import { glintTile, makeArt, sizeCanvas } from "./mapart.js";
 import { dotAt, drawDots, group } from "./dots.js";
 import { shapeSVG } from "./shapes.js";
 import { PAUSE, PLAY } from "./playbar.js";
+import { phone } from "./device.js";
+import { filterPanel } from "./filterpanel.js";
 
 const VIEWS = {
   coast: { label: "Whole Coast", box: [-122, 34.5, -120.45, 36] },
@@ -14,6 +16,7 @@ const VIEWS = {
 const STEP = 1500;       // time on each month while playing
 const FADE = 700;
 const ZOOM = 1300;
+const LETTERS = phone ? 17 : 20;      // size of the town names
 
 export async function render(page, { query }) {
   const [book, coast, sky] = await loadAll("whales", "coast", "sightings");
@@ -21,6 +24,8 @@ export async function render(page, { query }) {
   const all = sky.sightings;
   let repaint = () => {};
   const art = await makeArt(coast, { onSharper: () => repaint() });
+  // The ocean name is drawn, so its lettering has to be asked for.
+  if (phone) document.fonts?.load('italic 38px "Caslon Text"').catch(() => {});
   await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1200))]);
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -64,6 +69,7 @@ export async function render(page, { query }) {
 
   const $ = (q) => page.querySelector(q);
   const box = $(".living");
+  const panel = phone && filterPanel(box, [["View", $(".views")], ["Species", $(".filters")], ["", $(".map-note")]]);
   const canvases = { water: $(".water"), glow: $(".shoreglow"), land: $(".land"), dots: $(".dots") };
   const slider = $(".slider input");
   const sheet = $(".sheet");
@@ -92,8 +98,17 @@ export async function render(page, { query }) {
       const b = box.getBoundingClientRect();
       return { left: a.left - b.left, top: a.top - b.top, bottom: a.bottom - b.top };
     };
-    const filters = at($(".filters"));
     const floor = at($(".months")).top - 14;
+    if (phone) {
+      const side = w > h;
+      const top = side ? 14 : at($(".map-bar")).bottom + 6;
+      clearTo = floor;
+      // The whole coast leaves room on the right for the town names.
+      const seen = fit(place === "coast" ? [-122, 34.5, side ? -120.45 : -120, 36] : VIEWS[place].box, { x: 12, y: top, w: w - (side ? 170 : 24), h: floor - top }, 0.5);
+      const edge = toScreen(seen, project(coast.frame[2], 35))[0] - 4;      // the painted land ends here
+      return edge < w ? { ...seen, x: seen.x - (w - edge) / seen.scale } : seen;
+    }
+    const filters = at($(".filters"));
     const wide = w > h * 1.2;
     const ceiling = wide ? 18 : at($(".views")).bottom + 12;
     const room = { x: 14, y: ceiling, w: (wide || place !== "coast" ? filters.left : w) - 28, h: floor - ceiling };
@@ -109,7 +124,7 @@ export async function render(page, { query }) {
     art.land(ctx, view, w, h);
     const far = viewFor("coast").scale;
     art.oceanName(ctx, w > h * 1.2 ? w * 0.17 : w * 0.17, h * (w > h * 1.2 ? 0.52 : 0.6), w > h * 1.2 ? 46 : 38, 0.5 * Math.max(0, 1.6 - view.scale / far) / 0.6);
-    art.names(ctx, view, names);
+    art.names(ctx, view, names, LETTERS);
   }
   repaint = () => { if (view) paintBase(); };
 
@@ -117,7 +132,15 @@ export async function render(page, { query }) {
   function arrange() {
     const sets = [all, ...SHORT.map((_, m) => all.filter((s) => monthOf(s) === m))].map((s) => group(s, goal));
     // A name with no room, or hidden behind the month panel, is left out of a close-up.
-    labels = art.placeNames(goal, w, h, sets).filter((t) => t.box[2] < w - 4 && t.box[3] < clearTo);
+    const spots = art.placeNames(goal, w, h, sets, LETTERS);
+    if (phone) spots.forEach((t) => {                 // a narrow screen: slide a long name back in from the edge
+      const over = Math.min(t.box[2] - (w - 8), t.lx - t.x - 14);
+      if (over > 0) { t.lx -= over; t.dx -= over; t.box[0] -= over; t.box[2] -= over; }
+    });
+    const o = box.getBoundingClientRect();
+    const covers = phone ? [...box.querySelectorAll(".map-bar .showing, .map-bar .open-options")].map((e) => e.getBoundingClientRect()) : [];
+    const covered = (t) => covers.some((c) => t.box[0] < c.right - o.left && t.box[2] > c.left - o.left && t.box[1] < c.bottom - o.top && t.box[3] > c.top - o.top);
+    labels = spots.filter((t) => t.box[2] < w - 4 && t.box[3] < clearTo && !covered(t));
     return Object.fromEntries(labels.map((t) => [t.name, { dx: t.dx, dy: t.dy, alpha: 1 }]));
   }
   function glideNames(t) {
@@ -208,6 +231,7 @@ export async function render(page, { query }) {
       b.classList.toggle("none", !n);
       b.setAttribute("aria-pressed", (state.species || "") === id);
     });
+    if (panel) panel.say(`${state.species ? whales[state.species].name : "All whales"}, ${VIEWS[state.place].label}`);
     const calm = $(".calm");
     const inSight = shown.some((s) => {
       const [x, y] = toScreen(goal, project(s.lon, s.lat));
@@ -237,6 +261,7 @@ export async function render(page, { query }) {
   // ---- the list of sightings behind a dot
   function openSheet(sightings, title) {
     if (state.playing) { setPlaying(false); words(); }
+    if (panel) panel.close();
     const rows = [...sightings].sort((a, b) => b.date.localeCompare(a.date));
     $(".sheet h2").textContent = title || count(rows.length, "sighting");
     $(".sheet ul").innerHTML = rows.map((s) => `<li>${shapeSVG(whales[s.species], 26)}

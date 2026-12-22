@@ -1,5 +1,6 @@
 // Navigation and the parts of the page every screen shares.
 import { today } from "./data.js";
+import { DEVICE, full, phone } from "./device.js";
 
 const view = document.getElementById("view");
 const root = document.documentElement;
@@ -11,6 +12,24 @@ const screens = {
   tracking: () => import("./tracking.js"),
   about: () => import("./about.js"),
 };
+// Phones have two screens of their own for This Week and logging, and two more behind the More tab.
+if (phone) {
+  const { week, tracking } = screens;
+  Object.assign(screens, {
+    week: () => (full() ? week() : import("./phoneweek.js")),
+    log: () => (full() ? tracking() : import("./log.js")),
+    more: () => import("./more.js"),
+    send: () => import("./send.js"),
+  });
+  const icon = (paths) => `<svg viewBox="0 0 32 32" aria-hidden="true">${paths}</svg>`;
+  const nav = document.querySelector(".tabs");
+  nav.innerHTML = `<a href="#/week" data-tab="week">${nav.querySelector("svg").outerHTML}<span>This Week</span></a>
+    <a href="#/log" data-tab="log">${icon('<circle cx="16" cy="16" r="12.500"/><path d="M16 10v12M10 16h12"/>')}<span>Log</span></a>
+    <a href="#/more" data-tab="more">${icon('<path d="M5 9h22M5 16h22M5 23h22"/>')}<span>More</span></a>`;
+  nav.classList.add("three");
+}
+/** The tab a screen belongs to. */
+const tabFor = (name) => (!phone || ["week", "log"].includes(name) ? name : name === "tracking" && full() ? "log" : "more");
 
 let leave = null;            // tidies up the screen being left
 let visit = 0;               // ignores a slow screen if another was opened since
@@ -36,7 +55,7 @@ async function show() {
   leave = null;
   root.dataset.screen = name;
   document.querySelectorAll(".tabs a").forEach((a) => {
-    if (a.dataset.tab === name) a.setAttribute("aria-current", "page");
+    if (a.dataset.tab === tabFor(name)) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
   try {
@@ -54,7 +73,7 @@ async function show() {
     if (mine !== visit) return;
     console.warn("Screen could not load:", err);
     view.innerHTML = `<div class="screen"><section class="panel sorry"><h1>This page could not load</h1>
-      <p>Check that the iPad is online, then try again.</p>
+      <p>Check that the ${DEVICE} is online, then try again.</p>
       <button class="button" type="button" id="again">Try again</button></section></div>`;
     document.getElementById("again").onclick = () => show();
   }
@@ -81,7 +100,7 @@ addEventListener("error", (e) => {
   if (!img.classList.contains("photo")) return;
   const note = document.createElement("p");
   note.className = "photo-missing";
-  note.textContent = "This photo could not load. It will appear when the iPad is online.";
+  note.textContent = `This photo could not load. It will appear when the ${DEVICE} is online.`;
   img.replaceWith(note);
 }, true);
 

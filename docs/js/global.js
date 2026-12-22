@@ -5,6 +5,8 @@ import { cellAt, drawCells, layOut, legendGradient } from "./cells.js";
 import { sizeCanvas } from "./mapart.js";
 import { shapeSVG } from "./shapes.js";
 import { PAUSE, PLAY } from "./playbar.js";
+import { phone } from "./device.js";
+import { filterPanel } from "./filterpanel.js";
 
 const STEP = 1500;
 const FADE = 600;
@@ -50,6 +52,8 @@ export async function render(page, { query }) {
   const $ = (q) => page.querySelector(q);
   const box = $(".globe");
   const slider = $(".slider input");
+  const panel = phone && filterPanel($(".globe-layout"), [["Region", $(".regions")], ["", $(".species")]]);
+  if (panel) $(".species").hidden = false;
   let w = 0;
   let h = 0;
   let view = null;
@@ -62,6 +66,7 @@ export async function render(page, { query }) {
   let nextStep = 0;
   let turn = 0;
   let going = false;
+  let dirty = false;          // the map has been dragged and needs painting again
   let gone = false;
 
   const kind = () => grid.species[state.species];
@@ -100,6 +105,7 @@ export async function render(page, { query }) {
       if (t >= 1) zoom = null;
       world.paint($(".base"), view, cam, w, h);
     }
+    if (dirty) { dirty = false; world.paint($(".base"), view, cam, w, h); }
     layers = layers.filter((l) => l.to || strength(l, now) > 0);
     const ctx = sizeCanvas($(".cells"), w, h);
     ctx.clearRect(0, 0, w, h);
@@ -119,19 +125,26 @@ export async function render(page, { query }) {
     wake();
   }
 
+  /** On an upright phone the map fills the height of its frame, and is dragged sideways to see the rest. */
+  function fitPhone(next) {
+    const high = ((next.rect[3] - next.rect[1]) / (next.rect[2] - next.rect[0])) * 10000;
+    const scale = w > h * 1.2 ? Math.min(w / 10000, h / high) : Math.max(w / 10000, h / high);
+    return hold({ scale, x: 5000 - w / 2 / scale, y: high / 2 - h / 2 / scale }, next, w, h);
+  }
+
   /** Move to a region, fading between maps, then close in on a destination if there is one. */
   async function go(region, spot = null) {
     const mine = ++turn;
     going = true;
     const next = await world.prepare(region);
     if (mine !== turn || gone || !w) return;
-    const whole = fitView(next, w, h);
+    const whole = phone ? fitPhone(next) : fitView(next, w, h);
     let goal = whole;
     if (spot) {
       const [x, y] = place(next, spot.lon, spot.lat);
-      const scale = whole.scale * (region === "world" ? CLOSE * 1.8 : CLOSE);
-      goal = hold({ scale, x: x - (w * 0.7) / scale,      // leaves room for the words on the left
-        y: y - h / 2 / scale }, next, w, h);
+      const scale = (phone ? Math.max(w, 600) / 10000 : whole.scale) * (region === "world" ? CLOSE * 1.8 : CLOSE);
+      goal = hold({ scale, x: x - (w * (phone && w < h * 1.2 ? 0.5 : 0.7)) / scale,      // leaves room for the words on the left
+        y: y - (h * (phone && w < h * 1.2 ? 0.28 : 0.5)) / scale }, next, w, h);
     }
     const moved = view?.id !== next.id;
     if (moved && view && !still.matches) {
@@ -158,6 +171,7 @@ export async function render(page, { query }) {
   function words() {
     const month = MONTHS[state.month];
     const whale = whales[state.species];
+    if (panel) panel.say(`${whale.name}, ${REGIONS[state.region]}`);
     const total = counts().reduce((a, b) => a + b, 0);
     $(".pick-name").innerHTML = `${shapeSVG(whale, 26)}${esc(whale.name)}`;
     $(".when h2").textContent = state.whole ? "All year" : month;
@@ -237,6 +251,17 @@ export async function render(page, { query }) {
   let press = null;
   const top = $(".cells");
   top.addEventListener("pointerdown", (e) => { press = [e.clientX, e.clientY]; });
+  if (phone) {
+    let drag = null;
+    top.addEventListener("pointerdown", (e) => { drag = cam && !zoom && e.isPrimary ? { x: e.clientX, from: cam } : null; });
+    top.addEventListener("pointermove", (e) => {
+      if (!drag || !view || zoom || Math.abs(e.clientX - drag.x) < 6) return;
+      cam = hold({ ...drag.from, x: drag.from.x - (e.clientX - drag.x) / cam.scale }, view, w, h);
+      dirty = true;
+      wake();
+    });
+    ["pointerup", "pointercancel"].forEach((t) => top.addEventListener(t, () => { drag = null; }));
+  }
   top.addEventListener("pointerup", (e) => {
     if (!press || Math.hypot(e.clientX - press[0], e.clientY - press[1]) > 14 || !view) return;
     press = null;
@@ -256,7 +281,7 @@ export async function render(page, { query }) {
   });
 
   const species = $(".species");
-  const showSpecies = (on) => { species.hidden = !on; $(".pick").setAttribute("aria-expanded", on); };
+  const showSpecies = (on) => { if (panel) return; species.hidden = !on; $(".pick").setAttribute("aria-expanded", on); };
   page.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) {
@@ -265,7 +290,7 @@ export async function render(page, { query }) {
       return;
     }
     if (b.matches(".pick")) showSpecies(species.hidden);
-    else if (b.dataset.species) { state.species = b.dataset.species; state.everywhere = false; showSpecies(false); $(".pick").focus({ preventScroll: true }); forget(); refresh(); }
+    else if (b.dataset.species) { state.species = b.dataset.species; state.everywhere = false; showSpecies(false); if (!panel) $(".pick").focus({ preventScroll: true }); forget(); refresh(); }
     else if (b.dataset.region) { forget(); go(b.dataset.region); }
     else if (b.dataset.month !== undefined) { setPlaying(false); state.whole = false; state.month = +b.dataset.month; refresh(); }
     else if (b.matches(".play")) { setPlaying(!state.playing); refresh(); }
