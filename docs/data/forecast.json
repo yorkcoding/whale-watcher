@@ -1,0 +1,55 @@
+{
+ "about": "Settings for Best days ahead. A half-day gets the first rating whose limits it meets, using average wind (mph) and average wave height (feet), each rounded to a whole number. Change the numbers here to change the ratings.",
+ "ratings": [
+  {
+   "name": "Excellent",
+   "wind": 7,
+   "waves": 4
+  },
+  {
+   "name": "Good",
+   "wind": 12,
+   "waves": 6
+  },
+  {
+   "name": "Fair",
+   "wind": 17,
+   "waves": 9
+  },
+  {
+   "name": "Poor",
+   "wind": null,
+   "waves": null
+  }
+ ],
+ "lower_one_step": {
+  "fog_codes": [
+   45,
+   48
+  ],
+  "visibility_under_miles": 2,
+  "rain_chance_over_percent": 60
+ },
+ "refresh_after_hours": 1,
+ "hide_ratings_after_hours": 24,
+ "places": [
+  {
+   "id": "san-simeon",
+   "name": "San Simeon",
+   "lat": 35.62,
+   "lon": -121.22
+  },
+  {
+   "id": "morro-bay",
+   "name": "Morro Bay",
+   "lat": 35.36,
+   "lon": -120.92
+  },
+  {
+   "id": "avila-pismo",
+   "name": "Avila Beach & Pismo",
+   "lat": 35.12,
+   "lon": -120.76
+  }
+ ]
+}
