@@ -1,6 +1,6 @@
 # Whale Watcher
 
-A field guide to the whales of San Luis Obispo County, California, made for an iPad's home screen.
+A field guide to the whales of San Luis Obispo County, California, made for the home screen of an iPad or iPhone.
 
 - **This Week** ranks six local species by how likely they are now, with a seven-day outlook for viewing conditions.
 - **Coast Map** shows past local sightings, month by month.
@@ -8,9 +8,11 @@ A field guide to the whales of San Luis Obispo County, California, made for an i
 - **Whales** has viewing details and sourced facts for each of the 14 species.
 - **Personal Tracking** keeps a private record of your own sightings on the device, with backup and restore.
 
+On an iPhone the same app has three tabs: a short **This Week**, a quick **Log**, and **More** for everything else.
+
 It is plain HTML, CSS and JavaScript in `/docs`, with no build step, accounts or analytics. The only outside request is for the forecast, from Open-Meteo. After the first full visit everything else works offline, along with the last forecast.
 
-## Put it on an iPad
+## Put it on an iPad or iPhone
 
 Open the site in Safari, tap Share, then **Add to Home Screen**. Open it once from the new icon while online so it can save its offline copy.
 
@@ -28,6 +30,18 @@ npm run serve
 Then open <http://localhost:8123/whale-watcher/>. Add a date to try another day: `?date=2027-08-15#/week`.
 
 Run the tests with `npm test`, or just some of them with `node run.mjs map offline`. Pictures of every screen go to `tests/screenshots`. The tests use a made-up forecast; `node run.mjs --live forecast` also checks the real one.
+
+`npm test` covers both layouts. The phone tests are in `tests/phone.mjs`; run them alone with `node run.mjs phone:`.
+
+## The phone layout
+
+`docs/js/launch.js` adds the class `phone` to the page when the shorter side of the screen is under 600px, before anything is drawn. It uses the size of the screen, not the window, so an iPad always gets its own layout. All phone styling is in `docs/css/phone.css`, where every rule starts with `.phone`.
+
+- `phoneweek.js`, `log.js` and `more.js` are the phone's own screens. The rest are shared. The forecast itself is in `forecast.js`, which both versions of This Week draw from.
+- **More > Full version** shows the iPad's This Week and Personal Tracking screens on the phone. The choice is kept on that phone.
+- An unfinished entry on Log is kept in `localStorage` as `unfinished-sighting` until it is saved.
+- **Use my location** asks for a position only when tapped, picks the nearest place from `places.json` and `destinations.json` on the device, and then discards the position.
+- Text follows the iPhone's own text size setting, up to 140 percent.
 
 ## Refresh the sightings
 
@@ -76,6 +90,12 @@ These files are edited by hand:
 ## Saved sightings
 
 Personal Tracking uses an IndexedDB database called `whale-watcher-sightings`, separate from the offline copy, so updates leave it alone. Never rename it. If the format of an entry has to change, raise `FORMAT` in `docs/js/store.js` and convert older entries in `upgradeEntry`. Backup files use the same format number.
+
+Each device keeps its own log. **Send to my other device** shares a backup file, and **Receive sightings** merges one (`receive` in `store.js`):
+
+- Entries are matched by their permanent `id`, and the newest `updated` time wins.
+- A deleted entry leaves its `id` and the time in the `meta` store. Files carry these as `deleted`, so removed entries stay removed on both devices. Files from before this was added still work.
+- **Restore from backup** is different on purpose: it only adds and updates, and it brings back entries deleted since the backup was made.
 
 ## Publish an update
 

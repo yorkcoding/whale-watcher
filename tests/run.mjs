@@ -3,6 +3,7 @@
 import { webkit } from "playwright";
 import { mkdirSync, readFileSync } from "node:fs";
 import { serve } from "./serve.mjs";
+import { phoneTests } from "./phone.mjs";
 
 const SHOTS = new URL("./screenshots/", import.meta.url);
 mkdirSync(SHOTS, { recursive: true });
@@ -36,8 +37,8 @@ const browser = await webkit.launch();
 const results = [];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function open(where = "", { size = TALL, opened = true, home = HOME, sw = "block", motion = "no-preference", allow = [], extra, sky = "calm" } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: sw, reducedMotion: motion });
+async function open(where = "", { size = TALL, opened = true, home = HOME, sw = "block", motion = "no-preference", allow = [], extra, sky = "calm", context = {} } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: sw, reducedMotion: motion, ...context });
   if (opened) await ctx.addInitScript(() => sessionStorage.setItem("opened", "yes"));
   const page = await ctx.newPage();
   const faults = [];
@@ -656,6 +657,8 @@ const tests = {
     }));
   },
 };
+
+Object.assign(tests, phoneTests({ open, serve, until, is, yes, h1, stored, sleep, file, forecast, look, settle, globe, whales, seasons, week, monthly, sky, spots, MONTHS, FILES, HOME, TALL, WIDE }));
 
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const queue = Object.entries(tests).filter(([n]) => !wanted.length || wanted.some((w) => n.includes(w)));
