@@ -1,0 +1,1134 @@
+{
+ "about": "Whale watching destinations on the Global tab. 'months' are the months (1 to 12) that the cited source supports for that species.",
+ "checked": "2026-12-21",
+ "places": [
+  {
+   "id": "channel-islands",
+   "name": "Channel Islands",
+   "country": "California, United States",
+   "lat": 34.1,
+   "lon": -119.62,
+   "note": "Day trips by boat from Santa Barbara, Ventura and Oxnard.",
+   "species": [
+    {
+     "id": "gray",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      12
+     ]
+    },
+    {
+     "id": "humpback",
+     "months": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "blue",
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "fin",
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "sei",
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA Channel Islands National Marine Sanctuary: What will I see?",
+     "url": "https://channelislands.noaa.gov/visit/what-will-i-see.html"
+    }
+   ]
+  },
+  {
+   "id": "monterey-bay",
+   "name": "Monterey Bay",
+   "country": "California, United States",
+   "lat": 36.75,
+   "lon": -122.02,
+   "note": "A deep submarine canyon brings offshore species close to land.",
+   "species": [
+    {
+     "id": "gray",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      12
+     ]
+    },
+    {
+     "id": "humpback",
+     "months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "blue",
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "orca",
+     "months": [
+      4,
+      5,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "See Monterey: Whale watching",
+     "url": "https://www.seemonterey.com/things-to-do/animals-and-wildlife/whale-watching/"
+    }
+   ]
+  },
+  {
+   "id": "juneau",
+   "name": "Juneau",
+   "country": "Alaska, United States",
+   "lat": 58.36,
+   "lon": -134.85,
+   "note": "Summer feeding ground, busiest from June to August.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Travel Juneau: Whale watching",
+     "url": "https://www.traveljuneau.com/things-to-do/whale-watching-wildlife-viewing/whale-watching/"
+    }
+   ]
+  },
+  {
+   "id": "maui",
+   "name": "Maui",
+   "country": "Hawaii, United States",
+   "lat": 20.8,
+   "lon": -156.68,
+   "note": "Winter breeding and calving ground, busiest in January and February.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA Hawaiian Islands Humpback Whale National Marine Sanctuary",
+     "url": "https://hawaiihumpbackwhale.noaa.gov/"
+    },
+    {
+     "title": "Hawaii Division of State Parks: Best time for whale watching",
+     "url": "https://dlnr.hawaii.gov/dsp/faqs/when-is-the-best-time-for-whale-watching-and-off-of-which-island/"
+    }
+   ]
+  },
+  {
+   "id": "san-juan-islands",
+   "name": "San Juan Islands",
+   "country": "Washington, United States",
+   "lat": 48.5,
+   "lon": -123.2,
+   "note": "Lime Kiln Point State Park is a well-known place to look for orcas from shore.",
+   "species": [
+    {
+     "id": "orca",
+     "months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Washington State Parks: Lime Kiln Point State Park",
+     "url": "https://parks.wa.gov/find-parks/state-parks/lime-kiln-point-state-park"
+    }
+   ]
+  },
+  {
+   "id": "baja-lagoons",
+   "name": "Baja California lagoons",
+   "country": "Mexico",
+   "lat": 26.82,
+   "lon": -113.25,
+   "note": "Laguna San Ignacio, Ojo de Liebre and Magdalena Bay are the winter calving grounds of the gray whale.",
+   "species": [
+    {
+     "id": "gray",
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Go La Paz: Whale watching",
+     "url": "https://www.golapaz.com/things-to-do/attractions-tours/whale-watching/"
+    }
+   ]
+  },
+  {
+   "id": "loreto",
+   "name": "Loreto",
+   "country": "Baja California Sur, Mexico",
+   "lat": 25.92,
+   "lon": -111.22,
+   "note": "Blue whales winter in the bay, a national marine park in the Gulf of California.",
+   "species": [
+    {
+     "id": "blue",
+     "months": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Baja Expeditions: Blue whales of Loreto",
+     "url": "https://bajaex.com/destinations/loreto-blue-whales/"
+    }
+   ]
+  },
+  {
+   "id": "cape-cod",
+   "name": "Stellwagen Bank and Cape Cod Bay",
+   "country": "Massachusetts, United States",
+   "lat": 42.3,
+   "lon": -70.25,
+   "note": "Boat trips visit the bank from May to October. In March and April, right whales can be seen from Cape Cod beaches. Boats must stay 500 yards away from them.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "fin",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "minke",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "north-atlantic-right",
+     "months": [
+      3,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "NOAA Stellwagen Bank National Marine Sanctuary: What species will I see?",
+     "url": "https://stellwagen.noaa.gov/visit/whalewatching/what-species-will-i-see.html"
+    },
+    {
+     "title": "NOAA Fisheries: Spring brings increased right whale monitoring in New England waters",
+     "url": "https://www.fisheries.noaa.gov/feature-story/spring-brings-increased-right-whale-monitoring-new-england-waters"
+    }
+   ]
+  },
+  {
+   "id": "bay-of-fundy",
+   "name": "Bay of Fundy",
+   "country": "New Brunswick and Nova Scotia, Canada",
+   "lat": 44.8,
+   "lon": -66.6,
+   "note": "Among the highest tides in the world. August is usually the best month.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "fin",
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "minke",
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Bay of Fundy Tourism: Whales",
+     "url": "https://www.bayoffundy.com/about/whales/"
+    }
+   ]
+  },
+  {
+   "id": "tadoussac",
+   "name": "Tadoussac",
+   "country": "Quebec, Canada",
+   "lat": 48.12,
+   "lon": -69.62,
+   "note": "Cold, krill-rich water where the Saguenay meets the St. Lawrence, with resident belugas.",
+   "species": [
+    {
+     "id": "beluga",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "minke",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "humpback",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "fin",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "blue",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tadoussac: Whale watching cruises",
+     "url": "https://tadoussac.com/en/activities-and-attractions/for-the-best-whale-watching-cruises"
+    }
+   ]
+  },
+  {
+   "id": "newfoundland",
+   "name": "Newfoundland",
+   "country": "Newfoundland and Labrador, Canada",
+   "lat": 47.4,
+   "lon": -52.6,
+   "note": "A large population of humpbacks returns each year to feed close to shore.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Newfoundland and Labrador Tourism: Whale watching",
+     "url": "https://www.newfoundlandlabrador.com/things-to-do/whale-watching"
+    }
+   ]
+  },
+  {
+   "id": "churchill",
+   "name": "Churchill",
+   "country": "Manitoba, Canada",
+   "lat": 58.82,
+   "lon": -94.2,
+   "note": "Thousands of belugas enter the Churchill River from Hudson Bay.",
+   "species": [
+    {
+     "id": "beluga",
+     "months": [
+      7,
+      8
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Travel Manitoba: Beluga whales",
+     "url": "https://www.travelmanitoba.com/things-to-do/outdoor/wildlife/beluga-whales/"
+    }
+   ]
+  },
+  {
+   "id": "pond-inlet",
+   "name": "Pond Inlet",
+   "country": "Nunavut, Canada",
+   "lat": 72.75,
+   "lon": -77.9,
+   "note": "Guided trips to the floe edge, where sea ice meets open water.",
+   "species": [
+    {
+     "id": "narwhal",
+     "months": [
+      5,
+      6
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wanderlust: Baffin Island and the floe edge",
+     "url": "https://www.wanderlustmagazine.com/inspiration/legends-of-the-ice-baffin-island"
+    }
+   ]
+  },
+  {
+   "id": "disko-bay",
+   "name": "Disko Bay",
+   "country": "Greenland",
+   "lat": 69.1,
+   "lon": -52.6,
+   "note": "Bowheads sing here in late winter and spring. Humpbacks feed in Greenland waters from April.",
+   "species": [
+    {
+     "id": "bowhead",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "humpback",
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Visit Greenland: Whales",
+     "url": "https://visitgreenland.com/articles/whales/"
+    }
+   ]
+  },
+  {
+   "id": "dominica",
+   "name": "Dominica",
+   "country": "Caribbean",
+   "lat": 15.35,
+   "lon": -61.55,
+   "note": "Sperm whale families live in deep water close to the island. November to March is the best period.",
+   "species": [
+    {
+     "id": "sperm",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Nature Island (Dominica): Whale watching",
+     "url": "https://www.nature-island.com/things-to-do/whale-watching/"
+    }
+   ]
+  },
+  {
+   "id": "samana",
+   "name": "Samaná Bay",
+   "country": "Dominican Republic",
+   "lat": 19.15,
+   "lon": -69.15,
+   "note": "A winter breeding ground for North Atlantic humpbacks.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Go Dominican Republic: Whale watching",
+     "url": "https://www.godominicanrepublic.com/blog/post/the-encounter-a-whale-watching-story/"
+    }
+   ]
+  },
+  {
+   "id": "azores",
+   "name": "The Azores",
+   "country": "Portugal",
+   "lat": 38.42,
+   "lon": -28.2,
+   "note": "Sperm whales are present all year. Baleen whales pass on their spring migration.",
+   "species": [
+    {
+     "id": "sperm",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "blue",
+     "months": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "fin",
+     "months": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "sei",
+     "months": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Whale Watching Azores: Species guide",
+     "url": "https://whalewatchingazores.com/en/the-azores/species-guide/"
+    }
+   ]
+  },
+  {
+   "id": "husavik",
+   "name": "Húsavík",
+   "country": "Iceland",
+   "lat": 66.1,
+   "lon": -17.6,
+   "note": "Trips on Skjálfandi Bay run mainly from May to September. Blue whales are most likely in late June.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "minke",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "blue",
+     "months": [
+      6
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Gentle Giants Húsavík: Whales",
+     "url": "https://gentlegiants.is/wildlife/"
+    },
+    {
+     "title": "Visit Iceland: The blue whale",
+     "url": "https://www.visiticeland.com/article/the-blue-whale/"
+    }
+   ]
+  },
+  {
+   "id": "tromso",
+   "name": "Tromsø and Skjervøy",
+   "country": "Norway",
+   "lat": 70.1,
+   "lon": 20.6,
+   "note": "Orcas and humpbacks follow herring into the fjords. The herring change fjords from year to year, so check before planning a trip.",
+   "species": [
+    {
+     "id": "orca",
+     "months": [
+      1,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "humpback",
+     "months": [
+      1,
+      11,
+      12
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Visit Tromsø: Whale watching",
+     "url": "https://www.visittromso.no/whale-watching"
+    },
+    {
+     "title": "Visit Tromsø: Changes in whale migration patterns",
+     "url": "https://www.visittromso.no/changes-in-whale-migration-patterns"
+    }
+   ]
+  },
+  {
+   "id": "hermanus",
+   "name": "Hermanus",
+   "country": "South Africa",
+   "lat": -34.5,
+   "lon": 19.25,
+   "note": "Southern right whales can be watched from the cliffs of Walker Bay. Bryde's whales are resident.",
+   "species": [
+    {
+     "id": "southern-right",
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "brydes",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hermanus Whale Watchers",
+     "url": "https://hermanuswhalewatchers.co.za/"
+    }
+   ]
+  },
+  {
+   "id": "peninsula-valdes",
+   "name": "Península Valdés",
+   "country": "Argentina",
+   "lat": -42.65,
+   "lon": -64.4,
+   "note": "Right whales breed in the gulfs. Orcas hunt sea lion pups at Punta Norte from February to mid-May.",
+   "species": [
+    {
+     "id": "southern-right",
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "orca",
+     "months": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Municipality of Puerto Pirámides: Whale watching",
+     "url": "https://puertopiramides.gob.ar/whale-watching/"
+    },
+    {
+     "title": "Municipality of Puerto Pirámides: Orca season",
+     "url": "https://puertopiramides.gob.ar/orca-season/"
+    }
+   ]
+  },
+  {
+   "id": "hervey-bay",
+   "name": "Hervey Bay",
+   "country": "Queensland, Australia",
+   "lat": -25.0,
+   "lon": 153.0,
+   "note": "A sheltered resting place for humpbacks on their way south.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Queensland Government: Hervey Bay whale season",
+     "url": "https://statements.qld.gov.au/statements/95565"
+    }
+   ]
+  },
+  {
+   "id": "head-of-bight",
+   "name": "Head of Bight",
+   "country": "South Australia",
+   "lat": -31.6,
+   "lon": 131.1,
+   "note": "A cliff-top view of a major right whale nursery. August is the busiest month.",
+   "species": [
+    {
+     "id": "southern-right",
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "South Australia Department for Environment and Water: Whale watching",
+     "url": "https://www.environment.sa.gov.au/goodliving/posts/2016/07/whale-watching"
+    }
+   ]
+  },
+  {
+   "id": "bremer-bay",
+   "name": "Bremer Bay",
+   "country": "Western Australia",
+   "lat": -34.75,
+   "lon": 119.65,
+   "note": "A gathering of orcas over an offshore canyon.",
+   "species": [
+    {
+     "id": "orca",
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Whale Watch Western Australia: Bremer Bay",
+     "url": "https://whalewatchwesternaustralia.com/"
+    }
+   ]
+  },
+  {
+   "id": "kaikoura",
+   "name": "Kaikōura",
+   "country": "New Zealand",
+   "lat": -42.47,
+   "lon": 173.78,
+   "note": "A canyon 2 kilometers deep lies close to shore. The sperm whales here are males.",
+   "species": [
+    {
+     "id": "sperm",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "humpback",
+     "months": [
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Whale Watch Kaikōura: Whales",
+     "url": "https://whalewatch.co.nz/our-nature/kaikoura-marine-life/whales/"
+    }
+   ]
+  },
+  {
+   "id": "hauraki-gulf",
+   "name": "Hauraki Gulf",
+   "country": "New Zealand",
+   "lat": -36.45,
+   "lon": 175.05,
+   "note": "About 140 Bryde's whales use the gulf, which lies beside Auckland.",
+   "species": [
+    {
+     "id": "brydes",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "New Zealand Department of Conservation: Hauraki Gulf species",
+     "url": "https://blog.doc.govt.nz/2017/12/23/hauraki-gulf-species/"
+    },
+    {
+     "title": "New Zealand Department of Conservation: Bryde's whales of the Hauraki Gulf",
+     "url": "https://blog.doc.govt.nz/2021/02/21/big-baleen-and-beautiful-survival-secrets-of-the-gulfs-largest-resident-marine-mammal/"
+    }
+   ]
+  },
+  {
+   "id": "tonga",
+   "name": "Vavaʻu",
+   "country": "Tonga",
+   "lat": -18.75,
+   "lon": -174.08,
+   "note": "Humpbacks arrive from Antarctic waters to breed and calve. Mid-August to September is busiest.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Travel Monitor: Whales and new cultural experiences in Tonga",
+     "url": "https://www.travelmonitor.com.au/whales-and-new-cultural-experiences-arrive-in-tonga/"
+    }
+   ]
+  },
+  {
+   "id": "mirissa",
+   "name": "Mirissa",
+   "country": "Sri Lanka",
+   "lat": 5.82,
+   "lon": 80.45,
+   "note": "Blue and sperm whales feed in deep water south of the harbor.",
+   "species": [
+    {
+     "id": "blue",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "sperm",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Lakpura: Whale watching in Sri Lanka",
+     "url": "https://www.lakpura.com/pages/whale-watching"
+    }
+   ]
+  },
+  {
+   "id": "ogasawara",
+   "name": "Ogasawara Islands",
+   "country": "Japan",
+   "lat": 27.05,
+   "lon": 142.1,
+   "note": "Sperm whales live in deep water nearby. Humpbacks arrive in late November and peak from February to April.",
+   "species": [
+    {
+     "id": "sperm",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "humpback",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      12
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Japan Tourism Agency: Whale watching in Ogasawara",
+     "url": "https://www.mlit.go.jp/tagengo-db/en/R1-02256.html"
+    }
+   ]
+  },
+  {
+   "id": "antarctic-peninsula",
+   "name": "Antarctic Peninsula",
+   "country": "Antarctica",
+   "lat": -64.6,
+   "lon": -62.6,
+   "note": "Reached by expedition ship. February and March are the best months.",
+   "species": [
+    {
+     "id": "humpback",
+     "months": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "orca",
+     "months": [
+      2,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Swoop Antarctica: Whales",
+     "url": "https://www.swoop-antarctica.com/travel/wildlife/whales"
+    }
+   ]
+  }
+ ]
+}

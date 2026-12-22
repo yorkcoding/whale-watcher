@@ -7,7 +7,7 @@ const radiusOf = (n) => (n === 1 ? SINGLE : Math.min(30, 11.5 + 2.7 * Math.log2(
 
 /** Sightings at the same or nearly the same screen position become one group.
  *  A group sits on one of its own sightings, never on an average spot that could be ashore. */
-export function group(sightings, view) {
+export function group(sightings, view, locate = project) {
   let groups = [];
   const settle = (g) => {
     const cx = g.members.reduce((t, m) => t + m.sx, 0) / g.members.length;
@@ -20,7 +20,8 @@ export function group(sightings, view) {
     g.r = radiusOf(g.members.length);
   };
   sightings.forEach((s) => {
-    const at = project(s.lon, s.lat);
+    const at = locate(s.lon, s.lat);
+    if (!at) return;
     const [sx, sy] = toScreen(view, at);
     const m = { s, at, sx, sy };
     const home = groups.find((g) => (g.sx - sx) ** 2 + (g.sy - sy) ** 2 < 13 * 13);
