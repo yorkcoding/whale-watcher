@@ -1,0 +1,60 @@
+{
+ "author": "Charles M. Scammon",
+ "work": "The marine mammals of the north-western coast of North America (1874)",
+ "scan": "Biodiversity Heritage Library, via Wikimedia Commons",
+ "changes": "Cut out, mirrored to face right and tinted",
+ "plates": [
+  {
+   "title": "The marine mammals of the north-western coast of North America (Plate II) BHL16226089.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:The_marine_mammals_of_the_north-western_coast_of_North_America_(Plate_II)_BHL16226089.jpg",
+   "license": "Public domain"
+  },
+  {
+   "title": "The marine mammals of the north-western coast of North America (Plate VII) BHL16226136.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:The_marine_mammals_of_the_north-western_coast_of_North_America_(Plate_VII)_BHL16226136.jpg",
+   "license": "Public domain"
+  },
+  {
+   "title": "The marine mammals of the north-western coast of North America (Plate XIII) BHL16226192.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:The_marine_mammals_of_the_north-western_coast_of_North_America_(Plate_XIII)_BHL16226192.jpg",
+   "license": "Public domain"
+  },
+  {
+   "title": "The marine mammals of the north-western coast of North America (Plate XVII) BHL16226220.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:The_marine_mammals_of_the_north-western_coast_of_North_America_(Plate_XVII)_BHL16226220.jpg",
+   "license": "Public domain"
+  }
+ ],
+ "whales": {
+  "gray": {
+   "file": "img/side/gray.png",
+   "width": 640,
+   "height": 150
+  },
+  "fin": {
+   "file": "img/side/fin.png",
+   "width": 640,
+   "height": 231
+  },
+  "humpback": {
+   "file": "img/side/humpback.png",
+   "width": 640,
+   "height": 176
+  },
+  "minke": {
+   "file": "img/side/minke.png",
+   "width": 640,
+   "height": 156
+  },
+  "blue": {
+   "file": "img/side/blue.png",
+   "width": 640,
+   "height": 187
+  },
+  "orca": {
+   "file": "img/side/orca.png",
+   "width": 640,
+   "height": 233
+  }
+ }
+}

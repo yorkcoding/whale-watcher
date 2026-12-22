@@ -1,51 +1,135 @@
 {
-  "about": "Words for the This Week screen. 'early' is used up to the 15th, 'late' from the 16th. Each month describes the whale rated highest in seasons.json; ties go to gray, humpback, blue, fin, minke, then orca.",
-  "months": [
-    {"whale": "gray",
-     "early": ["Gray whales are heading south to the warm lagoons of Mexico, and many pass within sight of land.", "Pick a bluff on a calm morning and look for a heart-shaped puff of mist."],
-     "late": ["The southbound parade is at its fullest, and the first whales will soon be turning for home.", "When you spot a blow, keep watching the same patch of sea. They often blow several times before a longer dive."]},
-    {"whale": "gray",
-     "early": ["The last southbound gray whales are passing, and some may already be on their way back north.", "Scan slowly from a bluff and look in both directions for a puff of mist."],
-     "late": ["Gray whales have turned around and are heading north toward their Arctic feeding grounds.", "Watch from a bluff on a calm day and look for a low, bumpy back with no fin."]},
-    {"whale": "gray",
-     "early": ["Gray whales are traveling north, often close to shore.", "Mornings are usually calmer. Look for a heart-shaped blow, then a smooth gray back."],
-     "late": ["Mothers with new calves are joining the journey north, hugging the coastline for safety.", "Look just beyond the breaking waves for a big blow with a tiny one beside it."]},
-    {"whale": "gray",
-     "early": ["This is the time for mothers and calves, moving slowly north close to the shore.", "Look just beyond the breaking waves for a big blow with a tiny one beside it."],
-     "late": ["The last gray whale mothers and calves are heading north, and the first humpbacks are arriving to feed.", "Search near the shore for grays, then farther out for a taller, rounder blow."]},
-    {"whale": "humpback",
-     "early": ["Humpbacks are arriving to feed, while the last gray whale mothers and calves may still be passing.", "Watch for flocks of diving seabirds. Hungry whales are often after the same fish."],
-     "late": ["Humpbacks are settling in for a summer of feeding on krill and small fish.", "A boat trip gives the best view, but on a calm day you may see a round blow from shore."]},
-    {"whale": "humpback",
-     "early": ["Humpbacks are feeding along the coast, and more arrive as the water fills with fish and krill.", "Look for a round, bushy blow, then a broad tail lifting before a deep dive."],
-     "late": ["Humpbacks are busy feeding, and blue whales are arriving farther offshore.", "A morning boat trip is the best way to look for both."]},
-    {"whale": "humpback",
-     "early": ["Humpback season is reaching its height, with whales feeding on krill and small fish.", "Look for a round blow, a splash, or a crowd of seabirds over the water."],
-     "late": ["Humpbacks are feeding hard and may leap or slap the water with their long flippers.", "From shore, wait for the fog to lift. From a boat, mornings are usually calmer."]},
-    {"whale": "humpback",
-     "early": ["It is high season for humpbacks, and blue whales are feeding farther out.", "Scan for seabirds and splashes from shore, or take a morning boat trip to look for both."],
-     "late": ["Humpbacks are still feeding in good numbers along the coast.", "Watch for a tail lifting high. That means a deep dive, so wait a few minutes and look again nearby."]},
-    {"whale": "humpback",
-     "early": ["Humpbacks are building up the fat that carries them through winter.", "Look for seabirds and splashes. Where fish gather, humpbacks may follow."],
-     "late": ["This is the last stretch of peak humpback season.", "Look for a round blow and a broad tail. On a boat, keep an eye out for fin whales farther offshore."]},
-    {"whale": "humpback",
-     "early": ["Many humpbacks are still here, feeding before their long journey to warm water.", "Clearer autumn afternoons can be lovely for scanning the horizon from a bluff."],
-     "late": ["Some humpbacks are starting to leave for Mexico and Central America, while others keep feeding.", "Look for a round blow on the horizon, then a tail lifting as the whale dives."]},
-    {"whale": "humpback",
-     "early": ["The last feeding humpbacks linger while others head for warmer water.", "Pick a calm, clear day and scan slowly along the horizon for a round blow."],
-     "late": ["Humpbacks are thinning out, and the first gray whales may soon appear from the north.", "Look far out for humpbacks and closer in for early grays."]},
-    {"whale": "gray",
-     "early": ["The first gray whales of the season are arriving from the Arctic, with expectant mothers leading the way.", "Find a bluff on a calm morning and look for a heart-shaped puff of mist."],
-     "late": ["More gray whales are passing on their way south to Mexico, building toward the busy weeks of January.", "Find a bluff on a calm morning and look for a heart-shaped puff of mist."]}
-  ],
-  "sources": ["noaa-seasons", "noaa-gray-enp", "acs-gray", "noaa-humpback", "slocal", "morrobay"],
-  "spots": [
-    {"name": "Cavalier Boardwalk", "town": "San Simeon", "why": "A flat path above the sea with public telescopes, so you don't need your own binoculars.", "maps": "https://maps.apple.com/?q=Cavalier+Oceanfront+Resort,+San+Simeon,+CA"},
-    {"name": "Moonstone Beach and Shamel Park", "town": "Cambria", "why": "Easy parking, a gentle boardwalk and a wide open view of the water.", "maps": "https://maps.apple.com/?q=Moonstone+Beach&ll=35.5750,-121.1138"},
-    {"name": "Estero Bluffs State Park", "town": "Cayucos", "why": "High bluffs just north of town, good in spring when mothers and calves pass close by.", "maps": "https://maps.apple.com/?q=Estero+Bluffs+State+Park,+Cayucos,+CA"},
-    {"name": "Bluff Trail, Montaña de Oro", "town": "Los Osos", "why": "Sweeping cliff-top views. The Whale Trail sign is about 1.65 miles along the path, so wear walking shoes.", "maps": "https://maps.apple.com/?q=Bluff+Trail,+Monta%C3%B1a+de+Oro+State+Park,+Los+Osos,+CA"},
-    {"name": "West Grand Avenue Overlook", "town": "Pismo State Beach", "why": "Right beside the parking area, with a wide horizon and very little walking.", "maps": "https://maps.apple.com/?q=Fins+Seafood,+West+Grand+Avenue,+Grover+Beach,+CA"}
-  ],
-  "spots_source": {"title": "Discover Highway 1: Whale watching from the Whale Trail", "url": "https://highway1roadtrip.com/best-ca-highway-1-whale-trail/"},
-  "spots_note": "Blue and fin whales usually stay far offshore, so they are mostly seen from boats. Trips leave from Morro Bay and Avila Beach. Paths and beaches can close in rough seas, so check before a long drive."
+ "about": "Words for the chart on This Week. 'now' has one entry a month, January first. The order and length of the bars come only from seasons.json and monthly.json.",
+ "line": "Based on published seasons and past local sightings.",
+ "whales": {
+  "gray": {
+   "now": [
+    "The southbound migration peaks this month as gray whales travel from the Arctic to the lagoons of Baja California.",
+    "The last southbound whales pass in the first half of the month. Northbound whales begin to appear from about the middle.",
+    "Gray whales are heading north to their Arctic feeding grounds. Mothers with new calves come last.",
+    "Most gray whales passing now are heading north. Mothers with calves are among the last and travel close to shore.",
+    "The last of the northbound migration is passing, mainly mothers with calves.",
+    "Nearly all gray whales have left for their northern feeding grounds.",
+    "Gray whales are feeding in the far north. Very few are seen here in summer.",
+    "Gray whales are feeding in the far north. Very few are seen here in summer.",
+    "Gray whales are still on their northern feeding grounds.",
+    "Most gray whales are still in the north. The migration south begins during fall.",
+    "The migration south is under way, but few gray whales reach this coast before December.",
+    "The first southbound gray whales are arriving, on their way to the lagoons of Baja California."
+   ],
+   "seen": "Usually seen from shore",
+   "why": "Gray whales keep to shallow coastal water, so a bluff with a wide view is often enough. Boats also run in season.",
+   "look": "A low, bushy blow that can look heart-shaped, then a mottled gray back with a row of bumps and no fin."
+  },
+  "humpback": {
+   "now": [
+    "Most humpbacks are on their winter breeding grounds off Mexico and Central America. A few are seen here.",
+    "Most humpbacks are on their winter breeding grounds off Mexico and Central America. A few are seen here.",
+    "Most humpbacks are still on their winter breeding grounds. The return to California begins in spring.",
+    "The first humpbacks are returning from their breeding grounds to feed.",
+    "Humpbacks are arriving to feed on krill and small fish such as anchovies.",
+    "Humpbacks are feeding along this coast, and numbers are building toward the summer peak.",
+    "Humpbacks are feeding on krill and small fish. This is the start of their busiest period here.",
+    "Humpbacks are feeding on krill and small fish, at the height of their season here.",
+    "Humpbacks are still feeding in good numbers. This is usually the last of the three busiest months.",
+    "Many humpbacks are still feeding here before the journey to warmer water.",
+    "Humpbacks are still feeding, though more are leaving for Mexico and Central America.",
+    "Most humpbacks have left for warmer water, and a few late ones remain."
+   ],
+   "seen": "Usually seen by boat",
+   "why": "Most feeding is offshore, though humpbacks sometimes come close enough to watch from land.",
+   "look": "A wide, balloon-shaped blow 8 to 10 feet tall, then an arched back with a small fin and the tail raised high."
+  },
+  "blue": {
+   "now": [
+    "Blue whales are thought to be wintering off Mexico and Central America.",
+    "Blue whales are thought to be wintering off Mexico and Central America.",
+    "Blue whales are thought to be wintering off Mexico and Central America.",
+    "Few blue whales are here before June. Most are thought to be moving up from their winter range.",
+    "Few blue whales are here before June. Most are thought to be moving up from their winter range.",
+    "Blue whales are arriving offshore to feed on krill.",
+    "Blue whales are feeding on krill offshore. This is one of their two busiest months here.",
+    "Blue whales are feeding on krill offshore. This is one of their two busiest months here.",
+    "Blue whales are still feeding offshore, where krill is dense.",
+    "The last weeks of the blue whale season. Some are still feeding offshore.",
+    "Most blue whales have left for their winter range.",
+    "Blue whales are thought to be wintering off Mexico and Central America."
+   ],
+   "seen": "Usually seen by boat",
+   "why": "Blue whales feed mainly offshore and are rarely visible from land here.",
+   "look": "A slender column of vapor up to about 30 feet high, followed by a very long blue-gray back and a tiny fin."
+  },
+  "fin": {
+   "now": [
+    "Few fin whales are recorded here at this time of year. Where they spend the winter is not well known.",
+    "Few fin whales are recorded here at this time of year. Where they spend the winter is not well known.",
+    "Few fin whales are recorded here at this time of year. Where they spend the winter is not well known.",
+    "Few fin whales are recorded here in spring.",
+    "Few fin whales are recorded here in spring.",
+    "Some fin whales are feeding in deep water offshore.",
+    "Some fin whales are feeding in deep water offshore.",
+    "Some fin whales are feeding in deep water offshore.",
+    "Most local records of fin whales fall in September and October, partly because survey ships sailed then.",
+    "Most local records of fin whales fall in September and October, partly because survey ships sailed then.",
+    "A few fin whales may still be feeding offshore.",
+    "Few fin whales are recorded here at this time of year. Where they spend the winter is not well known."
+   ],
+   "seen": "Usually seen by boat",
+   "why": "Fin whales keep to deep water, well offshore.",
+   "look": "A tall blow of 15 to 20 feet, with a hooked fin appearing just after it. The tail stays under water."
+  },
+  "minke": {
+   "now": [
+    "Few minke whales are recorded here in winter, though one is possible in any month.",
+    "Few minke whales are recorded here in winter, though one is possible in any month.",
+    "Few minke whales are recorded here in winter, though one is possible in any month.",
+    "Minke whales are possible now, usually alone. They are reported most often in summer and fall.",
+    "Minke whales are possible now, usually alone. They are reported most often in summer and fall.",
+    "Minke whales are feeding in cooler coastal water. One may pass at any time, usually alone.",
+    "Minke whales are feeding in cooler coastal water. One may pass at any time, usually alone.",
+    "Minke whales are feeding in cooler coastal water. One may pass at any time, usually alone.",
+    "Minke whales are possible now, usually alone. Many pass without being noticed.",
+    "Minke whales are possible now, usually alone. Many pass without being noticed.",
+    "Minke whales are possible now, usually alone. Many pass without being noticed.",
+    "Few minke whales are recorded here in winter, though one is possible in any month."
+   ],
+   "seen": "Seen from shore or by boat",
+   "why": "Minkes use both coastal and offshore water, but surface briefly.",
+   "look": "A sharp snout and a curved fin that rise together, often with no visible blow."
+  },
+  "orca": {
+   "now": [
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. In April and May, Bigg's orcas hunt gray whale calves off Monterey, to the north.",
+    "Possible in any month, but not predictable. In April and May, Bigg's orcas hunt gray whale calves off Monterey, to the north.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions.",
+    "Possible in any month, but not predictable. Small groups of Bigg's orcas travel this coast in search of seals and sea lions."
+   ],
+   "seen": "Usually seen by boat",
+   "why": "Groups occasionally pass close enough to be seen from shore.",
+   "look": "Tall, upright black fins, several together, and white patches behind the eyes."
+  }
+ },
+ "sources": [
+  "noaa-seasons",
+  "noaa-gray-enp",
+  "acs-gray",
+  "noaa-humpback",
+  "noaa-blue",
+  "noaa-fin",
+  "noaa-minke",
+  "noaa-orca",
+  "slocal",
+  "morrobay",
+  "mbww-fin",
+  "mbww-minke",
+  "mbww-orca"
+ ]
 }
