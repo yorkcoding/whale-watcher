@@ -61,6 +61,8 @@ async function open(where = "", { size = TALL, opened = true, home = HOME, sw = 
   page.shot = (n, opts = {}) => page.screenshot({ path: file(n), scale: "css", ...opts });
   return page;
 }
+/** Wait for something that has to be asked for. waitForFunction does not wait for a promise's answer. */
+const until = async (p, ask, arg) => { const from = Date.now(); while (!(await p.evaluate(ask, arg))) { if (Date.now() - from > 25000) throw new Error(`never happened: ${ask}`); await sleep(150); } };
 const is = (a, b, what) => { if (a !== b) throw new Error(`${what}: expected ${b}, got ${a}`); };
 const yes = (v, what) => { if (!v) throw new Error(what); };
 const h1 = (p) => p.locator("main h1").first().textContent();
@@ -527,7 +529,7 @@ const tests = {
     const own = await serve(0); const home = `http://localhost:${own.address().port}/whale-watcher/`;
     const p = await open("?date=2027-08-15", { home, sw: "allow" });
     await p.evaluate(() => navigator.serviceWorker.ready);
-    await p.waitForFunction(async (FILES) => { const k = await caches.keys(); return k.length && (await (await caches.open(k[0])).keys()).length === FILES && navigator.serviceWorker.controller; }, FILES);
+    await until(p, async (FILES) => { const k = await caches.keys(); return k.length && (await (await caches.open(k[0])).keys()).length === FILES && navigator.serviceWorker.controller; }, FILES);
     own.closeAllConnections(); await new Promise((r) => own.close(r));
     p.sky = "offline"; p.removeAllListeners("requestfailed"); p.removeAllListeners("console");
     for (const [r, q] of [["#/week", ".likely h1"], ["#/map", ".living .dots"], ["#/global", ".globe"], ["#/whales", ".gallery"], ["#/whales/orca", ".minimap-words .button"], ["#/whales/narwhal", ".portrait"], ["#/about", ".about"]]) {
@@ -555,7 +557,7 @@ const tests = {
     await p.goto(`${home}#/tracking`); await p.waitForSelector(".empty"); await seed(p, 5); const before = JSON.stringify(await stored(p));
     bumped = true; await p.goto(`${home}?again#/week`); await p.waitForSelector(".likely .quiet");
     yes((await p.locator(".likely .quiet").innerText()).startsWith("Updated:"), "update shows on the next online visit");
-    await p.waitForFunction(async () => (await caches.keys()).join() === "whale-watcher-9999", null, { timeout: 15000 });
+    await until(p, async () => (await caches.keys()).join() === "whale-watcher-9999");
     is(JSON.stringify(await stored(p)), before, "saved sightings survive an update");
     slow = true; const t = Date.now(); await p.goto(`${home}#/week`); await p.reload(); await p.waitForSelector(".likely h1");
     const took = Date.now() - t; yes(took < 8000, `slow network took ${took}ms`);
