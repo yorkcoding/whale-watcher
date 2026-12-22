@@ -85,6 +85,7 @@ const open = (halves) => halves.filter((h) => !h.over && h.step !== null);
 export async function mount(section) {
   const rules = await load("forecast");
   let place = rules.places.find((p) => p.id === store.get("forecast-place")) || rules.places[0];
+  const fine = rules.ratings.findIndex((r) => r.name === "Good");
   let asking = 0;
   let gone = false;
   let busy = false;
@@ -130,8 +131,7 @@ export async function mount(section) {
     const best = all.reduce((a, b) => (better(b, a) === b ? b : a));
     const label = `${best.day.today ? "this" : best.day.name} ${best.part}`;
     const calm = [best.wind === null ? "" : windWord(best.wind).toLowerCase(), best.waves === null ? "" : `${best.waves} ft waves`].filter(Boolean).join(" and ");
-    const good = rules.ratings.findIndex((r) => r.name === "Good");
-    const sentence = best.step <= good ? `Best conditions: ${label}, ${calm}.`
+    const sentence = best.step <= fine ? `Best conditions: ${label}, ${calm}.`
       : `No day in this forecast is rated Good or better. The best of them is ${label}, rated ${best.name}, with ${calm}.`;
     outlook.innerHTML = `<p class="lead best-line">${esc(sentence)}</p>
       <ol class="days">${days.map((d) => {
@@ -139,7 +139,7 @@ export async function mount(section) {
     return `<li class="day"><h3>${d.today ? "Today" : d.name}<small>${new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" }).format(new Date(`${d.date}T12:00:00Z`))}</small></h3>
         ${d.halves.map((h) => cell(h, h === top, h.part === best.part && d === best.day)).join("")}</li>`;
   }).join("")}</ol>
-      <p class="quiet stamp">${failed ? `Could not update. This is the forecast from ${when}.` : `Forecast updated ${when}.`}${whole(data) ? "" : ` The ${data.weather ? "wave" : "wind"} forecast did not load, so ratings use ${data.weather ? "wind" : "waves"} only.`}</p>`;
+      <p class="quiet stamp">${failed ? `Could not update. This is the forecast from ${when}.` : `Forecast updated ${when}.`}${whole(data) ? "" : ` The ${data.weather ? "wave" : "wind"} forecast did not load, so ratings use ${data.weather ? "wind" : "waves"} only.`}${whole(data) && all.some((h) => h.wind === null || h.waves === null) ? " Some wind or wave values are missing, so those ratings use the values that are available." : ""}</p>`;
   }
 
   function cell(h, top, best) {
@@ -152,7 +152,7 @@ export async function mount(section) {
       viewWord(h) + ((h.wet ?? 0) > rules.lower_one_step.rain_chance_over_percent ? ", rain likely" : ""),
     ];
     return `<div class="half${top ? " better" : ""}${best ? " best-half" : ""}">${title}
-      <p class="grade">${bars(h.step)}${h.name}</p><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${best ? '<p class="flag">Best of the week</p>' : ""}</div>`;
+      <p class="grade">${bars(h.step)}${h.name}</p><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${best ? `<p class="flag">${h.step <= fine ? "Best of the week" : "Best available"}</p>` : ""}</div>`;
   }
 
   async function refresh(force = false) {

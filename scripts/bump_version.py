@@ -11,7 +11,7 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 SW = DOCS / "sw.js"
-SKIP = {"sw.js", ".nojekyll", "icons/icon.svg", "data/monthly.json"}   # not used by the app itself
+SKIP = {"sw.js", ".nojekyll", "icons/icon.svg"}   # not used by the app itself
 
 
 def main():

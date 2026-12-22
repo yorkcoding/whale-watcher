@@ -33,9 +33,9 @@ export async function render(page, { query }) {
         <canvas class="base"></canvas>
         <canvas class="cells" role="img"></canvas>
         <canvas class="before" aria-hidden="true"></canvas>
-        <div class="legend"><span>Fewer</span><i style="background:${legendGradient}"></i><span>More</span></div>
         <div class="told" role="status" hidden></div>
       </section>
+      <div class="legend"><span>Fewer records</span><i style="background:${legendGradient}"></i><span>More</span></div>
       <div class="months flow">
         <button type="button" class="play"></button>
         <div class="when"><h2></h2><p></p></div>
@@ -61,6 +61,7 @@ export async function render(page, { query }) {
   let frame = 0;
   let nextStep = 0;
   let turn = 0;
+  let going = false;
   let gone = false;
 
   const kind = () => grid.species[state.species];
@@ -121,6 +122,7 @@ export async function render(page, { query }) {
   /** Move to a region, fading between maps, then close in on a destination if there is one. */
   async function go(region, spot = null) {
     const mine = ++turn;
+    going = true;
     const next = await world.prepare(region);
     if (mine !== turn || gone || !w) return;
     const whole = fitView(next, w, h);
@@ -128,7 +130,8 @@ export async function render(page, { query }) {
     if (spot) {
       const [x, y] = place(next, spot.lon, spot.lat);
       const scale = whole.scale * (region === "world" ? CLOSE * 1.8 : CLOSE);
-      goal = hold({ scale, x: x - w / 2 / scale, y: y - h / 2 / scale }, next, w, h);
+      goal = hold({ scale, x: x - (w * 0.7) / scale,      // leaves room for the words on the left
+        y: y - h / 2 / scale }, next, w, h);
     }
     const moved = view?.id !== next.id;
     if (moved && view && !still.matches) {
@@ -143,8 +146,10 @@ export async function render(page, { query }) {
     state.region = region;
     if (moved) layers = [];
     const same = Math.abs(from.scale - goal.scale) < 1e-6 && Math.hypot(from.x - goal.x, from.y - goal.y) < 1;
+    if (chosen?.spot) clear(place(next, chosen.spot.lon, chosen.spot.lat), goal);
     if (still.matches || same) { zoom = null; cam = goal; } else { cam = from; zoom = { from, to: goal, start: performance.now() }; }
     world.paint($(".base"), view, cam, w, h);
+    going = false;
     if (moved) changeCells();
     words();
     wake();
@@ -188,6 +193,15 @@ export async function render(page, { query }) {
       <button type="button" class="button second" aria-label="Show ${esc(d.name)} on the map">Show on map</button></li>`).join("");
   }
 
+  /** Keep the words clear of the place they describe. */
+  function clear(point, from) {
+    const told = $(".told");
+    const [x, y] = onScreen(from, point);
+    const [wide, high] = [told.offsetWidth, told.offsetHeight];
+    const covers = (left, top) => x > left - 14 && x < left + wide + 14 && y > top - 14 && y < top + high + 14;
+    const corner = !covers(14, h - high - 14) ? "" : !covers(14, 14) ? "up" : "up right";
+    told.className = `told ${corner}`;
+  }
   function tell(html) {
     const told = $(".told");
     told.hidden = !html;
@@ -208,6 +222,7 @@ export async function render(page, { query }) {
     if (state.playing) { setPlaying(false); words(); }
     chosen = { spot: d };
     tell(`<strong>${esc(d.name)}</strong><span>${esc(d.country)}</span>${d.species.map((s) => `<span>${esc(whales[s.id].name)}: ${monthWords(s.months)}</span>`).join("")}`);
+    if (view) clear(place(view, d.lon, d.lat), cam);
     if (move) {
       const region = Object.keys(REGIONS).filter((r) => r !== "world").find((r) => shows(world.views[r], d.lon, d.lat)) || "world";
       go(region, d);
@@ -234,6 +249,7 @@ export async function render(page, { query }) {
     if (state.playing) { setPlaying(false); words(); }
     chosen = { cell: cell.id };
     tell(`<strong>${esc(grid.areas[grid.names[cell.id]])}</strong><span>${esc(whales[state.species].name)}, ${state.whole ? "all year" : MONTHS[state.month]}</span><span>${count(cell.n, "record")}</span>`);
+    clear(cell.center, cam);
     wake();
   });
 
@@ -276,7 +292,7 @@ export async function render(page, { query }) {
     document.fonts?.ready.then(() => { if (view && !zoom && !gone) world.paint($(".base"), view, cam, w, h); });
   });
   // Read by the browser tests.
-  page.inspect = () => ({ state: { ...state }, view: view?.id, cam, moving: !!zoom, chosen, size: [w, h],
+  page.inspect = () => ({ state: { ...state }, view: view?.id, cam, moving: going || !!zoom, chosen, size: [w, h],
     cells: (layers.find((l) => l.to)?.laid || []).map((c) => ({ id: c.id, n: c.n, at: onScreen(cam, c.center) })),
     pins: pins.map((d) => ({ id: d.id, at: view && place(view, d.lon, d.lat) && onScreen(cam, place(view, d.lon, d.lat)) })) });
 

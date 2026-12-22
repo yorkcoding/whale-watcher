@@ -139,7 +139,7 @@ export async function render(page) {
       wrong(city, "");
     } });
   }
-  city.addEventListener("focus", () => { if (!picked) look(); else city.select(); });
+  city.addEventListener("focus", () => { if (picker) return; if (!picked) look(); else city.select(); });
   city.addEventListener("input", () => {
     if (picker) { picker.stop(); picker = null; $(".choose-map").hidden = true; $(".choose-frame").innerHTML = ""; }
     picked = null;

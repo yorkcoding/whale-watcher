@@ -186,8 +186,10 @@ main { position: relative; z-index: 1; padding-bottom: calc(var(--tabs) + 40px);
 .trail[aria-expanded="true"] .trail-more { transform: rotate(180deg); }
 .trail-panel { padding: 6px 0 28px 34px; }
 .trail-panel[hidden] { display: none; }
-.trail-panel.with-photo { display: grid; grid-template-columns: 250px 1fr; gap: 24px; padding-left: 0; }
+.trail-panel.with-photo:not([hidden]) { display: grid; }
+.trail-panel.with-photo { grid-template-columns: 250px 1fr; gap: 24px; padding-left: 0; }
 .trail-panel figure > div { height: 380px; border-radius: 20px; overflow: hidden; background: var(--navy); }
+.trail-panel .button { padding: 8px 20px; }
 .trail-panel figcaption { padding-top: 8px; }
 .trail-words dl { margin: 16px 0 20px; display: grid; gap: 14px; }
 .trail-words dt { font-weight: 700; color: #8fe3e4; }
@@ -372,10 +374,12 @@ main { position: relative; z-index: 1; padding-bottom: calc(var(--tabs) + 40px);
 .globe .before { opacity: 0; pointer-events: none; }
 .globe .before.fading { animation: melt .7s ease-in-out both; }
 @keyframes melt { from { opacity: 1; } to { opacity: 0; } }
-.legend { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px; padding: 5px 15px; border-radius: 20px; background: rgba(4, 32, 58, .9); font-size: 1.125rem; pointer-events: none; }
-.legend i { width: 110px; height: 12px; border-radius: 6px; }
-.told { position: absolute; left: 14px; bottom: 14px; max-width: min(480px, calc(100% - 296px)); display: flex; align-items: flex-start; gap: 12px; padding: 12px 10px 14px 20px; border-radius: 22px; background: rgba(4, 32, 58, .96); box-shadow: 0 6px 26px rgba(0, 10, 25, .5); font-size: 1.125rem; line-height: 1.4; }
+.legend { justify-self: center; display: flex; align-items: center; gap: 12px; padding: 4px 18px; border-radius: 20px; background: rgba(4, 32, 58, .9); font-size: 1.125rem; }
+.legend i { width: 150px; height: 12px; border-radius: 6px; }
+.told { position: absolute; left: 14px; bottom: 14px; max-width: min(355px, calc(100% - 28px)); display: flex; align-items: flex-start; gap: 12px; padding: 12px 10px 14px 20px; border-radius: 22px; background: rgba(4, 32, 58, .96); box-shadow: 0 6px 26px rgba(0, 10, 25, .5); font-size: 1.125rem; line-height: 1.4; }
 .told[hidden] { display: none; }
+.told.up { bottom: auto; top: 14px; }
+.told.right { left: auto; right: 14px; }
 .told strong { display: block; font: 400 1.5rem/1.2 var(--display); margin: 6px 0 3px; }
 .told span { display: block; color: var(--mist); }
 .months.flow { position: static; }
@@ -393,6 +397,11 @@ main { position: relative; z-index: 1; padding-bottom: calc(var(--tabs) + 40px);
 .spot .best .mark { margin-top: 5px; }
 .best .this { font-weight: 700; }
 .spot .button { justify-self: start; }
+
+.tally { width: 100%; max-width: 560px; margin: 6px 0 18px; border-collapse: collapse; }
+.tally th, .tally td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 500; }
+.tally thead th { color: var(--mist); }
+.tally td, .tally thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- personal tracking ---------- */
 .saved { padding: 16px 22px; margin-bottom: 16px; border-radius: 20px; background: #dff7f2; color: var(--ink); }
@@ -485,11 +494,13 @@ textarea { display: block; resize: vertical; }
   .globe-layout { grid-template-columns: 1fr 268px; grid-template-rows: auto auto; }
   .globe { height: 405px; grid-column: 1; grid-row: 1; }
   .globe-side { grid-column: 2; grid-row: 1; align-content: start; }
+  .legend { grid-column: 2; grid-row: 1; align-self: end; justify-self: stretch; justify-content: space-between; padding: 3px 18px; }
+  .legend i { width: auto; flex: 1; }
   .regions { flex-direction: column; border-radius: 26px; }
   .regions button { flex: none; white-space: normal; text-align: left; padding: 4px 18px; }
   .pick { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 12px 20px; }
-  .months.flow, .species, .globe-note { grid-column: 1 / -1; }
-  .species { grid-row: 1; z-index: 4; align-self: start; box-shadow: 0 10px 40px rgba(0, 10, 25, .6); }
+  .months.flow, .globe-note { grid-column: 1 / -1; }
+  .species { grid-column: 1; grid-row: 1; z-index: 4; align-self: start; box-shadow: 0 10px 40px rgba(0, 10, 25, .6); }
   .places-list .spots { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .places-list .spot { align-content: start; }
   .places-list .spot:nth-child(2) { border-top: 0; }
