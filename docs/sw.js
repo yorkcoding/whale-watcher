@@ -1,7 +1,7 @@
 // Keeps the whole guide on the iPad so it works with no signal.
 // Before publishing, run "python scripts/bump_version.py". It raises VERSION and
 // refreshes FILES, which tells every device to fetch the new edition.
-const VERSION = 16; // contents 361096342deb
+const VERSION = 19; // contents 4b46c980e608
 const FILES = [
   "./",
   "css/style.css",

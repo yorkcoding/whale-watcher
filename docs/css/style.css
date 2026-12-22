@@ -189,7 +189,7 @@ main { position: relative; z-index: 1; padding-bottom: calc(var(--tabs) + 40px);
 .trail-panel.with-photo:not([hidden]) { display: grid; }
 .trail-panel.with-photo { grid-template-columns: 250px 1fr; gap: 24px; padding-left: 0; }
 .trail-panel figure > div { height: 380px; border-radius: 20px; overflow: hidden; background: var(--navy); }
-.trail-panel .button { padding: 8px 20px; }
+.trail-panel .button { padding: 8px 20px; text-wrap: balance; }
 .trail-panel figcaption { padding-top: 8px; }
 .trail-words dl { margin: 16px 0 20px; display: grid; gap: 14px; }
 .trail-words dt { font-weight: 700; color: #8fe3e4; }

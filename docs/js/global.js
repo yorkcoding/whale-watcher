@@ -195,6 +195,7 @@ export async function render(page, { query }) {
 
   /** Keep the words clear of the place they describe. */
   function clear(point, from) {
+    if (!point) return;                                   // this map cannot show it; the next one will
     const told = $(".told");
     const [x, y] = onScreen(from, point);
     const [wide, high] = [told.offsetWidth, told.offsetHeight];
@@ -224,7 +225,8 @@ export async function render(page, { query }) {
     tell(`<strong>${esc(d.name)}</strong><span>${esc(d.country)}</span>${d.species.map((s) => `<span>${esc(whales[s.id].name)}: ${monthWords(s.months)}</span>`).join("")}`);
     if (view) clear(place(view, d.lon, d.lat), cam);
     if (move) {
-      const region = Object.keys(REGIONS).filter((r) => r !== "world").find((r) => shows(world.views[r], d.lon, d.lat)) || "world";
+      // The polar view turns other continents on their side, so it is only used near Antarctica.
+      const region = d.lat < -55 ? "southern-ocean" : ["north-pacific", "north-atlantic", "australia-nz"].find((r) => shows(world.views[r], d.lon, d.lat)) || "world";
       go(region, d);
       box.scrollIntoView({ block: "center", behavior: still.matches ? "auto" : "smooth" });
     }

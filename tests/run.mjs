@@ -295,18 +295,24 @@ const tests = {
     yes(sum(counts) > 15, "too few cells tried"); return `${sum(counts)} cells`;
   },
   async "global: every destination moves the map there"() {
+    const used = {};
     await Promise.all([[TALL, 0], [WIDE, 1], [TALL, 2], [WIDE, 3]].map(async ([size, part]) => {
       const p = await open("?date=2027-02-10#/global", { size });
       const still = async () => { await p.waitForFunction(() => { const i = document.querySelector(".screen-global")?.inspect?.(); return i?.view && !i.moving; }); await sleep(500); };
       await still(); await p.tap('[data-list="all"]'); is(await p.locator(".places-list .spot").count(), spots.places.length, "all destinations");
       for (const d of spots.places.filter((_, i) => i % 4 === part)) {
-        await p.tap(`.spot[data-spot="${d.id}"] .button`); await sleep(500); await still(); const g = await globe(p), at = g.pins.find((x) => x.id === d.id).at;
+        await p.waitForFunction(() => { const y = scrollY, was = window.lastY; window.lastY = y; return y === was; }, null, { polling: 150 }); await p.tap(`.spot[data-spot="${d.id}"] .button`);
+        await p.waitForFunction((id) => document.querySelector(".screen-global").inspect().chosen?.spot?.id === id, d.id); await still();
+        const region = await p.locator('.regions [aria-pressed="true"]').getAttribute("data-region"); used[region] = (used[region] || 0) + 1;
+        yes({ world: true, "southern-ocean": d.lat < -55, "australia-nz": d.lat < 0, "north-pacific": d.lat > 0 && (d.lon < -100 || d.lon > 100), "north-atlantic": d.lat > 0 && d.lon > -100 && d.lon < 60 }[region], `${d.id} opened ${region}`);
+        const g = await globe(p), at = g.pins.find((x) => x.id === d.id).at;
         yes(at && at[0] > 15 && at[0] < g.size[0] - 15 && at[1] > 15 && at[1] < g.size[1] - 15, `${d.id} is not on screen: ${at}`); yes((await p.locator(".told").innerText()).includes(d.name), `${d.id} name`);
         const under = await p.evaluate(([x, y]) => { const b = document.querySelector(".globe").getBoundingClientRect(), t = document.querySelector(".told").getBoundingClientRect(); return x + b.left > t.left && x + b.left < t.right && y + b.top > t.top && y + b.top < t.bottom; }, at); yes(!under, `${d.id} is hidden under its own panel`);
         if (["hermanus", "maui", "husavik", "tonga"].includes(d.id)) await p.shot(`global-place-${d.id}`);
       }
       await p.done();
     }));
+    return Object.entries(used).map((x) => x.join(" ")).join(", ");
   },
   async "tracking: add, check, edit, delete, undo and filter"() {
     const p = await open("#/tracking"); await p.waitForSelector(".empty:visible"); await p.shot("tracking-empty"); const today = await p.evaluate(() => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); });

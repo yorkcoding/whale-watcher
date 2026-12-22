@@ -1122,7 +1122,7 @@
      ]
     },
     "population": {
-     "text": "About 80,000 in the North Atlantic. NOAA says there are no reliable recent estimates for most of the North Pacific or the Southern Ocean.",
+     "text": "About 80,000 in the North Atlantic, from assessments in 2011 and 2018. NOAA says there are no reliable recent estimates for most of the North Pacific or the Southern Ocean.",
      "from": [
       "nammco-fin",
       "noaa-fin"
@@ -1312,7 +1312,7 @@
      ]
     },
     "population": {
-     "text": "Over 220,000 in the North Atlantic. Numbers off California are not well known, and NOAA notes that some recent estimates have been questioned.",
+     "text": "Over 220,000 in the North Atlantic, from counts published between 2016 and 2021. Numbers off California are not well known, and NOAA notes that some recent estimates have been questioned.",
      "from": [
       "nammco-minke",
       "noaa-minke"
@@ -1503,7 +1503,7 @@
      ]
     },
     "population": {
-     "text": "About 50,000 worldwide, including about 2,500 in the eastern North Pacific. The endangered Southern Residents numbered 74 in July 2025.",
+     "text": "About 50,000 worldwide, including about 2,500 in the eastern North Pacific. NOAA gives no year for these figures. The endangered Southern Residents numbered 74 in July 2025.",
      "from": [
       "noaa-orca"
      ]
@@ -1702,7 +1702,7 @@
      ]
     },
     "population": {
-     "text": "Estimates differ widely. An older figure is about 300,000. A 2022 study put the number at about 845,000, against nearly 2 million before whaling.",
+     "text": "Estimates differ widely. A figure published in 2006 is about 300,000. A 2022 study put the number at about 845,000, against nearly 2 million before whaling.",
      "from": [
       "nammco-sperm",
       "sperm-pop"
@@ -2474,7 +2474,7 @@
      ]
     },
     "population": {
-     "text": "About 380 in NOAA's latest estimate, including about 70 breeding females. Three years of small increases have followed a steep decline.",
+     "text": "About 382, give or take 11, at the start of 2025, including about 70 breeding females. Three years of small increases have followed a steep decline.",
      "from": [
       "noaa-narw"
      ]
@@ -2846,7 +2846,7 @@
      ]
     },
     "population": {
-     "text": "At least 200,000 across the Arctic. Cook Inlet, Alaska, has about 331, down from about 1,300 in 1979.",
+     "text": "At least 200,000 across the Arctic, though NAMMCO gives no year. Cook Inlet, Alaska, has about 331 in NOAA's latest estimate, down from about 1,300 in 1979.",
      "from": [
       "nammco-bel",
       "noaa-beluga"
