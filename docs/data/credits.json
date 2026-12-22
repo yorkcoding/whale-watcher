@@ -132,6 +132,158 @@
    "source": "https://commons.wikimedia.org/wiki/File:Killer_whale_(Orcinus_orca)_-_Flickr_-_S._Rae.jpg",
    "original_title": "Killer whale (Orcinus orca) - Flickr - S. Rae.jpg",
    "changes": "Resized and compressed"
+  },
+  {
+   "id": "sperm",
+   "species": "sperm",
+   "file": "img/sperm.jpg",
+   "small": "img/sperm-small.jpg",
+   "width": 1920,
+   "height": 1280,
+   "focus": [
+    42,
+    40
+   ],
+   "alt": "A sperm whale seen from above, with its long square head and wrinkled back at the surface",
+   "author": "NOAA Photo Library",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Anim1753_-_Flickr_-_NOAA_Photo_Library.jpg",
+   "original_title": "Anim1753 - Flickr - NOAA Photo Library.jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "sei",
+   "species": "sei",
+   "file": "img/sei.jpg",
+   "small": "img/sei-small.jpg",
+   "width": 1920,
+   "height": 1080,
+   "focus": [
+    62,
+    58
+   ],
+   "alt": "A sei whale just below the surface, seen from above",
+   "author": "Federico Muñoz",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Balaenoptera_borealis_620729484.jpg",
+   "original_title": "Balaenoptera borealis 620729484.jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "brydes",
+   "species": "brydes",
+   "file": "img/brydes.jpg",
+   "small": "img/brydes-small.jpg",
+   "width": 1920,
+   "height": 1280,
+   "focus": [
+    62,
+    50
+   ],
+   "alt": "A Bryde's whale feeding with its mouth open above the water, with terns flying around it",
+   "author": "Chainfoto",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bryde%27s_whale_2.jpg",
+   "original_title": "Bryde's whale 2.jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "bowhead",
+   "species": "bowhead",
+   "file": "img/bowhead.jpg",
+   "small": "img/bowhead-small.jpg",
+   "width": 1782,
+   "height": 1397,
+   "focus": [
+    38,
+    55
+   ],
+   "alt": "A bowhead whale in calm blue water, seen from above, with a white chin",
+   "author": "Vicki Beaver, Alaska Fisheries Science Center, NOAA FIsheries, Marine Mammal Permit#14245",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Bowhead_Whale_NOAA_(cropped).jpg",
+   "original_title": "Bowhead Whale NOAA (cropped).jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "north-atlantic-right",
+   "species": "north-atlantic-right",
+   "file": "img/north-atlantic-right.jpg",
+   "small": "img/north-atlantic-right-small.jpg",
+   "width": 1920,
+   "height": 1280,
+   "focus": [
+    52,
+    50
+   ],
+   "alt": "A North Atlantic right whale and calf swimming side by side, seen from above",
+   "author": "NOAA Photo Library",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Anim1751_-_Flickr_-_NOAA_Photo_Library.jpg",
+   "original_title": "Anim1751 - Flickr - NOAA Photo Library.jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "southern-right",
+   "species": "southern-right",
+   "file": "img/southern-right.jpg",
+   "small": "img/southern-right-small.jpg",
+   "width": 1500,
+   "height": 1000,
+   "focus": [
+    36,
+    50
+   ],
+   "alt": "The head of a southern right whale above the water, with large pale patches of rough skin",
+   "author": "Gobierno del Chubut",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ballenas-10_(2568166678).jpg",
+   "original_title": "Ballenas-10 (2568166678).jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "beluga",
+   "species": "beluga",
+   "file": "img/beluga.jpg",
+   "small": "img/beluga-small.jpg",
+   "width": 1280,
+   "height": 949,
+   "focus": [
+    50,
+    50
+   ],
+   "alt": "A white adult beluga beside its smaller gray calf in dark water, seen from above",
+   "author": "Saucoin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:St._Lawrence_beluga_and_calf.jpg",
+   "original_title": "St. Lawrence beluga and calf.jpg",
+   "changes": "Resized and compressed"
+  },
+  {
+   "id": "narwhal",
+   "species": "narwhal",
+   "file": "img/narwhal.jpg",
+   "small": "img/narwhal-small.jpg",
+   "width": 1280,
+   "height": 662,
+   "focus": [
+    50,
+    50
+   ],
+   "alt": "Three mottled narwhals at the surface, one with its long tusk raised",
+   "author": "Dr. Kristin Laidre, Polar Science Center, UW NOAA/OAR/OER",
+   "license": "Public domain",
+   "license_url": "",
+   "source": "https://commons.wikimedia.org/wiki/File:Pod_Monodon_monoceros.jpg",
+   "original_title": "Pod Monodon monoceros.jpg",
+   "changes": "Resized and compressed"
   }
  ]
 }

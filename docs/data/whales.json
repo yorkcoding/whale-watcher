@@ -1,93 +1,3105 @@
 {
-  "order": ["gray", "humpback", "blue", "fin", "minke", "orca"],
-  "sources": {
-    "noaa-gray": {"title": "NOAA Fisheries: Gray whale", "url": "https://www.fisheries.noaa.gov/species/gray-whale"},
-    "noaa-gray-enp": {"title": "NOAA Fisheries: Gray whales in the eastern North Pacific", "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific"},
-    "noaa-humpback": {"title": "NOAA Fisheries: Humpback whale", "url": "https://www.fisheries.noaa.gov/species/humpback-whale"},
-    "noaa-blue": {"title": "NOAA Fisheries: Blue whale", "url": "https://www.fisheries.noaa.gov/species/blue-whale"},
-    "noaa-fin": {"title": "NOAA Fisheries: Fin whale", "url": "https://www.fisheries.noaa.gov/species/fin-whale"},
-    "noaa-minke": {"title": "NOAA Fisheries: Minke whale", "url": "https://www.fisheries.noaa.gov/species/minke-whale"},
-    "noaa-orca": {"title": "NOAA Fisheries: Killer whale", "url": "https://www.fisheries.noaa.gov/species/killer-whale"},
-    "noaa-guide": {"title": "NOAA field guide: Whales, Dolphins, and Porpoises of the Western North Atlantic (Leatherwood, Caldwell and Winn, 1976)", "url": "https://www.gutenberg.org/ebooks/33527"},
-    "noaa-seasons": {"title": "NOAA Monterey Bay National Marine Sanctuary: Seasons in the Sanctuary", "url": "https://montereybay.noaa.gov/visitor/seasons.html"},
-    "acs-gray": {"title": "American Cetacean Society: Gray whale", "url": "https://www.acsonline.org/gray-whale"},
-    "acs-humpback": {"title": "American Cetacean Society: Humpback whale", "url": "https://www.acsonline.org/humpback-whale"},
-    "acs-blue": {"title": "American Cetacean Society: Blue whale", "url": "https://www.acsonline.org/blue-whale"},
-    "slocal": {"title": "Visit SLO CAL: Your guide to whale watching", "url": "https://www.slocal.com/blog/post/your-guide-to-whale-watching-in-slo-cal/"},
-    "morrobay": {"title": "Visit Morro Bay: Whale watching", "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"},
-    "mbww-fin": {"title": "Monterey Bay Whale Watch: Fin whale", "url": "https://montereybaywhalewatch.com/marine-life/fin-whale/"},
-    "mbww-minke": {"title": "Monterey Bay Whale Watch: Minke whale", "url": "https://montereybaywhalewatch.com/marine-life/minke-whale/"},
-    "mbww-orca": {"title": "Monterey Bay Whale Watch: Killer whale", "url": "https://montereybaywhalewatch.com/marine-life/killer-whale/"}
+ "about": "Facts for the whale pages. Every 'from' lists keys in 'sources'. An empty 'from' means no good source was found, and the text says so.",
+ "order": [
+  "gray",
+  "humpback",
+  "blue",
+  "fin",
+  "minke",
+  "orca"
+ ],
+ "world": [
+  "sperm",
+  "sei",
+  "brydes",
+  "bowhead",
+  "north-atlantic-right",
+  "southern-right",
+  "beluga",
+  "narwhal"
+ ],
+ "sources": {
+  "noaa-gray": {
+   "title": "NOAA Fisheries: Gray whale",
+   "url": "https://www.fisheries.noaa.gov/species/gray-whale"
   },
-  "whales": {
-    "gray": {
-      "name": "Gray whale", "plural": "gray whales", "latin": "Eschrichtius robustus", "color": "#ffd27a", "shape": "circle",
-      "tagline": "The great traveler that passes closest to shore",
-      "size": "42 to 49 feet long",
-      "blow": "A heart-shaped puff of mist, made by two blowholes",
-      "back": "No fin. Look for a low hump, then a row of small bumps called knuckles",
-      "tail": "Nearly 10 feet wide with a deep notch. Often lifted before a longer dive",
-      "coast": "Gray whales pass the Central Coast twice on a round trip of 10,000 miles or more between the Arctic and Mexico. They go south from December to mid-February and north from mid-February through May. They like shallow water near the coast, and mothers with new calves stay closest of all.",
-      "delight": "A gray whale eats off the sea floor. It rolls onto its side, slurps up a mouthful of mud, strains out the tiny animals, and leaves a pit behind.",
-      "sources": ["noaa-gray", "noaa-gray-enp", "acs-gray", "slocal"]
-    },
-    "humpback": {
-      "name": "Humpback whale", "plural": "humpback whales", "latin": "Megaptera novaeangliae", "color": "#ff9a8b", "shape": "diamond",
-      "tagline": "The acrobat of summer and fall",
-      "size": "Up to about 60 feet long",
-      "blow": "Wide and round like a balloon, 8 to 10 feet tall",
-      "back": "A small, uneven fin sitting on a hump, about two thirds of the way back",
-      "tail": "Up to 18 feet wide with a ragged edge. Lifted high before a deep dive, showing black and white markings",
-      "coast": "Humpbacks arrive in spring to feed on krill and small fish such as anchovies. They stay through summer and fall, then most leave for warm winter waters off Mexico and Central America. They can come near shore, though a boat trip usually gives the best view.",
-      "delight": "The pattern under each humpback's tail is as individual as a fingerprint. Many humpback dots on the map come from people who photographed a tail so that whale could be recognized.",
-      "sources": ["noaa-humpback", "noaa-guide", "acs-humpback", "noaa-seasons", "slocal"]
-    },
-    "blue": {
-      "name": "Blue whale", "plural": "blue whales", "latin": "Balaenoptera musculus", "color": "#6fd3ff", "shape": "triangle",
-      "tagline": "The largest animal ever to live on Earth",
-      "size": "Up to about 90 feet long in the North Pacific",
-      "blow": "A tall, slim column, up to about 30 feet high",
-      "back": "Long and mottled blue-gray, with a tiny fin set very far back",
-      "tail": "Broad and smooth. Sometimes lifted slightly before a long dive",
-      "coast": "Blue whales come to feed offshore from about June to October, when krill is plentiful, and are thought to winter off Mexico and Central America. They are usually seen from boats, not from the beach.",
-      "delight": "Blue whales are among the loudest animals on the planet. In the right conditions, scientists think other whales can hear them up to 1,000 miles away.",
-      "sources": ["noaa-blue", "noaa-guide", "acs-blue", "morrobay"]
-    },
-    "fin": {
-      "name": "Fin whale", "plural": "fin whales", "latin": "Balaenoptera physalus", "color": "#c9b6ff", "shape": "square",
-      "tagline": "Sleek, fast and second only to the blue whale in size",
-      "size": "75 to 85 feet long",
-      "blow": "A tall cone of mist, 15 to 20 feet high",
-      "back": "Long, dark and smooth, with a hooked fin that appears just after the blow",
-      "tail": "Rarely seen. Fin whales do not lift their tails when they dive",
-      "coast": "Fin whales keep to deep, open water, so most sightings here come from ships and boats well offshore. In this region they are met mostly in summer and fall.",
-      "delight": "A fin whale's face is two different colors. The lower jaw is white on the right side and dark on the left, and the tongue is the other way around.",
-      "few": "We have only {n} mapped sightings of fin whales here, and many come from research ships that sailed in certain months. Enjoy the dots as real encounters, but please don't read a pattern into them.",
-      "sources": ["noaa-fin", "noaa-guide", "mbww-fin"]
-    },
-    "minke": {
-      "name": "Minke whale", "plural": "minke whales", "latin": "Balaenoptera acutorostrata", "color": "#8ff0b8", "shape": "hexagon",
-      "tagline": "Small, quick and easy to miss",
-      "size": "Up to about 35 feet long",
-      "blow": "Small and faint. Many people never notice it",
-      "back": "Dark, with a curved fin that often shows at the same moment as the blow",
-      "tail": "Not lifted when it dives. A white band on each flipper is the best clue up close",
-      "coast": "Minkes can turn up in any month, most often in summer and fall. In nearby Monterey Bay they are usually found close to shore over rocky bottoms. They surface quickly and slip away, so a glimpse is a treat.",
-      "delight": "The name is said to come from Meincke, a novice Norwegian whale spotter who mistook a minke for a blue whale.",
-      "few": "Only {n} mapped sightings of minke whales have been shared here. That is far too few to say when or where they gather. It mostly tells us how quietly they pass.",
-      "sources": ["noaa-minke", "noaa-guide", "mbww-minke", "slocal"]
-    },
-    "orca": {
-      "name": "Orca", "plural": "orcas", "latin": "Orcinus orca", "color": "#ffffff", "shape": "star",
-      "tagline": "A lucky sighting in any month",
-      "size": "Up to 32 feet long",
-      "blow": "Don't count on the spout. Orcas travel in family groups, so look for several dark fins rising together",
-      "back": "Black with a gray patch behind the fin. A male's fin can stand up to 6 feet tall",
-      "tail": "Usually white underneath",
-      "coast": "Orcas may pass at any time of year, but seeing one here is always lucky. The kind most often met along this coast, called Bigg's or transient orcas, travel in small groups and hunt seals, sea lions and, in spring, gray whale calves.",
-      "delight": "The orca, also called the killer whale, is really a dolphin. It is the largest dolphin of them all.",
-      "few": "Only {n} mapped orca sightings have been shared here, spread over many years. Each one was somebody's lucky day, and together they are too few to show a season.",
-      "sources": ["noaa-orca", "noaa-guide", "mbww-orca", "morrobay"]
-    }
+  "noaa-humpback": {
+   "title": "NOAA Fisheries: Humpback whale",
+   "url": "https://www.fisheries.noaa.gov/species/humpback-whale"
+  },
+  "noaa-blue": {
+   "title": "NOAA Fisheries: Blue whale",
+   "url": "https://www.fisheries.noaa.gov/species/blue-whale"
+  },
+  "noaa-fin": {
+   "title": "NOAA Fisheries: Fin whale",
+   "url": "https://www.fisheries.noaa.gov/species/fin-whale"
+  },
+  "noaa-minke": {
+   "title": "NOAA Fisheries: Minke whale",
+   "url": "https://www.fisheries.noaa.gov/species/minke-whale"
+  },
+  "noaa-orca": {
+   "title": "NOAA Fisheries: Killer whale",
+   "url": "https://www.fisheries.noaa.gov/species/killer-whale"
+  },
+  "noaa-sperm": {
+   "title": "NOAA Fisheries: Sperm whale",
+   "url": "https://www.fisheries.noaa.gov/species/sperm-whale"
+  },
+  "noaa-sei": {
+   "title": "NOAA Fisheries: Sei whale",
+   "url": "https://www.fisheries.noaa.gov/species/sei-whale"
+  },
+  "noaa-brydes": {
+   "title": "NOAA Fisheries: Bryde's whale",
+   "url": "https://www.fisheries.noaa.gov/species/brydes-whale"
+  },
+  "noaa-bowhead": {
+   "title": "NOAA Fisheries: Bowhead whale",
+   "url": "https://www.fisheries.noaa.gov/species/bowhead-whale"
+  },
+  "noaa-narw": {
+   "title": "NOAA Fisheries: North Atlantic right whale",
+   "url": "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale"
+  },
+  "noaa-srw": {
+   "title": "NOAA Fisheries: Southern right whale",
+   "url": "https://www.fisheries.noaa.gov/species/southern-right-whale"
+  },
+  "noaa-beluga": {
+   "title": "NOAA Fisheries: Beluga whale",
+   "url": "https://www.fisheries.noaa.gov/species/beluga-whale"
+  },
+  "noaa-narwhal": {
+   "title": "NOAA Fisheries: Narwhal",
+   "url": "https://www.fisheries.noaa.gov/species/narwhal"
+  },
+  "nammco-blue": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Blue whale",
+   "url": "https://nammco.no/blue-whale/"
+  },
+  "nammco-fin": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Fin whale",
+   "url": "https://nammco.no/fin-whale/"
+  },
+  "nammco-hump": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Humpback whale",
+   "url": "https://nammco.no/humpback-whale/"
+  },
+  "nammco-minke": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Common minke whale",
+   "url": "https://nammco.no/common-minke-whale/"
+  },
+  "nammco-orca": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Killer whale",
+   "url": "https://nammco.no/killer-whale/"
+  },
+  "nammco-sei": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Sei whale",
+   "url": "https://nammco.no/sei-whale/"
+  },
+  "nammco-sperm": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Sperm whale",
+   "url": "https://nammco.no/sperm-whale/"
+  },
+  "nammco-bow": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Bowhead whale",
+   "url": "https://nammco.no/bowhead-whale/"
+  },
+  "nammco-bel": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Beluga",
+   "url": "https://nammco.no/beluga/"
+  },
+  "nammco-nar": {
+   "title": "NAMMCO (North Atlantic Marine Mammal Commission): Narwhal",
+   "url": "https://nammco.no/narwhal/"
+  },
+  "adw-gray": {
+   "title": "Animal Diversity Web, University of Michigan: Gray whale",
+   "url": "https://animaldiversity.org/accounts/Eschrichtius_robustus/"
+  },
+  "adw-blue": {
+   "title": "Animal Diversity Web, University of Michigan: Blue whale",
+   "url": "https://animaldiversity.org/accounts/Balaenoptera_musculus/"
+  },
+  "adw-fin": {
+   "title": "Animal Diversity Web, University of Michigan: Fin whale",
+   "url": "https://animaldiversity.org/accounts/Balaenoptera_physalus/"
+  },
+  "adw-minke": {
+   "title": "Animal Diversity Web, University of Michigan: Minke whale",
+   "url": "https://animaldiversity.org/accounts/Balaenoptera_acutorostrata/"
+  },
+  "adw-orca": {
+   "title": "Animal Diversity Web, University of Michigan: Killer whale",
+   "url": "https://animaldiversity.org/accounts/Orcinus_orca/"
+  },
+  "adw-sperm": {
+   "title": "Animal Diversity Web, University of Michigan: Sperm whale",
+   "url": "https://animaldiversity.org/accounts/Physeter_catodon/"
+  },
+  "adw-sei": {
+   "title": "Animal Diversity Web, University of Michigan: Sei whale",
+   "url": "https://animaldiversity.org/accounts/Balaenoptera_borealis/"
+  },
+  "adw-brydes": {
+   "title": "Animal Diversity Web, University of Michigan: Bryde's whale",
+   "url": "https://animaldiversity.org/accounts/Balaenoptera_edeni/"
+  },
+  "adw-narw": {
+   "title": "Animal Diversity Web, University of Michigan: North Atlantic right whale",
+   "url": "https://animaldiversity.org/accounts/Eubalaena_glacialis/"
+  },
+  "adw-srw": {
+   "title": "Animal Diversity Web, University of Michigan: Southern right whale",
+   "url": "https://animaldiversity.org/accounts/Eubalaena_australis/"
+  },
+  "adw-bel": {
+   "title": "Animal Diversity Web, University of Michigan: Beluga",
+   "url": "https://animaldiversity.org/accounts/Delphinapterus_leucas/"
+  },
+  "adw-nar": {
+   "title": "Animal Diversity Web, University of Michigan: Narwhal",
+   "url": "https://animaldiversity.org/accounts/Monodon_monoceros/"
+  },
+  "adfg-gray": {
+   "title": "Alaska Department of Fish and Game: Gray whale",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=graywhale.main"
+  },
+  "adfg-hump": {
+   "title": "Alaska Department of Fish and Game: Humpback whale",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=humpbackwhale.main"
+  },
+  "adfg-orca": {
+   "title": "Alaska Department of Fish and Game: Killer whale",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=killerwhale.main"
+  },
+  "adfg-sperm": {
+   "title": "Alaska Department of Fish and Game: Sperm whale",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=spermwhale.main"
+  },
+  "adfg-bel": {
+   "title": "Alaska Department of Fish and Game: Beluga",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=beluga.main"
+  },
+  "iucn-gray": {
+   "title": "IUCN Red List category, via GBIF: Gray whale",
+   "url": "https://www.gbif.org/species/2440704"
+  },
+  "iucn-humpback": {
+   "title": "IUCN Red List category, via GBIF: Humpback whale",
+   "url": "https://www.gbif.org/species/5220086"
+  },
+  "iucn-blue": {
+   "title": "IUCN Red List category, via GBIF: Blue whale",
+   "url": "https://www.gbif.org/species/2440735"
+  },
+  "iucn-fin": {
+   "title": "IUCN Red List category, via GBIF: Fin whale",
+   "url": "https://www.gbif.org/species/2440718"
+  },
+  "iucn-minke": {
+   "title": "IUCN Red List category, via GBIF: Minke whale",
+   "url": "https://www.gbif.org/species/2440728"
+  },
+  "iucn-orca": {
+   "title": "IUCN Red List category, via GBIF: Killer whale",
+   "url": "https://www.gbif.org/species/2440483"
+  },
+  "iucn-sperm": {
+   "title": "IUCN Red List category, via GBIF: Sperm whale",
+   "url": "https://www.gbif.org/species/8123917"
+  },
+  "iucn-sei": {
+   "title": "IUCN Red List category, via GBIF: Sei whale",
+   "url": "https://www.gbif.org/species/2440709"
+  },
+  "iucn-brydes": {
+   "title": "IUCN Red List category, via GBIF: Bryde's whale",
+   "url": "https://www.gbif.org/species/2440714"
+  },
+  "iucn-bowhead": {
+   "title": "IUCN Red List category, via GBIF: Bowhead whale",
+   "url": "https://www.gbif.org/species/2440330"
+  },
+  "iucn-beluga": {
+   "title": "IUCN Red List category, via GBIF: Beluga whale",
+   "url": "https://www.gbif.org/species/5220003"
+  },
+  "iucn-narwhal": {
+   "title": "IUCN Red List category, via GBIF: Narwhal",
+   "url": "https://www.gbif.org/species/5220008"
+  },
+  "iucn-north-atlantic-right": {
+   "title": "IUCN Red List category, via GBIF: North Atlantic right whale",
+   "url": "https://www.gbif.org/species/2440339"
+  },
+  "iucn-southern-right": {
+   "title": "IUCN Red List category, via GBIF: Southern right whale",
+   "url": "https://www.gbif.org/species/2440332"
+  },
+  "mbww-blue": {
+   "title": "Monterey Bay Whale Watch: Blue whale",
+   "url": "https://montereybaywhalewatch.com/marine-life/blue-whale/"
+  },
+  "mbww-fin": {
+   "title": "Monterey Bay Whale Watch: Fin whale",
+   "url": "https://montereybaywhalewatch.com/marine-life/fin-whale/"
+  },
+  "mbww-gray": {
+   "title": "Monterey Bay Whale Watch: Gray whale",
+   "url": "https://montereybaywhalewatch.com/marine-life/gray-whale/"
+  },
+  "mbww-minke": {
+   "title": "Monterey Bay Whale Watch: Minke whale",
+   "url": "https://montereybaywhalewatch.com/marine-life/minke-whale/"
+  },
+  "mbww-orca": {
+   "title": "Monterey Bay Whale Watch: Killer whale",
+   "url": "https://montereybaywhalewatch.com/marine-life/killer-whale/"
+  },
+  "noaa-guide": {
+   "title": "NOAA field guide: Whales, Dolphins, and Porpoises of the Western North Atlantic (Leatherwood, Caldwell and Winn, 1976)",
+   "url": "https://www.gutenberg.org/ebooks/33527"
+  },
+  "noaa-gray-enp": {
+   "title": "NOAA Fisheries: Gray whales in the eastern North Pacific",
+   "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific"
+  },
+  "noaa-gray-count": {
+   "title": "NOAA Fisheries: Gray whale population abundance",
+   "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whale-population-abundance"
+  },
+  "noaa-seasons": {
+   "title": "NOAA Monterey Bay National Marine Sanctuary: Seasons in the Sanctuary",
+   "url": "https://montereybay.noaa.gov/visitor/seasons.html"
+  },
+  "noaa-approach": {
+   "title": "NOAA Fisheries: Marine life viewing guidelines and distances",
+   "url": "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances"
+  },
+  "noaa-ccb": {
+   "title": "NOAA Fisheries: Spring brings increased right whale monitoring in New England waters",
+   "url": "https://www.fisheries.noaa.gov/feature-story/spring-brings-increased-right-whale-monitoring-new-england-waters"
+  },
+  "acs-gray": {
+   "title": "American Cetacean Society: Gray whale",
+   "url": "https://www.acsonline.org/gray-whale"
+  },
+  "slocal": {
+   "title": "Visit SLO CAL: Your guide to whale watching",
+   "url": "https://www.slocal.com/blog/post/your-guide-to-whale-watching-in-slo-cal/"
+  },
+  "morrobay": {
+   "title": "Visit Morro Bay: Whale watching",
+   "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"
+  },
+  "sprep": {
+   "title": "The Marine Mammal Center: Gray whale",
+   "url": "https://www.marinemammalcenter.org/animal-care/learn-about-marine-mammals/cetaceans/gray-whale"
+  },
+  "nps-glba": {
+   "title": "National Park Service, Glacier Bay: Humpback whale fact sheet",
+   "url": "https://www.nps.gov/glba/learn/nature/humpback-whale-fact-sheet.htm"
+  },
+  "mmc-narw": {
+   "title": "Marine Mammal Commission: North Atlantic right whale",
+   "url": "https://www.mmc.gov/priority-topics/species-of-concern/north-atlantic-right-whale/"
+  },
+  "mmc-rice": {
+   "title": "Marine Mammal Commission: Rice's whale",
+   "url": "https://www.mmc.gov/priority-topics/species-of-concern/rices-whale/"
+  },
+  "laidre": {
+   "title": "Kristin Laidre, University of Washington: Narwhal FAQ",
+   "url": "https://staff.washington.edu/klaidre/narwhal-faq"
+  },
+  "cct": {
+   "title": "Cape Cod Times: How to see whales from shore on Cape Cod",
+   "url": "https://www.yahoo.com/news/see-whales-shore-cape-cod-091125261.html"
+  },
+  "sperm-pop": {
+   "title": "Scientific Reports (2022): Sperm whale population estimate",
+   "url": "https://www.nature.com/articles/s41598-022-24107-7"
+  },
+  "srw-nature": {
+   "title": "Scientific Reports (2022): Southern right whale recovery",
+   "url": "https://www.nature.com/articles/s41598-022-07370-6"
+  },
+  "srw-bay": {
+   "title": "Mongabay (2026): Southern right whale birth rates, 33-year study",
+   "url": "https://news.mongabay.com/2026/02/climate-change-is-slowing-southern-right-whale-birth-rate-33-year-study-finds/"
+  },
+  "au-srw": {
+   "title": "Australian Antarctic Program: Southern right whale",
+   "url": "https://www.antarctica.gov.au/about-antarctica/animals/whales/southern-right-whale/"
+  },
+  "nz-srw": {
+   "title": "New Zealand Department of Conservation: Southern right whales",
+   "url": "https://www.doc.govt.nz/nature/native-animals/marine-mammals/whales/southern-right-whales-tohora/"
+  },
+  "doc-brydes": {
+   "title": "New Zealand Department of Conservation: Bryde's whales of the Hauraki Gulf",
+   "url": "https://blog.doc.govt.nz/2021/02/21/big-baleen-and-beautiful-survival-secrets-of-the-gulfs-largest-resident-marine-mammal/"
+  },
+  "doc-hauraki": {
+   "title": "New Zealand Department of Conservation: Hauraki Gulf species",
+   "url": "https://blog.doc.govt.nz/2017/12/23/hauraki-gulf-species/"
+  },
+  "sw-beluga": {
+   "title": "SeaWorld animal guide: Beluga whale adaptations",
+   "url": "https://seaworld.org/animals/all-about/beluga-whales/adaptations/"
+  },
+  "tadoussac": {
+   "title": "Tadoussac: Whale watching cruises",
+   "url": "https://tadoussac.com/en/activities-and-attractions/for-the-best-whale-watching-cruises"
+  },
+  "ch-beluga": {
+   "title": "Travel Manitoba: Beluga whales",
+   "url": "https://www.travelmanitoba.com/things-to-do/outdoor/wildlife/beluga-whales/"
+  },
+  "wl-pond": {
+   "title": "Wanderlust: Baffin Island and the floe edge",
+   "url": "https://www.wanderlustmagazine.com/inspiration/legends-of-the-ice-baffin-island"
+  },
+  "gl-whales": {
+   "title": "Visit Greenland: Whales",
+   "url": "https://visitgreenland.com/articles/whales/"
+  },
+  "natisland": {
+   "title": "The Nature Island (Dominica): Whale watching",
+   "url": "https://www.nature-island.com/things-to-do/whale-watching/"
+  },
+  "az-guide": {
+   "title": "Whale Watching Azores: Species guide",
+   "url": "https://whalewatchingazores.com/en/the-azores/species-guide/"
+  },
+  "hermanus-wc": {
+   "title": "Hermanus Whale Watchers",
+   "url": "https://hermanuswhalewatchers.co.za/"
+  },
+  "pp-whales": {
+   "title": "Municipality of Puerto Pirámides: Whale watching",
+   "url": "https://puertopiramides.gob.ar/whale-watching/"
+  },
+  "pp-orca": {
+   "title": "Municipality of Puerto Pirámides: Orca season",
+   "url": "https://puertopiramides.gob.ar/orca-season/"
+  },
+  "ar-valdes": {
+   "title": "Visit Argentina: Southern right whale",
+   "url": "https://www.argentina.travel/en/news/southern-right-whale-in-argentina-when-and-where-to-see-them-in-their-natural-habitat"
+  },
+  "sa-bight": {
+   "title": "South Australia Department for Environment and Water: Whale watching",
+   "url": "https://www.environment.sa.gov.au/goodliving/posts/2016/07/whale-watching"
+  },
+  "ww-kaikoura": {
+   "title": "Whale Watch Kaikōura: Whales",
+   "url": "https://whalewatch.co.nz/our-nature/kaikoura-marine-life/whales/"
+  },
+  "jp-ogas": {
+   "title": "Japan Tourism Agency: Whale watching in Ogasawara",
+   "url": "https://www.mlit.go.jp/tagengo-db/en/R1-02256.html"
   }
+ },
+ "whales": {
+  "gray": {
+   "name": "Gray whale",
+   "plural": "gray whales",
+   "latin": "Eschrichtius robustus",
+   "color": "#ffd27a",
+   "shape": "circle",
+   "taxon": 2440704,
+   "tagline": "A bottom-feeding coastal migrant, and the species most often seen from shore here",
+   "view": {
+    "months": {
+     "text": "On this coast, December to May. The southbound migration peaks in January and most northbound whales pass from mid-February to May, with mothers and calves last.",
+     "from": [
+      "noaa-gray-enp",
+      "noaa-seasons"
+     ]
+    },
+    "where": {
+     "text": "Shore or boat. Migrating gray whales keep mainly to shallow coastal water, so headlands and bluffs give good views.",
+     "from": [
+      "noaa-gray",
+      "slocal"
+     ]
+    },
+    "blow": {
+     "text": "Low and bushy, and often heart-shaped when seen from in front or behind, because the two blowholes spray apart.",
+     "from": [
+      "sprep"
+     ]
+    },
+    "surface": {
+     "text": "Slow and steady when migrating. Breaching and spyhopping (raising the head straight up out of the water) are seen at times.",
+     "from": [
+      "adfg-gray"
+     ]
+    },
+    "dive": {
+     "text": "Three to five blows, 15 to 30 seconds apart, then the tail lifts and the whale is down for three to five minutes. It can stay under for about 15 minutes.",
+     "from": [
+      "acs-gray"
+     ]
+    },
+    "back": {
+     "text": "No dorsal fin. A low hump two-thirds of the way back is followed by 6 to 12 bumps called knuckles. The skin is mottled gray with barnacles and whale lice.",
+     "from": [
+      "noaa-gray"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Humpback whale",
+     "text": "A humpback has a small dorsal fin and very long flippers, and its raised tail has a ragged rear edge. A gray whale has knuckles instead of a fin.",
+     "from": [
+      "noaa-gray",
+      "noaa-humpback"
+     ]
+    },
+    {
+     "name": "Sperm whale",
+     "text": "A sperm whale's blow angles forward and to the left from the front of a huge square head, and it is rarely seen in water less than 600 feet deep.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "42 to 49 feet. Females are slightly larger than males.",
+     "from": [
+      "noaa-gray"
+     ]
+    },
+    "weight": {
+     "text": "About 90,000 pounds (45 tons) according to NOAA. The American Cetacean Society gives 30 to 40 tons.",
+     "from": [
+      "noaa-gray",
+      "acs-gray"
+     ]
+    },
+    "lifespan": {
+     "text": "Average and maximum lifespan are unknown. One female was estimated to be 75 to 80 years old after death.",
+     "from": [
+      "noaa-gray"
+     ]
+    },
+    "diet": {
+     "text": "Mainly amphipods and other small animals of the sea floor. The whale rolls on its side, sucks in sediment and filters it through 130 to 180 coarse baleen plates on each side of the upper jaw.",
+     "from": [
+      "noaa-gray"
+     ]
+    },
+    "diving": {
+     "text": "Feeding dives to the bottom last 3 to 15 minutes. Gray whales work mostly in shallow water rather than diving deep.",
+     "from": [
+      "adfg-gray",
+      "noaa-gray"
+     ]
+    },
+    "speed": {
+     "text": "About 3 to 5 mph when migrating, and up to 10 or 11 mph when threatened.",
+     "from": [
+      "adfg-gray"
+     ]
+    },
+    "migration": {
+     "text": "Usually about 10,000 miles round trip and sometimes more than 14,000, between the Bering and Chukchi seas and the lagoons of Baja California. Some whales stop short and spend the summer feeding between northern California and Southeast Alaska.",
+     "from": [
+      "noaa-gray"
+     ]
+    },
+    "sounds": {
+     "text": "Low moans have been described, but gray whale hearing and communication are not well studied.",
+     "from": [
+      "adw-gray"
+     ]
+    },
+    "social": {
+     "text": "Alone or in small groups that change often. Lasting bonds between adults are thought to be rare.",
+     "from": [
+      "noaa-gray"
+     ]
+    },
+    "calves": {
+     "text": "One calf after 12 to 13 months, born on migration or in the lagoons of Mexico between early January and mid-February. Newborns are 14 to 16 feet long and weigh about 2,000 pounds.",
+     "from": [
+      "noaa-gray"
+     ]
+    },
+    "population": {
+     "text": "Eastern North Pacific: between about 15,900 and 20,500 whales in the 2025/26 count, up from a low of about 11,700 to 14,200 in 2024/25 and down from about 27,000 in 2016. Western North Pacific: fewer than 300.",
+     "from": [
+      "noaa-gray-count",
+      "noaa-gray"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Least Concern for the species as a whole. In the United States the eastern population was taken off the endangered list in 1994, while the western population is still endangered.",
+     "from": [
+      "iucn-gray",
+      "noaa-gray"
+     ]
+    },
+    "threats": {
+     "text": "Entanglement in fishing gear, vessel strikes, noise, disturbance, and changes in Arctic feeding grounds as sea ice shrinks.",
+     "from": [
+      "noaa-gray"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "Whalers called gray whales \"devil fish\" because they fought back when harpooned, especially mothers with calves.",
+     "from": [
+      "noaa-gray",
+      "acs-gray"
+     ]
+    },
+    {
+     "text": "Feeding whales leave oblong pits in the sea floor, about 3 by 6 feet, along with long trails of mud.",
+     "from": [
+      "adfg-gray",
+      "noaa-gray"
+     ]
+    },
+    {
+     "text": "Gray whales once lived in the Atlantic too. That population is extinct.",
+     "from": [
+      "adfg-gray"
+     ]
+    },
+    {
+     "text": "From December 2018, strandings rose so sharply that NOAA declared an Unusual Mortality Event, which lasted until 2023. Calf numbers have stayed low since.",
+     "from": [
+      "noaa-gray-count"
+     ]
+    },
+    {
+     "text": "NOAA counts the migration from Granite Canyon, on the coast north of San Luis Obispo County. Surveys of this kind began in 1967.",
+     "from": [
+      "noaa-gray-count"
+     ]
+    },
+    {
+     "text": "When Bigg's orcas are hunting off Monterey in April and May, gray whales sometimes \"snorkel\", staying low in the water so that their blows are harder to see.",
+     "from": [
+      "mbww-gray"
+     ]
+    },
+    {
+     "text": "Gray whale milk is about 53 percent fat. Human milk is about 2 percent.",
+     "from": [
+      "acs-gray"
+     ]
+    }
+   ],
+   "range": "Gray whales pass the Central Coast twice on their round trip between the Arctic and Mexico: southbound from December to mid-February, then northbound from mid-February through May. They favor shallow water near the coast, and mothers with new calves travel last and closest to shore."
+  },
+  "humpback": {
+   "name": "Humpback whale",
+   "plural": "humpback whales",
+   "latin": "Megaptera novaeangliae",
+   "color": "#ff9a8b",
+   "shape": "diamond",
+   "taxon": 5220086,
+   "tagline": "A long-flippered rorqual known for breaching, bubble nets and song",
+   "view": {
+    "months": {
+     "text": "On this coast, April to December, with the most sightings from July to September.",
+     "from": [
+      "morrobay"
+     ]
+    },
+    "where": {
+     "text": "Mostly by boat, though feeding whales sometimes come close enough to watch from shore.",
+     "from": [
+      "noaa-humpback",
+      "slocal"
+     ]
+    },
+    "blow": {
+     "text": "Wide and balloon-shaped, 8 to 10 feet tall.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "surface": {
+     "text": "The most active large whale at the surface: breaching, and slapping the water with its flippers or tail.",
+     "from": [
+      "noaa-humpback",
+      "noaa-guide"
+     ]
+    },
+    "dive": {
+     "text": "When feeding, usually four to eight blows at intervals of 15 to 30 seconds. The back then arches steeply and the tail rises high.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "back": {
+     "text": "A small, variable dorsal fin on a hump. The flippers are about a third of the body length, the longest of any whale.",
+     "from": [
+      "noaa-guide",
+      "nammco-hump"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Blue, fin and sei whales",
+     "text": "These raise the tail slightly or not at all when diving. A humpback usually throws its tail high, and its fin sits farther forward than a blue whale's.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "Sperm whale",
+     "text": "Both arch the back and lift the tail. A sperm whale's flukes are all dark with an even rear edge, and its blow slants forward and to the left.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "Up to about 60 feet.",
+     "from": [
+      "noaa-humpback"
+     ]
+    },
+    "weight": {
+     "text": "Up to about 40 tons.",
+     "from": [
+      "noaa-humpback"
+     ]
+    },
+    "lifespan": {
+     "text": "Estimates differ. NOAA gives about 80 to 90 years and NAMMCO up to about 70.",
+     "from": [
+      "noaa-humpback",
+      "nammco-hump"
+     ]
+    },
+    "diet": {
+     "text": "Krill and small schooling fish, taken in lunges and strained through baleen. Some groups release rings of bubbles to pack fish together before lunging, known as bubble-net feeding.",
+     "from": [
+      "noaa-humpback"
+     ]
+    },
+    "diving": {
+     "text": "Most dives are short. Feeding dives can last as long as 30 minutes, and the deepest on record reached 616 meters (about 2,000 feet).",
+     "from": [
+      "nammco-hump"
+     ]
+    },
+    "speed": {
+     "text": "Usually 1 to 7 mph, and up to 125 miles a day on migration.",
+     "from": [
+      "nammco-hump"
+     ]
+    },
+    "migration": {
+     "text": "Up to 5,000 miles between tropical breeding grounds and cold feeding grounds. Whales seen off California breed mainly off Mexico and Central America.",
+     "from": [
+      "noaa-humpback"
+     ]
+    },
+    "sounds": {
+     "text": "Males sing long, structured songs. Whales of one population share a song, which changes gradually over the years. Whether it is aimed at females or at rival males is still debated.",
+     "from": [
+      "adfg-hump"
+     ]
+    },
+    "social": {
+     "text": "Loose, short-lived groups. Some whales feed together in coordinated teams, and males compete hard for females on the breeding grounds.",
+     "from": [
+      "noaa-humpback",
+      "nammco-hump"
+     ]
+    },
+    "calves": {
+     "text": "One calf every two to three years on average, after about 11 months. Newborns are 13 to 16 feet long and stay with their mothers for up to a year.",
+     "from": [
+      "noaa-humpback"
+     ]
+    },
+    "population": {
+     "text": "About 135,000 worldwide, including about 84,000 adults, in the 2018 IUCN assessment.",
+     "from": [
+      "nammco-hump"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Least Concern. Four of 14 populations are listed as endangered in the United States and one as threatened, including the two that feed off California.",
+     "from": [
+      "iucn-humpback",
+      "noaa-humpback"
+     ]
+    },
+    "threats": {
+     "text": "Entanglement in fishing gear, vessel strikes, harassment by boats, noise and changing ocean conditions.",
+     "from": [
+      "noaa-humpback"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "The underside of each tail is distinctive enough to identify the whale from a photograph, so many public sightings can be matched to known animals.",
+     "from": [
+      "noaa-humpback"
+     ]
+    },
+    {
+     "text": "Some whales cover the 3,000 miles between Alaska and Hawaii in as few as 28 days.",
+     "from": [
+      "noaa-humpback"
+     ]
+    },
+    {
+     "text": "Humpbacks in the Arabian Sea stay there all year instead of migrating.",
+     "from": [
+      "adfg-hump"
+     ]
+    },
+    {
+     "text": "Bumps on the leading edge of the flippers, called tubercles, have been copied in experimental wind turbine blades, which matched the output of ordinary blades at lower wind speeds.",
+     "from": [
+      "nammco-hump"
+     ]
+    },
+    {
+     "text": "One male photographed in Southeast Alaska was seen over a span of 45 years, from 1972 to 2016.",
+     "from": [
+      "nps-glba"
+     ]
+    },
+    {
+     "text": "The scientific name means \"big-winged New Englander\", after the flippers and the place where Europeans first described the species.",
+     "from": [
+      "noaa-humpback"
+     ]
+    },
+    {
+     "text": "Commercial whaling reduced most populations by more than 95 percent before the 1985 moratorium.",
+     "from": [
+      "noaa-humpback"
+     ]
+    }
+   ],
+   "range": "Humpbacks arrive in spring to feed on krill and small fish such as anchovies. They stay through summer and fall, and most leave for warm winter waters off Mexico and Central America. They sometimes feed near shore, but a boat trip usually gives the best view."
+  },
+  "blue": {
+   "name": "Blue whale",
+   "plural": "blue whales",
+   "latin": "Balaenoptera musculus",
+   "color": "#6fd3ff",
+   "shape": "triangle",
+   "taxon": 2440735,
+   "tagline": "The largest animal known to have lived",
+   "view": {
+    "months": {
+     "text": "On this coast, June to October, when krill is most plentiful.",
+     "from": [
+      "morrobay",
+      "mbww-blue"
+     ]
+    },
+    "where": {
+     "text": "By boat. Blue whales feed mainly offshore.",
+     "from": [
+      "morrobay"
+     ]
+    },
+    "blow": {
+     "text": "A tall, slender, upright column, up to about 30 feet. It is the tallest blow seen on this coast.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "surface": {
+     "text": "Long, smooth rolls showing a great length of mottled blue-gray back before the tiny fin appears.",
+     "from": [
+      "noaa-guide",
+      "nammco-blue"
+     ]
+    },
+    "dive": {
+     "text": "Typical dives last 10 to 20 minutes. Fewer than one in five North Atlantic blue whales raises the tail.",
+     "from": [
+      "adw-blue",
+      "nammco-blue"
+     ]
+    },
+    "back": {
+     "text": "Mottled blue-gray that looks pale blue under water, with a very small fin set far back.",
+     "from": [
+      "noaa-blue",
+      "noaa-guide"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Fin whale",
+     "text": "A fin whale is darker and evenly colored, with a larger fin that appears soon after the blow and a white right lower jaw. On a blue whale the fin appears well after the blow.",
+     "from": [
+      "noaa-guide",
+      "nammco-blue"
+     ]
+    },
+    {
+     "name": "Sei whale",
+     "text": "A sei whale is smaller, with a taller, hooked fin placed farther forward that shows at almost the same time as the blow.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "Up to about 90 feet in the North Pacific and North Atlantic, and up to about 110 feet in the Antarctic.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    "weight": {
+     "text": "Over 100,000 pounds in northern waters, and more than 330,000 pounds (165 tons) for the largest Antarctic whales.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    "lifespan": {
+     "text": "Estimated at about 80 to 90 years, from layers in the waxy earplugs of dead whales.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    "diet": {
+     "text": "Almost entirely krill. The whale lunges with its throat pleats expanded, then pushes the water out through its baleen. The largest may eat up to 6 tons a day.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    "diving": {
+     "text": "Usually 10 to 20 minutes. Dives of up to 36 minutes have been recorded.",
+     "from": [
+      "adw-blue",
+      "nammco-blue"
+     ]
+    },
+    "speed": {
+     "text": "About 5 mph when feeding and traveling, with bursts of more than 20 mph.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    "migration": {
+     "text": "Eastern North Pacific whales are believed to winter off Mexico and Central America and feed in summer off the U.S. West Coast. Routes are poorly known, and some blue whales may not migrate at all.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    "sounds": {
+     "text": "Pulses, groans and moans at roughly 15 to 40 hertz, mostly too low for people to hear. In the right conditions they may carry up to 1,000 miles.",
+     "from": [
+      "nammco-blue",
+      "noaa-blue"
+     ]
+    },
+    "social": {
+     "text": "Usually alone or in pairs, and sometimes in small groups where food is dense.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    "calves": {
+     "text": "One calf every two to three years, after about 10 to 12 months. Little is known about breeding, though mothers with calves are seen regularly in the Gulf of California from December through March.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    "population": {
+     "text": "No recent reliable global count exists. The 2018 IUCN assessment suggested 10,000 to 25,000 in total, including 5,000 to 15,000 adults. About 2,000 feed off California.",
+     "from": [
+      "nammco-blue",
+      "mbww-blue"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Endangered. Also listed as endangered in the United States. Numbers are thought to be increasing.",
+     "from": [
+      "iucn-blue",
+      "noaa-blue"
+     ]
+    },
+    "threats": {
+     "text": "Vessel strikes, entanglement in fishing gear and ocean noise.",
+     "from": [
+      "noaa-blue"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "The tongue weighs about 2.7 metric tons and the heart about 180 kilograms (400 pounds).",
+     "from": [
+      "nammco-blue"
+     ]
+    },
+    {
+     "text": "At depth, a feeding blue whale's heart beats about four times a minute, and has been recorded as slow as twice a minute.",
+     "from": [
+      "nammco-blue"
+     ]
+    },
+    {
+     "text": "Blue whales in different regions make recognizably different sounds, which scientists use to tell populations apart.",
+     "from": [
+      "nammco-blue"
+     ]
+    },
+    {
+     "text": "There are five recognized subspecies, including the smaller pygmy blue whale of the Southern Hemisphere.",
+     "from": [
+      "noaa-blue"
+     ]
+    },
+    {
+     "text": "The population was put at 140,000 in 1926, several times today's estimate.",
+     "from": [
+      "nammco-blue"
+     ]
+    },
+    {
+     "text": "The northern Indian Ocean has blue whales that remain there all year.",
+     "from": [
+      "noaa-blue"
+     ]
+    }
+   ],
+   "range": "Blue whales feed offshore here from about June to October, when krill is plentiful. They are thought to winter off Mexico and Central America. They are usually seen from boats rather than from the beach."
+  },
+  "fin": {
+   "name": "Fin whale",
+   "plural": "fin whales",
+   "latin": "Balaenoptera physalus",
+   "color": "#c9b6ff",
+   "shape": "square",
+   "taxon": 2440718,
+   "tagline": "The second-largest whale, built for speed in open water",
+   "view": {
+    "months": {
+     "text": "On this coast, mainly summer and fall. They are more common in the open ocean than near shore.",
+     "from": [
+      "mbww-fin"
+     ]
+    },
+    "where": {
+     "text": "By boat. Fin whales are typically found in deep offshore water.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    "blow": {
+     "text": "A tall inverted cone, 15 to 20 feet high.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "surface": {
+     "text": "Fast and direct. The hooked fin appears shortly after the blow. Breaches are occasional.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "dive": {
+     "text": "Arches the back high before a long dive and does not show the tail. Dives last up to about 15 minutes.",
+     "from": [
+      "noaa-guide",
+      "adw-fin"
+     ]
+    },
+    "back": {
+     "text": "Dark gray to brownish black, often with pale chevrons behind the head. The right lower jaw is white and the left is dark.",
+     "from": [
+      "noaa-fin"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Blue whale",
+     "text": "A blue whale is paler and mottled, with a much smaller fin set farther back.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "Sei whale",
+     "text": "A sei whale's fin is taller and more hooked, and appears almost together with the blow. Its head is dark on both sides.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "Bryde's whale",
+     "text": "A Bryde's whale has three ridges on top of the head, where a fin whale has one, and lives in warmer water.",
+     "from": [
+      "noaa-brydes"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "75 to 85 feet.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    "weight": {
+     "text": "40 to 80 tons.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    "lifespan": {
+     "text": "About 80 to 90 years.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    "diet": {
+     "text": "Krill, squid, and small schooling fish such as herring, capelin and sand lance, taken in lunges. A fin whale eats up to 2 tons a day.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    "diving": {
+     "text": "To at least 755 feet, for up to about 15 minutes.",
+     "from": [
+      "noaa-guide",
+      "adw-fin"
+     ]
+    },
+    "speed": {
+     "text": "One of the fastest large whales. It cruises for days at about 6 mph and can exceed 20 knots (23 mph) in bursts.",
+     "from": [
+      "nammco-fin",
+      "noaa-guide"
+     ]
+    },
+    "migration": {
+     "text": "Most move between cold summer feeding areas and warmer winter waters, but the pattern is complex and the winter breeding grounds are not known. Some groups, such as those in the Gulf of California, may be resident.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    "sounds": {
+     "text": "Repeated pulses near 20 hertz, at the lower edge of human hearing. Long patterned songs come from males only.",
+     "from": [
+      "adw-fin",
+      "nammco-fin"
+     ]
+    },
+    "social": {
+     "text": "Often in groups of two to seven. Lasting bonds between adults are thought to be rare.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    "calves": {
+     "text": "One calf after 11 to 12 months, about 18 feet long and 4,000 to 6,000 pounds.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    "population": {
+     "text": "About 80,000 in the North Atlantic. NOAA says there are no reliable recent estimates for most of the North Pacific or the Southern Ocean.",
+     "from": [
+      "nammco-fin",
+      "noaa-fin"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Vulnerable. Listed as endangered in the United States.",
+     "from": [
+      "iucn-fin",
+      "noaa-fin"
+     ]
+    },
+    "threats": {
+     "text": "Vessel strikes, entanglement, noise, reduced prey and climate change.",
+     "from": [
+      "noaa-fin"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "The head is colored differently on each side. The lower jaw is white on the right and dark on the left, and the tongue is the reverse.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    {
+     "text": "Fin whales sometimes mate with blue whales, and hybrids have been documented.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    {
+     "text": "Nearly 725,000 were killed in the Southern Hemisphere in the 20th century. Earlier whalers had left them alone because they were too fast.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    {
+     "text": "After North Atlantic right whales, fin whales are probably the species most vulnerable to ship strikes.",
+     "from": [
+      "noaa-fin"
+     ]
+    },
+    {
+     "text": "The ridge behind the fin gave them the old name \"razorback\".",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    {
+     "text": "The chevrons and the underside of the tail vary enough to identify individual whales.",
+     "from": [
+      "noaa-fin"
+     ]
+    }
+   ],
+   "range": "Fin whales keep to deep, open water, so most sightings here come from ships and boats well offshore, mainly in summer and fall.",
+   "few": "There are only {n} mapped local sightings of fin whales, and many come from research ships that sailed in certain months. The dots are real encounters but do not show a reliable seasonal pattern."
+  },
+  "minke": {
+   "name": "Minke whale",
+   "plural": "minke whales",
+   "latin": "Balaenoptera acutorostrata",
+   "color": "#8ff0b8",
+   "shape": "hexagon",
+   "taxon": 2440728,
+   "tagline": "The smallest baleen whale in North American waters",
+   "view": {
+    "months": {
+     "text": "On this coast, possible in any month and reported most often in summer and fall.",
+     "from": [
+      "slocal",
+      "mbww-minke"
+     ]
+    },
+    "where": {
+     "text": "Either. Minkes use both coastal and offshore water and may come very close to shore, but they are easily missed.",
+     "from": [
+      "noaa-minke",
+      "noaa-guide"
+     ]
+    },
+    "blow": {
+     "text": "Small, weak and bushy, about 6.5 to 10 feet high, and often not noticed.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "surface": {
+     "text": "Surfaces snout first with a quick, fluid roll. Some breach, and some approach stationary boats.",
+     "from": [
+      "noaa-minke",
+      "noaa-guide"
+     ]
+    },
+    "dive": {
+     "text": "Usually 6 to 12 minutes, and at least 15 at most. The back arches high but the tail stays under.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "back": {
+     "text": "A sharp snout and a curved fin that often shows together with the blow. A white band across each flipper is the surest mark.",
+     "from": [
+      "noaa-minke",
+      "noaa-guide"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Fin and sei whales",
+     "text": "At a distance the shape is similar, but a minke is much smaller and has a white flipper band.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "Beaked whales",
+     "text": "Fins look alike at a distance. A beaked whale has a rounded forehead and a dolphin-like beak rather than a sharp, flat snout.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "Up to about 35 feet.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "weight": {
+     "text": "Up to about 20,000 pounds (10 tons).",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "lifespan": {
+     "text": "Up to about 50 years.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "diet": {
+     "text": "Krill, plankton and small schooling fish such as anchovies, herring and sand lance. Minkes lunge on their sides into the prey, and seabirds often gather above them.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "diving": {
+     "text": "Regularly 6 to 12 minutes, and at least 15 at most. We found no well-sourced figure for maximum depth.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "speed": {
+     "text": "Up to about 20 knots (23 mph) over short distances.",
+     "from": [
+      "nammco-minke"
+     ]
+    },
+    "migration": {
+     "text": "Feeds most often in cooler, higher latitudes. Movements are less well known than those of larger whales, and some populations winter in tropical water.",
+     "from": [
+      "noaa-minke",
+      "adw-minke"
+     ]
+    },
+    "sounds": {
+     "text": "Clicks, grunts, pulse trains, ratchets, thumps and \"boings\", which vary by region.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "social": {
+     "text": "Alone or in twos and threes, though loose gatherings of up to 400 have been seen in feeding areas nearer the poles.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    "calves": {
+     "text": "Matures at about 5 to 7 years. Most mature females become pregnant every year, which is unusually fast for a baleen whale.",
+     "from": [
+      "nammco-minke"
+     ]
+    },
+    "population": {
+     "text": "Over 220,000 in the North Atlantic. Numbers off California are not well known, and NOAA notes that some recent estimates have been questioned.",
+     "from": [
+      "nammco-minke",
+      "noaa-minke"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Least Concern. Not listed as endangered in the United States.",
+     "from": [
+      "iucn-minke",
+      "noaa-minke"
+     ]
+    },
+    "threats": {
+     "text": "Entanglement in fishing gear, vessel strikes, noise, climate change, and whaling in some countries.",
+     "from": [
+      "noaa-minke"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "The name is said to come from Meincke, a novice Norwegian whale spotter who mistook a minke for a blue whale.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    {
+     "text": "The scientific name means roughly \"sharp-snouted winged whale\".",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    {
+     "text": "The dwarf minke of the Southern Hemisphere reaches only about 26 feet and has not yet been formally named.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    {
+     "text": "The Antarctic minke is a separate species and usually lacks the white flipper band.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    {
+     "text": "With larger whales depleted by whaling, minkes may have benefited from less competition for food.",
+     "from": [
+      "noaa-minke"
+     ]
+    },
+    {
+     "text": "When traveling fast, a minke throws up a spray known as a \"rooster tail\".",
+     "from": [
+      "noaa-minke"
+     ]
+    }
+   ],
+   "range": "Minke whales are possible here in any month, most often in summer and fall. In nearby Monterey Bay they are usually found close to shore over rocky bottoms. They surface briefly and quietly, so many go unnoticed.",
+   "few": "Only {n} mapped local sightings of minke whales have been shared. That is too few to show when or where they gather."
+  },
+  "orca": {
+   "name": "Orca",
+   "plural": "orcas",
+   "latin": "Orcinus orca",
+   "color": "#ffffff",
+   "shape": "star",
+   "taxon": 2440483,
+   "tagline": "The largest dolphin and the ocean's top predator",
+   "view": {
+    "months": {
+     "text": "On this coast, possible in any month but not predictable. Off Monterey, hunts of gray whale calves peak in April and May.",
+     "from": [
+      "morrobay",
+      "mbww-gray"
+     ]
+    },
+    "where": {
+     "text": "Usually by boat, and occasionally from shore when a group passes close in.",
+     "from": [
+      "morrobay"
+     ]
+    },
+    "blow": {
+     "text": "Up to about 10 feet high, but the upright black fins are usually noticed first. Look for several rising together.",
+     "from": [
+      "nammco-orca"
+     ]
+    },
+    "surface": {
+     "text": "Groups surface together. Breaching, spyhopping and porpoising (leaping clear while swimming fast) are all seen.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "dive": {
+     "text": "Often less than a minute. Typical dives last three to five minutes, and the longest nearly 15.",
+     "from": [
+      "nammco-orca",
+      "adfg-orca"
+     ]
+    },
+    "back": {
+     "text": "Black with a white eye patch and a gray saddle behind the fin. The fin can reach 6 feet in males and usually no more than 3 in females.",
+     "from": [
+      "noaa-orca",
+      "adfg-orca"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Risso's dolphin",
+     "text": "It has a tall fin like a female orca's, but a gray, heavily scarred body with no white eye patch.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "False killer whale",
+     "text": "It is slender and almost all black, with a shorter, strongly curved fin.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "Up to 32 feet.",
+     "from": [
+      "noaa-orca"
+     ]
+    },
+    "weight": {
+     "text": "Up to 11 tons.",
+     "from": [
+      "noaa-orca"
+     ]
+    },
+    "lifespan": {
+     "text": "Males average about 30 years and can reach at least 60. Females average about 50 and can reach about 90 or more.",
+     "from": [
+      "noaa-orca",
+      "nammco-orca"
+     ]
+    },
+    "diet": {
+     "text": "The most varied diet of any whale or dolphin as a species, but each population specializes. Bigg's orcas hunt marine mammals, while Resident orcas eat fish, mainly salmon.",
+     "from": [
+      "noaa-orca"
+     ]
+    },
+    "diving": {
+     "text": "Mostly in the top 20 meters (65 feet), with foraging dives to 100 to 250 meters (330 to 820 feet).",
+     "from": [
+      "nammco-orca"
+     ]
+    },
+    "speed": {
+     "text": "Cruises at 6 to 8 mph, with short bursts of up to 28 mph.",
+     "from": [
+      "nammco-orca"
+     ]
+    },
+    "migration": {
+     "text": "No regular long migration. Movements follow prey, and orcas may cover up to 100 miles a day.",
+     "from": [
+      "nammco-orca",
+      "adw-orca"
+     ]
+    },
+    "sounds": {
+     "text": "Clicks, whistles and pulsed calls. The calls are learned, differ between populations and work as a family badge.",
+     "from": [
+      "noaa-orca"
+     ]
+    },
+    "social": {
+     "text": "Pods built around related females, usually a few to 20 or more animals. Bigg's orcas hunt in groups of about two to six.",
+     "from": [
+      "noaa-orca",
+      "mbww-orca"
+     ]
+    },
+    "calves": {
+     "text": "One calf after 15 to 18 months. It nurses for at least a year and stays close to its mother for at least two.",
+     "from": [
+      "noaa-orca"
+     ]
+    },
+    "population": {
+     "text": "About 50,000 worldwide, including about 2,500 in the eastern North Pacific. The endangered Southern Residents numbered 74 in July 2025.",
+     "from": [
+      "noaa-orca"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Data Deficient, because orcas may be more than one species. The Southern Resident population is endangered in the United States.",
+     "from": [
+      "iucn-orca",
+      "noaa-orca"
+     ]
+    },
+    "threats": {
+     "text": "Chemical contaminants, shortage of prey, vessel noise and disturbance, oil spills and entanglement.",
+     "from": [
+      "noaa-orca"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "Orcas are the most widely distributed of all whales and dolphins, found in every ocean.",
+     "from": [
+      "noaa-orca"
+     ]
+    },
+    {
+     "text": "Hunting methods are passed on within groups. At Punta Norte in Argentina, orcas slide onto the beach to take sea lion pups.",
+     "from": [
+      "noaa-orca",
+      "pp-orca"
+     ]
+    },
+    {
+     "text": "In Norway, orcas herd herring into tight balls and stun them with underwater tail slaps.",
+     "from": [
+      "nammco-orca"
+     ]
+    },
+    {
+     "text": "Alaska's AT1 group fell from 22 to 6 whales after the 1989 Exxon Valdez oil spill.",
+     "from": [
+      "noaa-orca"
+     ]
+    },
+    {
+     "text": "Offshore orcas, a third West Coast type, live well beyond the coast, and sharks are an important part of their diet.",
+     "from": [
+      "mbww-orca"
+     ]
+    },
+    {
+     "text": "Mammal-hunting orcas call less than fish-eaters, because their prey can hear them.",
+     "from": [
+      "mbww-orca"
+     ]
+    },
+    {
+     "text": "Female orcas go through menopause, which is known in only a few other mammals, including humans.",
+     "from": [
+      "noaa-narwhal"
+     ]
+    }
+   ],
+   "range": "Orcas may pass at any time of year, but sightings here cannot be predicted. The type most often met along this coast, called Bigg's or transient orcas, travels in small groups and hunts seals, sea lions and, in spring, gray whale calves.",
+   "few": "Only {n} mapped local orca sightings have been shared, spread over many years. That is too few to show a season."
+  },
+  "sperm": {
+   "name": "Sperm whale",
+   "plural": "sperm whales",
+   "latin": "Physeter macrocephalus",
+   "color": "#d9a47a",
+   "shape": "pentagon",
+   "taxon": 8123917,
+   "tagline": "The largest toothed whale and one of the deepest divers",
+   "view": {
+    "months": {
+     "text": "Depends on the place. Off Dominica, the Azores, Kaikōura and Ogasawara, sperm whales are present all year.",
+     "from": [
+      "natisland",
+      "az-guide",
+      "ww-kaikoura",
+      "jp-ogas"
+     ]
+    },
+    "where": {
+     "text": "By boat, over deep water. They are seldom found in less than 600 feet.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "blow": {
+     "text": "Low and bushy, usually under 8 feet, slanting sharply forward and to the left. This is the surest sign at a distance.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "surface": {
+     "text": "Rests at the surface between dives, often for about 10 minutes, breathing regularly.",
+     "from": [
+      "noaa-sperm",
+      "noaa-guide"
+     ]
+    },
+    "dive": {
+     "text": "May blow 50 times or more after a long dive, then arches its back and lifts broad, triangular flukes straight up. Dives commonly last about 45 minutes.",
+     "from": [
+      "noaa-guide",
+      "noaa-sperm"
+     ]
+    },
+    "back": {
+     "text": "Dark gray, wrinkled skin behind a huge square head. The fin is small, low, thick and rounded.",
+     "from": [
+      "noaa-sperm"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Humpback whale",
+     "text": "Both lift the tail when diving. A humpback's blow rises straight up from the center of the head, and its flukes have a ragged edge and white markings.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "Northern bottlenose whale",
+     "text": "It is lighter brown, with a beak and a prominent fin, and its blowhole is well back on the head.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "About 40 feet for females and 52 feet for males.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    "weight": {
+     "text": "About 15 tons for females and 45 tons for males.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    "lifespan": {
+     "text": "Up to about 60 years.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    "diet": {
+     "text": "Squid, sharks, skates and fish of deep water, about 3 to 3.5 percent of body weight a day. Prey is found in the dark by echolocation, using clicks and their echoes.",
+     "from": [
+      "noaa-sperm",
+      "adfg-sperm"
+     ]
+    },
+    "diving": {
+     "text": "Routinely to about 2,000 feet for 45 minutes. Dives of more than an hour and to 1 to 2 kilometers (0.6 to 1.2 miles) are known.",
+     "from": [
+      "noaa-sperm",
+      "nammco-sperm"
+     ]
+    },
+    "speed": {
+     "text": "Normally under about 6 mph, and up to about 19 mph when disturbed.",
+     "from": [
+      "adw-sperm"
+     ]
+    },
+    "migration": {
+     "text": "Less predictable than in baleen whales. Adult males travel to cold, high latitudes, while females and young stay in warm water all year.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    "sounds": {
+     "text": "Steady clicks for finding prey, faster creaks when closing in, and patterned clicks called codas for social contact.",
+     "from": [
+      "adfg-sperm",
+      "nammco-sperm"
+     ]
+    },
+    "social": {
+     "text": "Females form lasting family units, on average 12 females with their young. Males leave at between 4 and 21 years old, and the largest are often alone.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    "calves": {
+     "text": "One calf about every five to seven years, after 14 to 16 months. Newborns are about 13 feet long and nurse for several years.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    "population": {
+     "text": "Estimates differ widely. An older figure is about 300,000. A 2022 study put the number at about 845,000, against nearly 2 million before whaling.",
+     "from": [
+      "nammco-sperm",
+      "sperm-pop"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Vulnerable. Listed as endangered in the United States.",
+     "from": [
+      "iucn-sperm",
+      "noaa-sperm"
+     ]
+    },
+    "threats": {
+     "text": "Vessel strikes, entanglement, noise, marine debris, oil spills and contaminants.",
+     "from": [
+      "noaa-sperm"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "It has the heaviest brain of any mammal, at about 9 kilograms (20 pounds).",
+     "from": [
+      "adw-sperm"
+     ]
+    },
+    {
+     "text": "The single blowhole is on the left side of the head, a trait found in no other living whale.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    {
+     "text": "Family units join into clans that share their own codas, much like dialects.",
+     "from": [
+      "nammco-sperm"
+     ]
+    },
+    {
+     "text": "Spermaceti, the waxy oil in the head, helps focus sound. It was once used in lamps, candles and lubricants.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    {
+     "text": "One sperm whale was found tangled in a telephone cable 1,300 meters (about 4,300 feet) down, early evidence of how deep they go.",
+     "from": [
+      "nammco-sperm"
+     ]
+    },
+    {
+     "text": "Some have learned to take fish from longlines, using the jaw to put tension on the line and shake the catch loose.",
+     "from": [
+      "noaa-sperm"
+     ]
+    },
+    {
+     "text": "Large males in high latitudes make a loud metallic \"clang\" that has been likened to a gunshot.",
+     "from": [
+      "adfg-sperm"
+     ]
+    }
+   ],
+   "range": "Sperm whales live in deep ocean worldwide, from the equator to the edge of the pack ice. Females and young stay in warm water, and adult males range toward the poles."
+  },
+  "sei": {
+   "name": "Sei whale",
+   "plural": "sei whales",
+   "latin": "Balaenoptera borealis",
+   "color": "#9fb4d8",
+   "shape": "trapezoid",
+   "taxon": 2440709,
+   "tagline": "A fast rorqual of open water, unpredictable from year to year",
+   "view": {
+    "months": {
+     "text": "Hard to predict. In the Azores, sei whales pass mainly from March to June.",
+     "from": [
+      "noaa-sei",
+      "az-guide"
+     ]
+    },
+    "where": {
+     "text": "By boat, usually in deep water far from the coast.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    "blow": {
+     "text": "A column or inverted cone, about 10 to 13 feet high.",
+     "from": [
+      "noaa-sei",
+      "noaa-guide"
+     ]
+    },
+    "surface": {
+     "text": "Surfaces at a shallow angle. The head, back and fin show almost together and stay in view for a relatively long time.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "dive": {
+     "text": "Does not arch or lift the tail. It sinks quietly, often leaving a line of smooth swirls called fluke prints. Dives last 5 to 20 minutes.",
+     "from": [
+      "noaa-sei",
+      "noaa-guide"
+     ]
+    },
+    "back": {
+     "text": "Dark gray, often with oval scars. The fin is tall and strongly hooked.",
+     "from": [
+      "noaa-sei"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Fin whale",
+     "text": "A fin whale's fin appears after the blow, and its right lower jaw is white. A sei whale's fin appears with the blow, and its head is dark on both sides.",
+     "from": [
+      "noaa-guide",
+      "nammco-sei"
+     ]
+    },
+    {
+     "name": "Bryde's whale",
+     "text": "Very similar at sea. A Bryde's whale has three ridges on the head, a sei whale one, and Bryde's whales keep to warmer water.",
+     "from": [
+      "noaa-brydes",
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "40 to 60 feet.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    "weight": {
+     "text": "Up to about 100,000 pounds (50 tons).",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    "lifespan": {
+     "text": "About 50 to 70 years.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    "diet": {
+     "text": "Copepods, krill, small schooling fish and squid, about 2,000 pounds a day. It both skims near the surface and gulps.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    "diving": {
+     "text": "5 to 20 minutes, and not very deep.",
+     "from": [
+      "noaa-sei",
+      "nammco-sei"
+     ]
+    },
+    "speed": {
+     "text": "Believed to be the fastest large whale, with reported bursts of more than 30 mph.",
+     "from": [
+      "nammco-sei",
+      "noaa-sei"
+     ]
+    },
+    "migration": {
+     "text": "Not well known. Many may use an area for a time and then not return for years or decades, which is unusual for a large whale.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    "sounds": {
+     "text": "Low calls. Recordings off the Azores were between 20 and 120 hertz.",
+     "from": [
+      "nammco-sei"
+     ]
+    },
+    "social": {
+     "text": "Usually alone or in groups of two to five, with larger gatherings where food is plentiful.",
+     "from": [
+      "noaa-sei",
+      "adw-sei"
+     ]
+    },
+    "calves": {
+     "text": "One every two to three years, after 11 to 13 months. Newborns are about 15 feet long and nurse for 6 to 9 months.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    "population": {
+     "text": "About 50,000 adults worldwide in the 2018 IUCN assessment, or about 30 percent of the 1948 level.",
+     "from": [
+      "nammco-sei"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Endangered. Also listed as endangered in the United States.",
+     "from": [
+      "iucn-sei",
+      "noaa-sei"
+     ]
+    },
+    "threats": {
+     "text": "Vessel strikes, entanglement, noise and climate change. Some whaling continues in Japan.",
+     "from": [
+      "noaa-sei"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "The name comes from \"seje\", the Norwegian word for pollock, a fish it often appeared with.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    {
+     "text": "Its baleen has an unusually fine inner fringe, which suits it to straining small copepods.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    {
+     "text": "Round and oval scars on the skin probably come from cookie-cutter sharks and lampreys.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    {
+     "text": "About 300,000 sei whales were killed by commercial whaling.",
+     "from": [
+      "noaa-sei"
+     ]
+    },
+    {
+     "text": "Around Svalbard, sei whales are rarely seen but often recorded by underwater microphones, which suggests that many are missed or misidentified.",
+     "from": [
+      "nammco-sei"
+     ]
+    },
+    {
+     "text": "Survey ships try to pass on a whale's right side, because the white right jaw of a fin whale settles which species it is.",
+     "from": [
+      "nammco-sei"
+     ]
+    }
+   ],
+   "range": "Sei whales live in subtropical to subpolar water in the Atlantic, Pacific and Indian oceans, usually far from land. Where they appear can change greatly from one year to the next."
+  },
+  "brydes": {
+   "name": "Bryde's whale",
+   "plural": "Bryde's whales",
+   "latin": "Balaenoptera edeni",
+   "color": "#7fd8c8",
+   "shape": "shield",
+   "taxon": 2440714,
+   "tagline": "A warm-water rorqual, resident in some places all year",
+   "view": {
+    "months": {
+     "text": "Present all year in New Zealand's Hauraki Gulf and off Hermanus, South Africa.",
+     "from": [
+      "doc-hauraki",
+      "hermanus-wc"
+     ]
+    },
+    "where": {
+     "text": "By boat. Some populations live close to the coast and others in the open ocean.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "blow": {
+     "text": "Tall and narrow, about 10 to 13 feet, but not always visible. It sometimes breathes out under water.",
+     "from": [
+      "adw-brydes",
+      "noaa-brydes"
+     ]
+    },
+    "surface": {
+     "text": "Often rises steeply, showing much of the head. Changes direction suddenly and may approach boats.",
+     "from": [
+      "noaa-guide",
+      "noaa-brydes"
+     ]
+    },
+    "dive": {
+     "text": "Rolls sharply and humps the tail stock but does not show the flukes. Dives last 5 to 15 minutes.",
+     "from": [
+      "noaa-guide",
+      "noaa-brydes"
+     ]
+    },
+    "back": {
+     "text": "Sleek and dark, with a strongly hooked fin that is often ragged on the rear edge. Three ridges run along the top of the head.",
+     "from": [
+      "noaa-brydes",
+      "noaa-guide"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Sei whale",
+     "text": "The three head ridges are the only sure difference at sea. From a distance the two may be impossible to tell apart.",
+     "from": [
+      "noaa-guide",
+      "noaa-brydes"
+     ]
+    },
+    {
+     "name": "Fin whale",
+     "text": "A fin whale is larger, with a white right lower jaw and a single head ridge.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "40 to 55 feet. Males are usually slightly smaller than females.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "weight": {
+     "text": "About 90,000 pounds (45 tons).",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "lifespan": {
+     "text": "Unknown. It matures at about nine years.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "diet": {
+     "text": "Schooling fish such as sardines, herring and mackerel, along with krill, copepods, shrimp and red crabs. It skims, lunges and makes bubble nets, eating about 1,320 to 1,450 pounds a day.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "diving": {
+     "text": "Usually 5 to 15 minutes and 20 at most, down to about 1,000 feet. Most of the day is spent within 50 feet of the surface.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "speed": {
+     "text": "Commonly 1 to 4 mph, reaching 12 to 15 mph.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "migration": {
+     "text": "Some populations make short seasonal movements and others do not migrate at all, which is unusual for a baleen whale.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "sounds": {
+     "text": "Short, powerful low moans. In the central and western North Pacific, a complex call nicknamed the \"biotwang\".",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "social": {
+     "text": "Usually alone or in pairs, with loose gatherings of up to 20 where food is dense.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "calves": {
+     "text": "One every two to three years, after 10 to 12 months. Calves nurse for about 12 months.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    "population": {
+     "text": "No reliable worldwide total was found, and NOAA says there is too little information to judge the trend. About 140 use New Zealand's Hauraki Gulf (2021).",
+     "from": [
+      "noaa-brydes",
+      "doc-brydes"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Least Concern. In New Zealand it is rated Nationally Critical.",
+     "from": [
+      "iucn-brydes",
+      "doc-hauraki"
+     ]
+    },
+    "threats": {
+     "text": "Vessel strikes, ocean noise, oil spills and energy exploration, and whaling outside the United States.",
+     "from": [
+      "noaa-brydes"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "The name is pronounced \"broodus\", after Johan Bryde, a Norwegian who built whaling stations in South Africa.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    {
+     "text": "Classification is unsettled. The smaller coastal Eden's whale and the larger offshore form are treated as subspecies, and some researchers think they are separate species.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    {
+     "text": "Rice's whale of the Gulf of Mexico was thought to be a Bryde's whale until 2021. About 51 remain.",
+     "from": [
+      "noaa-brydes",
+      "mmc-rice"
+     ]
+    },
+    {
+     "text": "Omura's whale was once taken for a \"pygmy\" Bryde's whale.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    {
+     "text": "In the Southern Hemisphere, it is the third most often reported species in ship strikes.",
+     "from": [
+      "noaa-brydes"
+     ]
+    },
+    {
+     "text": "A broad diet lets it stay in warm water all year instead of migrating to polar feeding grounds.",
+     "from": [
+      "adw-brydes"
+     ]
+    }
+   ],
+   "range": "Bryde's whales live in tropical and warm temperate water around the world, between about 40 degrees north and 40 degrees south."
+  },
+  "bowhead": {
+   "name": "Bowhead whale",
+   "plural": "bowhead whales",
+   "latin": "Balaena mysticetus",
+   "color": "#a9c7a0",
+   "shape": "arch",
+   "taxon": 2440330,
+   "tagline": "An Arctic whale that can live for about 200 years",
+   "view": {
+    "months": {
+     "text": "In Disko Bay, Greenland, January to May.",
+     "from": [
+      "gl-whales"
+     ]
+    },
+    "where": {
+     "text": "By boat or from the ice edge, in Arctic and subarctic waters.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    "blow": {
+     "text": "Two separate, bushy columns in a V shape, several meters high.",
+     "from": [
+      "nammco-bow",
+      "noaa-guide"
+     ]
+    },
+    "surface": {
+     "text": "Slow. Seen from the side, the head and back form two humps with no fin between them. It sometimes breaches.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "dive": {
+     "text": "Foraging dives average 11 to 20 minutes and reached 127 meters (about 420 feet) in one Greenland study.",
+     "from": [
+      "nammco-bow"
+     ]
+    },
+    "back": {
+     "text": "A smooth black back with no fin or ridge, and a white chin.",
+     "from": [
+      "noaa-bowhead",
+      "noaa-guide"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "North Atlantic right whale",
+     "text": "A right whale has rough white patches called callosities on its head. A bowhead has none, and has a white chin and a more strongly arched jaw.",
+     "from": [
+      "nammco-bow",
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "Rorquals such as the fin whale",
+     "text": "All of them have a dorsal fin. A bowhead does not.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "Up to 62 feet.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    "weight": {
+     "text": "Up to 200,000 pounds (100 tons).",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    "lifespan": {
+     "text": "Probably more than 200 years. The oldest estimate is 211.",
+     "from": [
+      "noaa-bowhead",
+      "nammco-bow"
+     ]
+    },
+    "diet": {
+     "text": "Copepods, krill and other small crustaceans, strained through baleen up to 4 meters (13 feet) long, the longest of any whale. It needs about 100 metric tons a year.",
+     "from": [
+      "noaa-bowhead",
+      "nammco-bow"
+     ]
+    },
+    "diving": {
+     "text": "Mostly shallow. In a Greenland study foraging dives lasted 11 to 20 minutes and went no deeper than 127 meters (about 420 feet).",
+     "from": [
+      "nammco-bow"
+     ]
+    },
+    "speed": {
+     "text": "About 2.5 to 5.5 mph when migrating, and less than about 2 mph when feeding.",
+     "from": [
+      "nammco-bow"
+     ]
+    },
+    "migration": {
+     "text": "Follows the ice. Most spend winter near the southern edge of the pack and move north as it breaks up in spring.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    "sounds": {
+     "text": "Highly vocal. Off Greenland and Svalbard, one population sang 184 different song types in three years.",
+     "from": [
+      "nammco-bow"
+     ]
+    },
+    "social": {
+     "text": "Alone or in groups of up to three, with fall gatherings of up to 50.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "calves": {
+     "text": "One every three to four years, after about 13 to 14 months, though some recent work suggests a longer pregnancy. Newborns are about 13 feet long.",
+     "from": [
+      "noaa-bowhead",
+      "nammco-bow"
+     ]
+    },
+    "population": {
+     "text": "About 15,200 in the Western Arctic in 2019, the largest group. The North Atlantic, mainly eastern Canada and West Greenland, had nearly 8,000 in 2016. Okhotsk Sea: a few hundred.",
+     "from": [
+      "noaa-bowhead",
+      "nammco-bow"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Least Concern overall, though small populations remain at risk. Listed as endangered in the United States.",
+     "from": [
+      "iucn-bowhead",
+      "noaa-bowhead"
+     ]
+    },
+    "threats": {
+     "text": "Climate change and loss of sea ice, vessel strikes, entanglement, noise, oil and gas development, and orcas.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "Stone harpoon tips found in recently hunted whales showed that they had survived attacks more than 100 years earlier.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    {
+     "text": "Its blubber is 17 to 19 inches thick, more than any other whale's.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    {
+     "text": "The skull can break through sea ice 8 inches thick. Alaska Native whalers have reported whales surfacing through 2 feet.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    {
+     "text": "Genes that repair damaged DNA may help explain its long life.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    {
+     "text": "It does not reach maturity until about 25 years old.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    {
+     "text": "The head is about a third of the body length.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    },
+    {
+     "text": "Before whaling there were at least 50,000 worldwide. By the 1920s fewer than 3,000 remained.",
+     "from": [
+      "noaa-bowhead"
+     ]
+    }
+   ],
+   "range": "Bowheads live almost entirely in Arctic and subarctic water that freezes for part of the year: the Bering, Chukchi and Beaufort seas, eastern Canada, Greenland, Svalbard and the Sea of Okhotsk."
+  },
+  "north-atlantic-right": {
+   "name": "North Atlantic right whale",
+   "plural": "North Atlantic right whales",
+   "latin": "Eubalaena glacialis",
+   "color": "#f2a65e",
+   "shape": "cross",
+   "taxon": 2440339,
+   "tagline": "One of the most endangered large whales",
+   "view": {
+    "months": {
+     "text": "In Cape Cod Bay, Massachusetts, mainly March and April.",
+     "from": [
+      "noaa-ccb"
+     ]
+    },
+    "where": {
+     "text": "From shore. United States law requires boats to stay at least 500 yards away, so beaches near Provincetown are the best way to see them.",
+     "from": [
+      "noaa-approach",
+      "cct"
+     ]
+    },
+    "blow": {
+     "text": "V-shaped and up to about 16 feet high.",
+     "from": [
+      "noaa-narw",
+      "adw-narw"
+     ]
+    },
+    "surface": {
+     "text": "Often lies just at or below the surface and is easily missed. Skims with its mouth open, and gathers in rolling social groups.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "dive": {
+     "text": "Usually raises broad, smooth-edged black flukes before a long dive.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    "back": {
+     "text": "Black, broad and smooth with no fin, and rough white patches on the head.",
+     "from": [
+      "noaa-narw"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Bowhead whale",
+     "text": "It has no white patches on the head, has a white chin and lives farther north.",
+     "from": [
+      "nammco-bow",
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "Humpback whale",
+     "text": "A humpback has a dorsal fin, long flippers and flukes with a ragged rear edge.",
+     "from": [
+      "noaa-guide"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "Up to 52 feet.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "weight": {
+     "text": "Up to 140,000 pounds (70 tons).",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "lifespan": {
+     "text": "They can live to at least 70 years.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "diet": {
+     "text": "Copepods, crustaceans about 2 millimeters long, and other zooplankton. It swims slowly with its mouth open, at any depth from the surface to the bottom.",
+     "from": [
+      "noaa-narw",
+      "mmc-narw"
+     ]
+    },
+    "diving": {
+     "text": "Feeds from the surface to the sea floor on the continental shelf. We found no well-sourced maximum depth.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "speed": {
+     "text": "Averages about 2 knots (2.3 mph) and rarely exceeds 5 knots (6 mph).",
+     "from": [
+      "adw-narw"
+     ]
+    },
+    "migration": {
+     "text": "Some travel more than 1,000 miles each fall from New England and Canada to calving grounds off the southeastern United States. Many others do not, and their winter range is only partly known.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "sounds": {
+     "text": "Low moans, groans and pulses, probably used to keep contact or signal aggression.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "social": {
+     "text": "Alone or in small groups, with larger \"surface-active groups\" seen in every season.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "calves": {
+     "text": "One, after more than a year of pregnancy. Three years between calves is considered healthy. The average is now 7 to 10.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "population": {
+     "text": "About 380 in NOAA's latest estimate, including about 70 breeding females. Three years of small increases have followed a steep decline.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Critically Endangered. Listed as endangered in the United States since 1970.",
+     "from": [
+      "iucn-north-atlantic-right",
+      "noaa-narw"
+     ]
+    },
+    "threats": {
+     "text": "Entanglement in fishing gear and vessel strikes are the leading causes of death. Shifting prey and noise add to them.",
+     "from": [
+      "noaa-narw"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "Whalers considered it the \"right\" whale to hunt because it was slow and floated when killed.",
+     "from": [
+      "noaa-narw",
+      "noaa-guide"
+     ]
+    },
+    {
+     "text": "The pattern of white patches on each head is unique, so scientists can follow individuals through photographs over many years.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    {
+     "text": "The patches look white because they are covered in whale lice, which are small crustaceans.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    {
+     "text": "Only about one in three deaths is ever detected.",
+     "from": [
+      "noaa-narw"
+     ]
+    },
+    {
+     "text": "Males have the largest testes of any living mammal, up to about 525 kilograms (1,160 pounds) in total.",
+     "from": [
+      "adw-narw"
+     ]
+    },
+    {
+     "text": "Many have abandoned the Bay of Fundy in late summer and now feed in the Gulf of St. Lawrence from late June or early July. Following prey has taken them into waters with fewer protections.",
+     "from": [
+      "noaa-ccb",
+      "noaa-narw"
+     ]
+    }
+   ],
+   "range": "North Atlantic right whales live mainly along the continental shelf from Florida to eastern Canada."
+  },
+  "southern-right": {
+   "name": "Southern right whale",
+   "plural": "southern right whales",
+   "latin": "Eubalaena australis",
+   "color": "#e58fb5",
+   "shape": "drop",
+   "taxon": 2440332,
+   "tagline": "A slow, coastal breeder that can be watched from cliffs",
+   "view": {
+    "months": {
+     "text": "Hermanus, South Africa: June to November. Península Valdés, Argentina: June to December. South Australia: May to October.",
+     "from": [
+      "hermanus-wc",
+      "ar-valdes",
+      "sa-bight"
+     ]
+    },
+    "where": {
+     "text": "Shore or boat. Mothers and calves rest in sheltered bays close to land.",
+     "from": [
+      "ar-valdes",
+      "nz-srw"
+     ]
+    },
+    "blow": {
+     "text": "Distinctly V-shaped.",
+     "from": [
+      "au-srw"
+     ]
+    },
+    "surface": {
+     "text": "Breaching, tail slapping, and \"sailing\", in which it holds its flukes up to the wind.",
+     "from": [
+      "noaa-srw"
+     ]
+    },
+    "dive": {
+     "text": "Slow movements. It may also hang head down with the flukes in the air for up to two minutes. We found no well-sourced dive times.",
+     "from": [
+      "adw-srw"
+     ]
+    },
+    "back": {
+     "text": "Black and finless, with white patches on the head and a strongly arched mouth.",
+     "from": [
+      "noaa-srw",
+      "nz-srw"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Humpback whale",
+     "text": "Seen on many of the same coasts. A humpback has a dorsal fin, long flippers and a single rounded blow.",
+     "from": [
+      "noaa-guide"
+     ]
+    },
+    {
+     "name": "Other right whales",
+     "text": "The three species look almost alike but live in separate oceans, and only this one is found in the Southern Hemisphere.",
+     "from": [
+      "noaa-narw"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "43 to 56 feet.",
+     "from": [
+      "noaa-srw"
+     ]
+    },
+    "weight": {
+     "text": "Up to 176,000 pounds (88 tons).",
+     "from": [
+      "noaa-srw"
+     ]
+    },
+    "lifespan": {
+     "text": "Not known. Probably at least 70 years, as in other right whales.",
+     "from": [
+      "noaa-srw"
+     ]
+    },
+    "diet": {
+     "text": "Copepods and krill, skimmed from the water mainly during the southern summer.",
+     "from": [
+      "noaa-srw"
+     ]
+    },
+    "diving": {
+     "text": "We found no well-sourced figures for depth or duration.",
+     "from": []
+    },
+    "speed": {
+     "text": "Generally slow, with short bursts of about 9 mph near shore.",
+     "from": [
+      "adw-srw"
+     ]
+    },
+    "migration": {
+     "text": "Between feeding areas in the Southern Ocean in summer and coastal breeding areas farther north in winter.",
+     "from": [
+      "noaa-srw"
+     ]
+    },
+    "sounds": {
+     "text": "Short, low moans and pulses. The commonest sound is a belch-like call lasting about 1.4 seconds, below 500 hertz.",
+     "from": [
+      "adw-srw"
+     ]
+    },
+    "social": {
+     "text": "Gathers on winter breeding grounds, where several males may court one female.",
+     "from": [
+      "pp-whales"
+     ]
+    },
+    "calves": {
+     "text": "One every three to five years, after about a year. Newborns are 16 to 20 feet long and are weaned at about one year.",
+     "from": [
+      "noaa-srw"
+     ]
+    },
+    "population": {
+     "text": "About 12,000 to 15,000 in 2009, the latest worldwide estimate. In South Australia, births have slowed since about 2015.",
+     "from": [
+      "srw-nature",
+      "srw-bay"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Least Concern overall, but the Chile and Peru population is very small and has shown no recovery.",
+     "from": [
+      "iucn-southern-right",
+      "noaa-srw"
+     ]
+    },
+    "threats": {
+     "text": "Entanglement, vessel strikes, coastal development, noise and climate change.",
+     "from": [
+      "noaa-srw"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "At one Australian breeding site the average gap between calves rose from 3.4 to 4.1 years after 2015, a change linked to warming and shrinking sea ice.",
+     "from": [
+      "srw-bay"
+     ]
+    },
+    {
+     "text": "Kelp gulls attack resting whales. It is not clear whether this affects their numbers.",
+     "from": [
+      "noaa-srw"
+     ]
+    },
+    {
+     "text": "A calf grows about 3 centimeters (more than an inch) a day.",
+     "from": [
+      "adw-srw"
+     ]
+    },
+    {
+     "text": "Whale watching at Puerto Pirámides began in 1974 with a single operator. It is now the only authorized place in Argentina for whale watching by boat.",
+     "from": [
+      "pp-whales",
+      "ar-valdes"
+     ]
+    },
+    {
+     "text": "DNA tests show that New Zealand's whales are distinct from Australia's.",
+     "from": [
+      "nz-srw"
+     ]
+    },
+    {
+     "text": "Individuals are identified by the pattern of patches on the head, and one Australian study followed 696 mothers over 33 years.",
+     "from": [
+      "srw-bay"
+     ]
+    }
+   ],
+   "range": "Southern right whales live only in the Southern Hemisphere. They feed in the Southern Ocean in summer and breed in winter off South America, southern Africa, Australia and New Zealand."
+  },
+  "beluga": {
+   "name": "Beluga",
+   "plural": "belugas",
+   "latin": "Delphinapterus leucas",
+   "color": "#f4f0e6",
+   "shape": "oval",
+   "taxon": 5220003,
+   "tagline": "A white Arctic whale with a very wide range of calls",
+   "view": {
+    "months": {
+     "text": "Churchill, Canada: July and August. St. Lawrence, Canada: all year.",
+     "from": [
+      "ch-beluga",
+      "tadoussac"
+     ]
+    },
+    "where": {
+     "text": "Shore or boat. In summer, belugas gather in shallow bays and river mouths.",
+     "from": [
+      "noaa-guide",
+      "noaa-beluga"
+     ]
+    },
+    "blow": {
+     "text": "Low, about 3 feet high, and often hard to see.",
+     "from": [
+      "sw-beluga"
+     ]
+    },
+    "surface": {
+     "text": "Slow, smooth rolls that show little of the head. Groups often surface together.",
+     "from": [
+      "adw-bel",
+      "adfg-bel"
+     ]
+    },
+    "dive": {
+     "text": "Most feeding dives are shallow and last two to five minutes.",
+     "from": [
+      "adfg-bel"
+     ]
+    },
+    "back": {
+     "text": "White as adults and gray when young. There is a low ridge instead of a fin.",
+     "from": [
+      "noaa-beluga"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Narwhal",
+     "text": "A narwhal is mottled gray and black, and most males have a tusk. Older narwhals can look nearly white.",
+     "from": [
+      "noaa-narwhal"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "Up to 16 feet.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    "weight": {
+     "text": "About 3,150 pounds on average.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    "lifespan": {
+     "text": "Up to about 90 years.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    "diet": {
+     "text": "Salmon, cod, herring, smelt, flatfish and other fish, along with squid, shrimp, crabs and worms.",
+     "from": [
+      "noaa-beluga",
+      "nammco-bel"
+     ]
+    },
+    "diving": {
+     "text": "Usually shallow. Dives of about 25 minutes and depths of 800 to 1,000 meters (2,600 to 3,300 feet) are possible.",
+     "from": [
+      "adw-bel"
+     ]
+    },
+    "speed": {
+     "text": "Commonly 2 to 6 mph, and up to about 14 mph for 15 minutes. It can also swim backward.",
+     "from": [
+      "sw-beluga"
+     ]
+    },
+    "migration": {
+     "text": "Varies. Some populations move with the ice, while others, such as those in Cook Inlet and the St. Lawrence, stay all year.",
+     "from": [
+      "adfg-bel",
+      "tadoussac"
+     ]
+    },
+    "sounds": {
+     "text": "Whistles, squeals, moos, chirps and clicks, which earned it the name \"canary of the sea\". It also echolocates.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    "social": {
+     "text": "Very social, in groups of a few to several hundred. Individuals move between groups.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    "calves": {
+     "text": "One every two to three years, born in summer and nursed for about two years. Newborns are dark gray or brown.",
+     "from": [
+      "noaa-beluga",
+      "adfg-bel",
+      "nammco-bel"
+     ]
+    },
+    "population": {
+     "text": "At least 200,000 across the Arctic. Cook Inlet, Alaska, has about 331, down from about 1,300 in 1979.",
+     "from": [
+      "nammco-bel",
+      "noaa-beluga"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Least Concern overall. Cook Inlet belugas are endangered in the United States.",
+     "from": [
+      "iucn-beluga",
+      "noaa-beluga"
+     ]
+    },
+    "threats": {
+     "text": "Climate change, contaminants, noise, stranding, shortage of prey, disease and harassment.",
+     "from": [
+      "noaa-beluga"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "The neck bones are not fused, so a beluga can nod and turn its head, unlike most whales.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    {
+     "text": "In summer belugas shed their outer skin and rub on gravel to remove it. New skin grows about 100 times faster than usual at that time.",
+     "from": [
+      "noaa-beluga",
+      "adfg-bel"
+     ]
+    },
+    {
+     "text": "Blubber can make up 40 percent of body weight.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    {
+     "text": "The round forehead, called the melon, changes shape as it focuses sound.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    {
+     "text": "Females turn pure white at about 14 years old and males at about 18.",
+     "from": [
+      "nammco-bel"
+     ]
+    },
+    {
+     "text": "The scientific name means \"dolphin without a fin\". Having no fin makes it easier to swim under ice.",
+     "from": [
+      "noaa-beluga"
+     ]
+    },
+    {
+     "text": "Polar bears wait at gaps in the ice and pull belugas out when they surface.",
+     "from": [
+      "adfg-bel",
+      "adw-bel"
+     ]
+    }
+   ],
+   "range": "Belugas live in Arctic and subarctic water, with a separate population in Canada's St. Lawrence. In summer many gather in shallow bays and river mouths."
+  },
+  "narwhal": {
+   "name": "Narwhal",
+   "plural": "narwhals",
+   "latin": "Monodon monoceros",
+   "color": "#b7a7e0",
+   "shape": "lance",
+   "taxon": 5220008,
+   "tagline": "A deep-diving Arctic whale with a spiral tusk",
+   "view": {
+    "months": {
+     "text": "Off Pond Inlet, Canada, May and June, when whales wait at the edge of the ice.",
+     "from": [
+      "wl-pond"
+     ]
+    },
+    "where": {
+     "text": "From the ice edge or by boat, on guided trips to remote parts of the Arctic.",
+     "from": [
+      "wl-pond"
+     ]
+    },
+    "blow": {
+     "text": "We found no well-sourced description of its height or shape.",
+     "from": []
+    },
+    "surface": {
+     "text": "Groups surface together. Males sometimes raise and gently cross their tusks.",
+     "from": [
+      "laidre"
+     ]
+    },
+    "dive": {
+     "text": "In summer, dives are mostly between 30 and 300 meters (100 to 1,000 feet), with about a third of the time spent near the surface.",
+     "from": [
+      "laidre"
+     ]
+    },
+    "back": {
+     "text": "Mottled black, gray and white with a low ridge and no fin. Older animals are paler.",
+     "from": [
+      "noaa-narwhal"
+     ]
+    }
+   },
+   "confused": [
+    {
+     "name": "Beluga",
+     "text": "An adult beluga is evenly white and never has a tusk.",
+     "from": [
+      "noaa-beluga",
+      "noaa-narwhal"
+     ]
+    }
+   ],
+   "facts": {
+    "length": {
+     "text": "13 to 18 feet. The tusk can add up to 9.8 feet.",
+     "from": [
+      "noaa-narwhal"
+     ]
+    },
+    "weight": {
+     "text": "1,760 to 3,530 pounds.",
+     "from": [
+      "noaa-narwhal"
+     ]
+    },
+    "lifespan": {
+     "text": "Sources disagree. NOAA gives up to about 50 years, while NAMMCO reports that some live more than 100, from chemical dating of the eye lens.",
+     "from": [
+      "noaa-narwhal",
+      "nammco-nar",
+      "laidre"
+     ]
+    },
+    "diet": {
+     "text": "Greenland halibut, Arctic and polar cod, squid and shrimp, sucked into the mouth at or near the sea floor.",
+     "from": [
+      "noaa-narwhal",
+      "nammco-nar"
+     ]
+    },
+    "diving": {
+     "text": "Among the deepest of any whale. In winter it dives repeatedly to 800 to 1,600 meters for up to 25 minutes. The record is 1,776 meters (5,827 feet).",
+     "from": [
+      "nammco-nar",
+      "laidre"
+     ]
+    },
+    "speed": {
+     "text": "We found no well-sourced typical speed.",
+     "from": []
+    },
+    "migration": {
+     "text": "Between coastal bays in summer and dense offshore pack ice in winter.",
+     "from": [
+      "noaa-narwhal",
+      "nammco-nar"
+     ]
+    },
+    "sounds": {
+     "text": "Clicks for echolocation, and whistles and pulsed calls to keep contact within the pod.",
+     "from": [
+      "nammco-nar",
+      "adw-nar"
+     ]
+    },
+    "social": {
+     "text": "Pods of 2 to 10, which join into hundreds or thousands in summer.",
+     "from": [
+      "noaa-narwhal"
+     ]
+    },
+    "calves": {
+     "text": "One about every three years, after 13 to 16 months. Newborns are about 5 feet long and nurse for at least a year.",
+     "from": [
+      "noaa-narwhal",
+      "nammco-nar"
+     ]
+    },
+    "population": {
+     "text": "About 85,000 to 100,000 (NAMMCO, 2017).",
+     "from": [
+      "nammco-nar"
+     ]
+    },
+    "status": {
+     "text": "IUCN Red List: Least Concern.",
+     "from": [
+      "iucn-narwhal"
+     ]
+    },
+    "threats": {
+     "text": "Climate change and loss of sea ice, hunting, entrapment in ice, contaminants and ship noise.",
+     "from": [
+      "noaa-narwhal",
+      "nammco-nar"
+     ]
+    }
+   },
+   "notable": [
+    {
+     "text": "The tusk is a tooth, normally the left one, that grows out through the lip. It always spirals counterclockwise.",
+     "from": [
+      "noaa-narwhal"
+     ]
+    },
+    {
+     "text": "A few females have a tusk, and a few males have two.",
+     "from": [
+      "noaa-narwhal"
+     ]
+    },
+    {
+     "text": "What the tusk is for is debated. The main view is that it signals rank and helps attract mates, like a stag's antlers. It may also sense changes in the water.",
+     "from": [
+      "laidre",
+      "noaa-narwhal"
+     ]
+    },
+    {
+     "text": "Tusks traded from the Arctic in the Middle Ages, perhaps by Vikings, helped spread belief in unicorns.",
+     "from": [
+      "laidre"
+     ]
+    },
+    {
+     "text": "In Baffin Bay it winters where as little as 0.5 percent of the sea surface is open water.",
+     "from": [
+      "nammco-nar"
+     ]
+    },
+    {
+     "text": "The name comes from an Old Norse word for corpse, probably for its mottled gray color.",
+     "from": [
+      "nammco-nar"
+     ]
+    },
+    {
+     "text": "When orcas appear, narwhals move close to shore or ice and form tight groups.",
+     "from": [
+      "nammco-nar"
+     ]
+    }
+   ],
+   "range": "Narwhals live in the Arctic, mainly from central Canada to Greenland, Svalbard and Russia. Few are ever seen in the Pacific part of the Arctic."
+  }
+ }
 }

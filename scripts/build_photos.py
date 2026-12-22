@@ -41,6 +41,23 @@ PHOTOS = [
     {"id": "orca", "species": "orca", "focus": [38, 45],
      "title": "Killer whale (Orcinus orca) - Flickr - S. Rae.jpg",
      "alt": "An orca with a very tall black fin crossing bright blue water in Monterey Bay"},
+    {"id": "sperm", "species": "sperm", "focus": [42, 40], "title": "Anim1753 - Flickr - NOAA Photo Library.jpg",
+     "alt": "A sperm whale seen from above, with its long square head and wrinkled back at the surface"},
+    {"id": "sei", "species": "sei", "focus": [62, 58], "title": "Balaenoptera borealis 620729484.jpg",
+     "alt": "A sei whale just below the surface, seen from above"},
+    {"id": "brydes", "species": "brydes", "focus": [62, 50], "title": "Bryde's whale 2.jpg",
+     "alt": "A Bryde's whale feeding with its mouth open above the water, with terns flying around it"},
+    {"id": "bowhead", "species": "bowhead", "focus": [38, 55], "title": "Bowhead Whale NOAA (cropped).jpg",
+     "alt": "A bowhead whale in calm blue water, seen from above, with a white chin"},
+    {"id": "north-atlantic-right", "species": "north-atlantic-right", "focus": [52, 50],
+     "title": "Anim1751 - Flickr - NOAA Photo Library.jpg",
+     "alt": "A North Atlantic right whale and calf swimming side by side, seen from above"},
+    {"id": "southern-right", "species": "southern-right", "focus": [36, 50], "title": "Ballenas-10 (2568166678).jpg",
+     "alt": "The head of a southern right whale above the water, with large pale patches of rough skin"},
+    {"id": "beluga", "species": "beluga", "ask": 1280, "focus": [50, 50], "title": "St. Lawrence beluga and calf.jpg",
+     "alt": "A white adult beluga beside its smaller gray calf in dark water, seen from above"},
+    {"id": "narwhal", "species": "narwhal", "ask": 1280, "focus": [50, 50], "title": "Pod Monodon monoceros.jpg",
+     "alt": "Three mottled narwhals at the surface, one with its long tusk raised"},
 ]
 
 
@@ -63,7 +80,7 @@ def main():
     credits = []
     for p in PHOTOS:
         page = next(iter(get(API, action="query", format="json", prop="imageinfo", titles="File:" + p["title"],
-                             iiprop="url|size|extmetadata", iiurlwidth=1920 if p["id"] != "gray" else 1280).json()["query"]["pages"].values()))
+                             iiprop="url|size|extmetadata", iiurlwidth=p.get("ask", 1280 if p["id"] == "gray" else 1920)).json()["query"]["pages"].values()))
         info = page["imageinfo"][0]
         meta = {k: plain(str(v.get("value"))) for k, v in info["extmetadata"].items()}
         licence = meta["LicenseShortName"]
@@ -71,7 +88,7 @@ def main():
             raise SystemExit(f"{p['title']}: licence {licence!r} is not allowed")
         raw = CACHE / f"{p['id']}.orig"
         if not raw.exists():
-            raw.write_bytes(get(info["thumburl"]).content)   # 1920 px is a size Commons keeps ready
+            raw.write_bytes(get(info.get("thumburl") or info["url"]).content)   # 1920 px is a size Commons keeps ready
             time.sleep(5)
         im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw.read_bytes()))).convert("RGB")
         im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
