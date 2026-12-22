@@ -6,7 +6,9 @@ const root = document.documentElement;
 const screens = {
   week: () => import("./week.js"),
   map: () => import("./map.js"),
+  global: () => import("./global.js"),
   whales: () => import("./whales.js"),
+  tracking: () => import("./tracking.js"),
   about: () => import("./about.js"),
 };
 
@@ -51,8 +53,8 @@ async function show() {
   } catch (err) {
     if (mine !== visit) return;
     console.warn("Screen could not load:", err);
-    view.innerHTML = `<div class="screen"><section class="panel sorry"><h1>The tide is out</h1>
-      <p>This page couldn't load just now. Please check that you're online, then try again.</p>
+    view.innerHTML = `<div class="screen"><section class="panel sorry"><h1>This page could not load</h1>
+      <p>Check that the iPad is online, then try again.</p>
       <button class="button" type="button" id="again">Try again</button></section></div>`;
     document.getElementById("again").onclick = () => show();
   }
@@ -71,7 +73,7 @@ addEventListener("click", (e) => {
 });
 addEventListener("hashchange", show);
 
-// A photo that fails leaves its frame, with a kind word in it.
+// A photo that fails leaves its frame, with a short note in it.
 addEventListener("error", (e) => {
   const img = e.target;
   if (img?.tagName !== "IMG") return;
@@ -79,7 +81,7 @@ addEventListener("error", (e) => {
   if (!img.classList.contains("photo")) return;
   const note = document.createElement("p");
   note.className = "photo-missing";
-  note.textContent = "This photo is taking a rest. It should be back when you're online.";
+  note.textContent = "This photo could not load. It will appear when the iPad is online.";
   img.replaceWith(note);
 }, true);
 

@@ -1,12 +1,12 @@
 {
-  "about": "How likely each whale is off San Luis Obispo County, month by month. Edit the words in 'months' by hand: Peak, Good, Possible or Rare. January comes first. Orca must stay Possible all year.",
+  "about": "How likely each whale is off San Luis Obispo County, month by month. Edit the words in 'months' by hand: Peak, Good, Possible, Uncommon or Rare. January comes first. Orca stays Uncommon all year, because it is possible in any month but not predictable.",
   "checked": "2026-12-21",
   "method": "Starting table compared with NOAA and Central Coast sources and with the local sightings in monthly.json. Every rating agreed with at least one published season, so none was changed.",
-  "changes": [],
+  "changes": ["Orca is now labeled Uncommon instead of Possible, a step between Rare and Possible."],
   "species": {
     "gray": {
       "months": ["Peak", "Peak", "Peak", "Good", "Possible", "Rare", "Rare", "Rare", "Rare", "Rare", "Rare", "Good"],
-      "why": "Southbound December to mid-February, northbound mid-February to May. January to March is the local sweet spot, and mothers with calves come last, close to shore.",
+      "why": "Southbound December to mid-February, northbound mid-February to May. January to March is the busiest period here, and mothers with calves come last, close to shore.",
       "sources": [
         {"title": "NOAA Fisheries: Gray whales in the eastern North Pacific", "url": "https://www.fisheries.noaa.gov/west-coast/science-data/gray-whales-eastern-north-pacific"},
         {"title": "NOAA Monterey Bay National Marine Sanctuary: Seasons in the Sanctuary", "url": "https://montereybay.noaa.gov/visitor/seasons.html"},
@@ -24,7 +24,7 @@
     },
     "blue": {
       "months": ["Rare", "Rare", "Rare", "Rare", "Rare", "Good", "Peak", "Peak", "Good", "Good", "Rare", "Rare"],
-      "why": "Offshore June to October, when krill is thickest.",
+      "why": "Offshore from June to October, when krill is most plentiful.",
       "sources": [
         {"title": "Visit Morro Bay: Whale watching by season", "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"},
         {"title": "NOAA Channel Islands National Marine Sanctuary: What will I see?", "url": "https://channelislands.noaa.gov/visit/what-will-i-see.html"},
@@ -41,15 +41,15 @@
     },
     "minke": {
       "months": ["Rare", "Rare", "Rare", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Rare"],
-      "why": "Can turn up in any month, most often in summer and fall. Small and quick, so easily missed.",
+      "why": "Possible in any month, most often in summer and fall. Small and quick, so easily missed.",
       "sources": [
         {"title": "Monterey Bay Whale Watch: Minke whale", "url": "https://montereybaywhalewatch.com/marine-life/minke-whale/"},
         {"title": "Visit SLO CAL: Your guide to whale watching", "url": "https://www.slocal.com/blog/post/your-guide-to-whale-watching-in-slo-cal/"}
       ]
     },
     "orca": {
-      "months": ["Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible", "Possible"],
-      "why": "Rare but possible in any month, so always a lucky sighting.",
+      "months": ["Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon", "Uncommon"],
+      "why": "Possible in any month, but not predictable.",
       "sources": [
         {"title": "Visit Morro Bay: Whale watching by season", "url": "https://www.morrobay.org/things-to-do/outdoors/wildlife-viewing/whale-watching/"},
         {"title": "Monterey Bay Whale Watch: Killer whale", "url": "https://montereybaywhalewatch.com/marine-life/killer-whale/"}

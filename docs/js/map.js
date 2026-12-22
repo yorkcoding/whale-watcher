@@ -4,6 +4,7 @@ import { between, fit, project, toScreen } from "./projection.js";
 import { glintTile, makeArt, sizeCanvas } from "./mapart.js";
 import { dotAt, drawDots, group } from "./dots.js";
 import { shapeSVG } from "./shapes.js";
+import { PAUSE, PLAY } from "./playbar.js";
 
 const VIEWS = {
   coast: { label: "Whole Coast", box: [-122, 34.5, -120.45, 36] },
@@ -13,9 +14,6 @@ const VIEWS = {
 const STEP = 1500;       // time on each month while playing
 const FADE = 700;
 const ZOOM = 1300;
-
-const PLAY = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8 4.500v19a1.500 1.500 0 0 0 2.300 1.300l14.500-9.500a1.500 1.500 0 0 0 0-2.600L10.300 3.200A1.500 1.500 0 0 0 8 4.500z"/></svg>'.replace(/(\.\d)00/g, "$1");
-const PAUSE = '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5.500" y="4" width="6" height="20" rx="1.500"/><rect x="16.500" y="4" width="6" height="20" rx="1.500"/></svg>'.replace(/(\.\d)00/g, "$1");
 
 export async function render(page, { query }) {
   const [book, coast, sky] = await loadAll("whales", "coast", "sightings");
@@ -32,7 +30,7 @@ export async function render(page, { query }) {
     place: "coast", playing: false,
   };
 
-  page.dataset.title = "Map";
+  page.dataset.title = "Coast Map";
   page.innerHTML = `
     <section class="living" aria-label="Map of whale sightings along the San Luis Obispo coast">
       <canvas class="water"></canvas>
@@ -217,10 +215,10 @@ export async function render(page, { query }) {
     });
     calm.hidden = inSight;
     if (shown.length && !inSight) {
-      calm.innerHTML = `<h2>Look farther out</h2><p>${count(shown.length, "sighting")} in ${state.whole ? "all" : month}, but none in this close-up.</p><button type="button" class="button" data-place="coast">Show the whole coast</button>`;
+      calm.innerHTML = `<h2>None in this view</h2><p>${count(shown.length, "sighting")} ${state.whole ? "from all months" : `in ${month}`}, all outside this close-up.</p><button type="button" class="button" data-place="coast">Show the whole coast</button>`;
     } else if (!shown.length) {
       const who = state.species ? whales[state.species].plural : "whales";
-      calm.innerHTML = `<h2>Quiet water</h2><p>No one has shared a mapped sighting of ${esc(who)} along this coast in ${month}. That doesn't mean none passed by.</p>
+      calm.innerHTML = `<h2>No records</h2><p>There are no mapped sightings of ${esc(who)} along this coast in ${month}. Whales may still have passed without being reported.</p>
         ${state.playing ? "" : '<button type="button" class="button">Show all year</button>'}`;
     }
   }

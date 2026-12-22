@@ -2,7 +2,9 @@
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
   "August", "September", "October", "November", "December"];
 export const SHORT = MONTHS.map((m) => m.slice(0, 3));
-export const RANK = { Peak: 3, Good: 2, Possible: 1, Rare: 0 };
+// Steps on the season scale. Uncommon sits between Rare and Possible.
+export const RANK = { Peak: 3, Good: 2, Possible: 1, Uncommon: 0.5, Rare: 0 };
+export const PHRASE = { Peak: "Peak season", Good: "Good month", Possible: "Possible", Uncommon: "Uncommon", Rare: "Rare this month" };
 
 const loaded = new Map();
 
@@ -47,6 +49,19 @@ export function sightingDate(text) {
   return d ? `${MONTHS[m - 1]} ${+d}, ${y}` : `${MONTHS[m - 1]} ${y}`;
 }
 
+/** [11, 12, 1] becomes "November to January". Months count from 1. */
+export function monthWords(months) {
+  if (months.length === 12) return "all year";
+  const has = (m) => months.includes(((m + 11) % 12) + 1);
+  const runs = months.filter((m) => !has(m - 1)).map((m) => {
+    let end = m;
+    while (has(end + 1)) end++;
+    const last = MONTHS[(end - 1) % 12];
+    return end === m ? last : `${MONTHS[m - 1]} ${end === m + 1 ? "and" : "to"} ${last}`;
+  });
+  return runs.join(", and ");
+}
+
 export const monthOf = (s) => +s.date.slice(5, 7) - 1;
 export const count = (n, one, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 
@@ -58,16 +73,7 @@ export function link(url, text) {
   return safe ? `<a href="${esc(safe)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 }
 
-const PHRASE = { Peak: "Peak season", Good: "Good month", Possible: "Possible", Rare: "Rare this month" };
-
-/** Rating as a word plus one to three little waves. Orca is always a lucky sighting. */
-export function ratingBadge(level, id) {
-  const waves = [1, 2, 3].map((i) => `<path class="${i <= RANK[level] ? "on" : "off"}" d="M${i * 17 - 15} 9c2.6-6 5.4-6 7.5 0s4.9 6 7.5 0"/>`).join("");
-  const words = id === "orca" ? "A lucky sighting" : PHRASE[level];
-  return `<span class="rating r-${level.toLowerCase()}"><svg viewBox="0 0 54 18" width="54" height="18" aria-hidden="true">${waves}</svg>${words}</span>`;
-}
-
-/** A photo that shows a gentle message in its place if it cannot load. */
+/** A photo. If it cannot load, app.js puts a short note in its place. */
 export function photo(credit, { small = false, eager = false } = {}) {
   const [x, y] = credit.focus;
   return `<img class="photo" src="${esc(small ? credit.small : credit.file)}" alt="${esc(credit.alt)}" `
